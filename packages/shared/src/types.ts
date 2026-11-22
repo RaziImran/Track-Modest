@@ -6,6 +6,7 @@ export type ModuleName =
   | "antiraid"
   | "logging"
   | "reputation"
+  | "rep"
   | "xp"
   | "companion"
   | "economy"

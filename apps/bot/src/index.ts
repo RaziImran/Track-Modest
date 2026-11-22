@@ -18,6 +18,7 @@ import "./modules/raidprediction/index.js";
 import "./modules/shadowmode/index.js";
 import "./modules/bannetwork/index.js";
 import "./modules/automod/index.js";
+import "./modules/reputation/index.js";
 import "./modules/setup/index.js";
 import "./events/messageUpdate.js";
 import "./events/messageDelete.js";

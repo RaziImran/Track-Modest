@@ -1,0 +1,62 @@
+{
+  "rep": {
+    "thanks": {
+      "title": "Thanks sent",
+      "body": "{giver} thanked {receiver} (+{amount} rep).{reasonLine}\nNew rep: {newRep}",
+      "skipped": "Thanks rep could not be awarded: {reason}."
+    },
+    "solved": {
+      "title": "Issue solved",
+      "body": "{asker} marked the issue as solved — {helper} earned +{amount} rep.\nNew rep: {newRep}",
+      "skipped": "Helper rep could not be awarded: {reason}."
+    },
+    "show": {
+      "title": "Reputation",
+      "body": "{user} has **{rep} rep** and is ranked **{rank}**.",
+      "progress": " Progress to next rank: {current}/{next}.",
+      "maxRank": " You have reached the highest rank."
+    },
+    "how": {
+      "title": "How reputation works",
+      "body": "Reputation is a trust score earned through helpful behaviour and lost through moderation actions.",
+      "field": {
+        "earning": "Earning rules",
+        "losing": "Losing rules",
+        "ranks": "Ranks"
+      },
+      "earningList": "• **activity** +1 per eligible message (max 10/day, one per 120 s)\n• **thanks** +5 when someone thanks you (max 25 received/day)\n• **helper** +10 when someone marks your answer as solved (max 30/day)\n• **streak** +25 for 30 clean days (checked daily)\n• **suggestion** +5 when a suggestion is implemented\n• **quest** +2 to +5 for Nova daily quests (max 10/day)\n• **event** +1 to +5 for game/event participation (max 10/day)\n• **voice** +1 per 30 min in voice with 2+ others (max 3/day)\n• **staff** +any by admin command",
+      "losingList": "• AutoMod deletion: −5\n• Warning: −20 × points\n• Timeout: −50\n• Kick: −100\n• Ban: −200\n• Confirmed report: −15\nFloor: −500. Undo restores the penalty.",
+      "ranksList": "• 🌱 Newcomer: < 100\n• 🌿 Member: 100–499\n• 🌳 Regular: 500–1,999\n• ⭐ Trusted: 2,000–4,999\n• 💎 Legend: ≥ 5,000\n• ⚠️ At risk: < 0 (hidden from non-staff)"
+    },
+    "history": {
+      "title": "Rep history — {user}",
+      "empty": "No rep history found.",
+    },
+    "leaderboard": {
+      "title": "Reputation Leaderboard",
+      "empty": "No reputation leaderboard data yet.",
+      "error": {
+        "invalidType": "Unknown leaderboard type."
+      }
+    },
+    "admin": {
+      "title": "Rep admin",
+      "body": "{actor} {action} {target} rep by {delta} (was {oldRep}, now {newRep}).{reasonLine}",
+      "frozen": "{user}'s rep is now frozen.",
+      "unfrozen": "{user}'s rep is now unfrozen.",
+      "reset": "{user}'s rep has been reset to 0.",
+      "error": {
+        "amountRequired": "Amount is required for give/remove/set.",
+        "invalidAction": "Invalid admin action."
+      }
+    },
+    "error": {
+      "notInServer": "This must be used in a server.",
+      "cannotThankSelf": "You cannot thank yourself.",
+      "cannotThankBot": "You cannot thank a bot.",
+      "cannotSolveSelf": "You cannot mark your own thread as solved.",
+      "cannotSolveBot": "A bot cannot be the helper.",
+      "moduleNotReady": "Reputation module is not ready yet."
+    }
+  }
+}
