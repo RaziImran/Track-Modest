@@ -1,4 +1,4 @@
-# Track Modest â€” Master Feature Checklist (PROGRESS.md)
+ï»¿# Track Modest â€” Master Feature Checklist (PROGRESS.md)
 
 Copy of spec Â§45. Tick each ID when done, with date & commit hash.
 
@@ -7,85 +7,85 @@ Copy of spec Â§45. Tick each ID when done, with date & commit hash.
 - [x] CORE-02 Env validation, logging, Sentry (5.4, 6.11, 36.4) â€” 4cdd5f2
 - [x] CORE-03 Command registry, interaction router, middleware, error codes (6.2â€“6.3) â€” 3638e07
 - [x] CORE-04 Staff levels & hierarchy checks (6.4) â€” 49daee1
-- [x] CORE-05 Component ID encoding & ownership checks (6.5) — 2b0bba0
-- [x] CORE-06 Standard replies, confirm pattern, cooldowns (6.6â€“6.8) — 79b202a
-- [x] CORE-07 Module enable/disable (6.9) — eb38632
+- [x] CORE-05 Component ID encoding & ownership checks (6.5) â€” 2b0bba0
+- [x] CORE-06 Standard replies, confirm pattern, cooldowns (6.6â€“6.8) â€” 79b202a
+- [x] CORE-07 Module enable/disable (6.9) â€” eb38632
 - [x] CORE-08 Database schema & migrations (7) â€” 5c59423
 - [x] CORE-09 Redis keys & caching (7.3) â€” 5c59423
-- [x] CORE-10 Worker app with BullMQ & recovery sweeps (3, 10.7) — 4e9d91d
-- [x] CORE-11 UI helpers: panels, progress bars, numbers, timestamps, Components V2 (39) — e8f0c59
-- [x] CORE-12 Hub `/menu` with tabs and red-dot indicators (39.5) — 34a1fa4
-- [x] CORE-13 i18n with localized command descriptions (31) — f1c2e48
-- [x] CORE-14 Health checks, graceful shutdown, metrics (36.3–36.4) — 041524e
+- [x] CORE-10 Worker app with BullMQ & recovery sweeps (3, 10.7) â€” 4e9d91d
+- [x] CORE-11 UI helpers: panels, progress bars, numbers, timestamps, Components V2 (39) â€” e8f0c59
+- [x] CORE-12 Hub `/menu` with tabs and red-dot indicators (39.5) â€” 34a1fa4
+- [x] CORE-13 i18n with localized command descriptions (31) â€” f1c2e48
+- [x] CORE-14 Health checks, graceful shutdown, metrics (36.3â€”36.4) â€” 041524e
 
 ### Configuration (CFG)
 - [x] CFG-01 Size tiers auto-detect + override (8.2) â€” db88825
 - [x] CFG-02 Strictness levels (8.2) â€” db88825
 - [x] CFG-03 Resolver with full base table + size scaling + overrides + channel overrides + trust shift (8.3â€“8.6) â€” db88825
-- [x] CFG-04 Config history & undo (8.7) — 2832b76
-- [x] CFG-05 Adaptive size suggestions (8.8) — 0837e22
-- [x] CFG-06 Strictness recommendations (8.9) — 0bad439
-- [x] CFG-07 Temporary boost (8.10) — 31c14f4
+- [x] CFG-04 Config history & undo (8.7) â€” 2832b76
+- [x] CFG-05 Adaptive size suggestions (8.8) â€” 0837e22
+- [x] CFG-06 Strictness recommendations (8.9) â€” 0bad439
+- [x] CFG-07 Temporary boost (8.10) â€” 31c14f4
 - [x] CFG-08 Setup wizard with presets & preview (9.1â€“9.4) â€” 821e23d
-- [x] CFG-09 `/settings` panel with categories, custom badges, reset (9.5) — ad98727
+- [x] CFG-09 `/settings` panel with categories, custom badges, reset (9.5) â€” ad98727
 
 ### Moderation (MOD)
-- [x] MOD-01 `/warn` with points & reason templates (10.1â€“10.2) — 37180e7
-- [x] MOD-02 `/timeout` & `/untimeout` with duration parsing (10.1) — c60919f
-- [x] MOD-03 `/kick` (10.1) — feeb154
-- [x] MOD-04 `/ban` incl. by ID, message deletion, tempban (10.1, 10.7) — 0a8dfc3
-- [x] MOD-05 `/softban`, `/unban` with autocomplete (10.1) — f53ecea
-- [x] MOD-06 `/massban` with confirmation (10.1) — c2eb839
-- [x] MOD-07 `/purge` (any/user/bots/links/attachments/contains/regex), 14-day handling (10.1) — 5b4e0bc
-- [x] MOD-08 `/lock`, `/unlock`, `/lockdown`, `/slowmode`, `/nick` (10.1) — 011583c
-- [x] MOD-09 Moderate user & Moderate message context menus with quick panels (10.1) — 7bbd5df
-- [x] MOD-10 Case system: numbering, view, edit, delete, history (10.1, 10.3) — 44c5832
-- [x] MOD-11 DM before removal with appeal link (10.3) — 8209871
-- [x] MOD-12 Undo for all action types (10.4) — 45b03a3
-- [x] MOD-13 Warning points with expiry & escalation ladder (10.5â€“10.6) — 0abbaf9
-- [x] MOD-14 `/modstats` (10.1, 14.4) — 4943436
-- [x] MOD-15 Mod notes (14.1) — 334a4d5
-- [x] MOD-16 Reports with queue, claim, escalation, reporter feedback (14.2) — 6cc01ed
+- [x] MOD-01 `/warn` with points & reason templates (10.1â€“10.2) â€” 37180e7
+- [x] MOD-02 `/timeout` & `/untimeout` with duration parsing (10.1) â€” c60919f
+- [x] MOD-03 `/kick` (10.1) â€” feeb154
+- [x] MOD-04 `/ban` incl. by ID, message deletion, tempban (10.1, 10.7) â€” 0a8dfc3
+- [x] MOD-05 `/softban`, `/unban` with autocomplete (10.1) â€” f53ecea
+- [x] MOD-06 `/massban` with confirmation (10.1) â€” c2eb839
+- [x] MOD-07 `/purge` (any/user/bots/links/attachments/contains/regex), 14-day handling (10.1) â€” 5b4e0bc
+- [x] MOD-08 `/lock`, `/unlock`, `/lockdown`, `/slowmode`, `/nick` (10.1) â€” 011583c
+- [x] MOD-09 Moderate user & Moderate message context menus with quick panels (10.1) â€” 7bbd5df
+- [x] MOD-10 Case system: numbering, view, edit, delete, history (10.1, 10.3) â€” 44c5832
+- [x] MOD-11 DM before removal with appeal link (10.3) â€” 8209871
+- [x] MOD-12 Undo for all action types (10.4) â€” 45b03a3
+- [x] MOD-13 Warning points with expiry & escalation ladder (10.5â€“10.6) â€” 0abbaf9
+- [x] MOD-14 `/modstats` (10.1, 14.4) â€” 4943436
+- [x] MOD-15 Mod notes (14.1) â€” 334a4d5
+- [x] MOD-16 Reports with queue, claim, escalation, reporter feedback (14.2) â€” 6cc01ed
 - [ ] MOD-17 Appeals via dashboard (14.3)
-- [x] MOD-18 Staff activity in weekly report (14.5) — 7c823db
-- [x] MOD-19 Permission Doctor with one-click fixes (14.6) — 47a56bf
-- [x] MOD-20 Rule simulator (14.7) — f891dc5
+- [x] MOD-18 Staff activity in weekly report (14.5) â€” 7c823db
+- [x] MOD-19 Permission Doctor with one-click fixes (14.6) â€” 47a56bf
+- [x] MOD-20 Rule simulator (14.7) â€” f891dc5
 
 ### AutoMod (AM)
-- [x] AM-01 Exemptions (11.2) — b1c225d
-- [x] AM-02 Phishing/scam link detection + hourly list refresh + report-domain (11.2, 11.9) — b1c225d
-- [x] AM-03 Invite filtering (own-server invites allowed) (11.2) — b1c225d
-- [x] AM-04 Link policy allow/allowlist/block (11.2) — b1c225d
-- [x] AM-05 Mention spam (11.2) — b1c225d
-- [x] AM-06 Message rate spam (11.2) — b1c225d
-- [x] AM-07 Duplicate & cross-channel spam (11.2) — b1c225d
-- [x] AM-08 Bad-word filter with normalization, leetspeak, Scunthorpe allowlist, per-language lists (11.3) — b1c225d
-- [x] AM-09 Caps/emoji/newlines/zalgo (11.2) — b1c225d
-- [x] AM-10 Custom rules with re2 regex & shadow flag (11.5) — b1c225d
-- [x] AM-11 Actions, public notice, DM explanation, log with Undo/False positive, repeat escalation (11.4) — b1c225d
-- [x] AM-12 AI context review ? review queue (11.6) — aa1ea61
-- [x] AM-13 Media scan ? review queue (11.7) — aa1ea61
-- [x] AM-14 Native Discord AutoMod sync (11.8) — b1c225d
-- [x] AM-15 Dangerous file warnings (23.4) — b1c225d
+- [x] AM-01 Exemptions (11.2) â€” b1c225d
+- [x] AM-02 Phishing/scam link detection + hourly list refresh + report-domain (11.2, 11.9) â€” b1c225d
+- [x] AM-03 Invite filtering (own-server invites allowed) (11.2) â€” b1c225d
+- [x] AM-04 Link policy allow/allowlist/block (11.2) â€” b1c225d
+- [x] AM-05 Mention spam (11.2) â€” b1c225d
+- [x] AM-06 Message rate spam (11.2) â€” b1c225d
+- [x] AM-07 Duplicate & cross-channel spam (11.2) â€” b1c225d
+- [x] AM-08 Bad-word filter with normalization, leetspeak, Scunthorpe allowlist, per-language lists (11.3) â€” b1c225d
+- [x] AM-09 Caps/emoji/newlines/zalgo (11.2) â€” b1c225d
+- [x] AM-10 Custom rules with re2 regex & shadow flag (11.5) â€” b1c225d
+- [x] AM-11 Actions, public notice, DM explanation, log with Undo/False positive, repeat escalation (11.4) â€” b1c225d
+- [x] AM-12 AI context review ? review queue (11.6) â€” aa1ea61
+- [x] AM-13 Media scan ? review queue (11.7) â€” aa1ea61
+- [x] AM-14 Native Discord AutoMod sync (11.8) â€” b1c225d
+- [x] AM-15 Dangerous file warnings (23.4) â€” b1c225d
 
 ### Protection (SEC)
-- [x] SEC-01 Join-spike detection with baseline (12.1) — 198d850
-- [x] SEC-02 Suspicion scoring & raid actions with alert buttons (12.1) — 7f71c6a
-- [x] SEC-03 Verification: button, captcha, quiz, account-age, kick-after (12.2) — 322df00
-- [x] SEC-04 Anti-nuke via audit log with trusted users & bot-add protection (12.3) — c30453a
-- [x] SEC-05 Compromised account detection (20.6) — 66124ed
-- [x] SEC-06 Risk score (15.1) — 6803fc0
-- [x] SEC-07 Mod Review Queue with claim (15.2) — 9c33d2b
-- [x] SEC-08 Raid prediction (15.3) — 67e2bfc
-- [x] SEC-09 Shadow mode for rules & profiles (15.4) — 0f19891
-- [x] SEC-10 Shared ban network (2-guild confirmation, appeals) (15.5) — f272156
+- [x] SEC-01 Join-spike detection with baseline (12.1) â€” 198d850
+- [x] SEC-02 Suspicion scoring & raid actions with alert buttons (12.1) â€” 7f71c6a
+- [x] SEC-03 Verification: button, captcha, quiz, account-age, kick-after (12.2) â€” 322df00
+- [x] SEC-04 Anti-nuke via audit log with trusted users & bot-add protection (12.3) â€” c30453a
+- [x] SEC-05 Compromised account detection (20.6) â€” 66124ed
+- [x] SEC-06 Risk score (15.1) â€” 6803fc0
+- [x] SEC-07 Mod Review Queue with claim (15.2) â€” 9c33d2b
+- [x] SEC-08 Raid prediction (15.3) â€” 67e2bfc
+- [x] SEC-09 Shadow mode for rules & profiles (15.4) â€” 0f19891
+- [x] SEC-10 Shared ban network (2-guild confirmation, appeals) (15.5) â€” f272156
 
 ### Logging (LOG)
-- [x] LOG-01 Message edit/delete/bulk delete (13.1) — 9cab6d8
-- [x] LOG-02 Member join/leave/nick/avatar with invite tracking (13.1â€“13.2) — 70f067e
-- [x] LOG-03 Roles, channels, voice, invites, server, emoji logs (13.1) — 06b91cc
-- [x] LOG-04 Per-category channels, ignore lists, size-based verbosity, batching via webhooks (13.1â€“13.2) — 42283e6
-- [x] LOG-05 Ghost ping detection (13.2) — a3f3317
+- [x] LOG-01 Message edit/delete/bulk delete (13.1) â€” 9cab6d8
+- [x] LOG-02 Member join/leave/nick/avatar with invite tracking (13.1â€“13.2) â€” 70f067e
+- [x] LOG-03 Roles, channels, voice, invites, server, emoji logs (13.1) â€” 06b91cc
+- [x] LOG-04 Per-category channels, ignore lists, size-based verbosity, batching via webhooks (13.1â€“13.2) â€” 42283e6
+- [x] LOG-05 Ghost ping detection (13.2) â€” a3f3317
 
 ### Member support (SUP)
 - [ ] SUP-01 Tickets: panel, categories, questions, claim, transcripts, ratings, auto-close (18.1)
@@ -116,12 +116,12 @@ Copy of spec Â§45. Tick each ID when done, with date & commit hash.
 - [ ] COM-15 Friends, rivals, gifting (40.5)
 
 ### Reputation (REP)
-- [ ] REP-01 Earning sources with caps (20.2)
-- [ ] REP-02 Multipliers & anti-farming (20.3)
-- [ ] REP-03 Penalties & undo restore (20.4)
-- [ ] REP-04 Ranks, rank roles, perks (20.5)
-- [ ] REP-05 Trust shift into config resolver (20.6)
-- [ ] REP-06 `/rep` commands, transparency, hidden negatives (20.7â€“20.8)
+- [x] REP-01 Earning sources with caps (20.2) â€” 4b9f8fe
+- [x] REP-02 Multipliers & anti-farming (20.3) â€” 4b9f8fe
+- [x] REP-03 Penalties & undo restore (20.4) â€” 4b9f8fe
+- [x] REP-04 Ranks, rank roles, perks (20.5) â€” 4b9f8fe
+- [x] REP-05 Trust shift into config resolver (20.6) â€” 4b9f8fe
+- [x] REP-06 /rep commands, transparency, hidden negatives (20.7â€“20.8) â€” 4b9f8fe
 
 ### AI & Nova (AI)
 - [ ] AI-01 Shared AI layer: consent, budgets, circuit breaker, output filter, usage records (21)
@@ -225,4 +225,6 @@ Copy of spec Â§45. Tick each ID when done, with date & commit hash.
 - [ ] PLAT-06 Sharding readiness (36.5)
 - [ ] PLAT-07 Premium tier (37)
 - [ ] PLAT-08 Accessibility & reduced motion (39.9)
+
+
 
