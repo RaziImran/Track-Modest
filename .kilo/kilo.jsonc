@@ -1,5 +1,6 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
+  "model": "kilo/kilo-auto/free",
   "reasoning_display": "headline",
   "shared_agent_board": true,
   "subagent_model": "kilo-auto/free",

@@ -1,0 +1,41 @@
+{
+  "community": {
+    "welcome": {
+      "command": {
+        "description": "Configure welcome messages, image cards, and goodbye messages."
+      },
+      "error": {
+        "notInServer": "Welcome/goodbye settings must be configured in a server.",
+        "notATextChannel": "That is not a text channel.",
+        "failed": "Failed to update welcome settings."
+      },
+      "view": {
+        "title": "Welcome & Goodbye",
+        "description": "Current welcome and goodbye settings for this server.",
+        "enabled": "Welcome module",
+        "channel": "Welcome channel",
+        "message": "Welcome message",
+        "imageCard": "Image card",
+        "dm": "DM welcome",
+        "waitForVerification": "Wait for verification",
+        "background": "Background",
+        "goodbyeChannel": "Goodbye channel",
+        "goodbyeMessage": "Goodbye message",
+        "on": "on",
+        "off": "off",
+        "unset": "unset"
+      },
+      "updated": {
+        "channel": "Welcome channel set to {channel}.",
+        "goodbyeChannel": "Goodbye channel set to {channel}.",
+        "message": "Welcome message template updated.",
+        "goodbyeMessage": "Goodbye message template updated.",
+        "toggle": "{setting} is now {state}.",
+        "background": "Welcome background set to {background}."
+      },
+      "template": {
+        "variables": "Variables: {user}, {username}, {server}, {memberCount}, {memberCountOrdinal}, {accountAge}, {rulesChannel}, {inviter}"
+      }
+    }
+  }
+}

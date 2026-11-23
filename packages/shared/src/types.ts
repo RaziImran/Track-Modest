@@ -9,6 +9,7 @@ export type ModuleName =
   | "rep"
   | "xp"
   | "companion"
+  | "community"
   | "economy"
   | "games"
   | "tickets"

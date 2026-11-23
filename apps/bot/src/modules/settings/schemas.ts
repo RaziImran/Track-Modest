@@ -50,7 +50,17 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "automod.enabled",
   ],
   Logging: ["logging.verbosity", "modQueueChannelId"],
-  Welcome: [],
+  Welcome: [
+    "welcome.enabled",
+    "welcome.channelId",
+    "welcome.message",
+    "welcome.imageCard",
+    "welcome.background",
+    "welcome.dm",
+    "welcome.waitForVerification",
+    "goodbye.channelId",
+    "goodbye.message",
+  ],
   Roles: [],
   Reputation: ["warn.pointExpiryDays", "warn.ladder", "rep.enabled", "rep.thanksReaction", "rep.rankRoles"],
   XP: [],
@@ -66,7 +76,7 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   Protection: [],
   AutoMod: ["automod"],
   Logging: ["logging"],
-  Welcome: ["welcome"],
+  Welcome: ["welcome", "community"],
   Roles: [],
   Reputation: ["rep"],
   XP: ["xp"],
@@ -122,6 +132,15 @@ export const SETTING_LABELS: Record<string, string> = {
   "automod.timeoutSec": "AutoMod timeout (sec)",
   "shadow.mode": "Shadow mode duration (days)",
   "automod.enabled": "AutoMod enabled",
+  "welcome.enabled": "Welcome module",
+  "welcome.channelId": "Welcome channel",
+  "welcome.message": "Welcome message template",
+  "welcome.imageCard": "Welcome image card",
+  "welcome.background": "Welcome background",
+  "welcome.dm": "DM welcome",
+  "welcome.waitForVerification": "Wait for verification before welcome",
+  "goodbye.channelId": "Goodbye channel",
+  "goodbye.message": "Goodbye message template",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -135,6 +154,7 @@ export const MODULE_LABELS: Record<string, string> = {
   nova: "Nova (AI)",
   economy: "Economy",
   games: "Games",
+  community: "Welcome",
 };
 
 export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
