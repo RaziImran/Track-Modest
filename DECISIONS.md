@@ -78,3 +78,18 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings source | `network.enabled` and `network.joinAction` are custom opt-in overrides, not in the config-engine `SettingKey` union, so `resolveSetting` cannot be used with a typed key. They are read directly from `guildConfig.overrides` in `BanNetworkRepository`, defaulting to disabled / `alert`. |
 | Entry activation | A `BanListEntry` is created with `status: "pending"` and `confirmedBy: 1`. It becomes `active` only when a second distinct guild bans the same user in the same category (`confirmedBy >= 2`), matching §15.5's "2 different guilds" requirement. Only `active` entries affect other guilds on join. |
 | Join enforcement | `alert` (default) and `require_verification` are signal/log actions with no immediate enforcement in the join handler (verification gating is owned by the verification module). `ban` enforces by banning the listed member on join. Dashboard appeals and the bot-operator removal panel are deferred to the dashboard (blocked, see MOD-17). |
+## COM-01 canvas follow-up
+
+- Added exact-version dependencies `@napi-rs/canvas@1.2.0` and `@types/node@22.10.0` to `@modest/cards`: the welcome card imports the native canvas API and uses Node path/Buffer types.
+- For `@napi-rs/canvas@1.2.0`, register bundled fonts with `GlobalFonts.registerFromPath(path, family)`; the old `registerFont(path, { family })` export is not present in this version.
+
+## SUP-07 (Help channels with ? Solved flow, §20.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Thread-bound Solved | Spec §20.2: "In a channel marked `rep.helpChannels`: the asker presses ? Solved (button on thread)". The ? Solved button is bound to a specific thread id (`rep:help:solved:<guildId>:<threadId>`), not a channel panel. A `ThreadCreate` listener posts the button into each new thread whose parent is a configured help channel, so the helper credited is resolved from that thread's messages only. `validateSolvedBinding` rejects stale buttons pressed outside their bound thread and verifies the thread's parent is still a configured help channel. |
+| Helper resolution | The helper is the most recent non-bot author in the thread other than the asker (`resolveThreadHelper`). This prevents crediting an unrelated member from a busy channel, which a channel-wide scan would do. The explicit `/solved @helper` command remains for manual selection and shares the same pure `awardHelperRep` path. |
+| Help-channel marking | `/helpchannel mark\|unmark\|list` (ManageGuild) persists channel ids to the guild `rep.helpChannels` override and mirrors them in an in-memory `HelpChannelRegistry`. The button handler reads the persisted override (authoritative), not the in-memory set, so it survives restarts. |
+| Settings handling | `rep.helpChannels` is a custom array override, not a config-engine `SettingKey`; `SettingsService` tolerates this override-only key without calling `resolveSetting` for it (mirrors the SEC-10 `network.*` approach). |
+| Localization | Button/interaction strings use hard-coded English, consistent with existing discord.js button handlers (antiraid, verification) — the i18n package exposes command descriptions only, not a runtime translator. Command responses use `ctx.t` i18n keys under `rep:help.*`. |
+| Tests | Pure logic in `helpChannels.ts` (awardHelperRep, parse/build customId, validateSolvedBinding, resolveThreadHelper, HelpChannelRegistry) is fully unit-tested with 100% coverage; discord wiring in `index.ts`/`helpchannel.ts` is thin glue around these helpers. |

@@ -2,6 +2,7 @@
 import {
   describeProfile,
   resolveSetting,
+  BASE_TABLE,
   type SizeTier,
   type Strictness,
 } from "@modest/config-engine";
@@ -62,7 +63,7 @@ export class SettingsService {
 
     const settings: SettingEntry[] = [];
     for (const key of settingKeys) {
-      const value = resolveSetting(
+      const value = key in BASE_TABLE ? resolveSetting(
         {
           guildId,
           sizeTier: config.sizeTier,
@@ -77,7 +78,7 @@ export class SettingsService {
         },
         key as any,
         { guildId },
-      );
+      ) : (config.overrides[key] ?? []);
       const isCustom = key in config.overrides;
       settings.push({
         path: key,

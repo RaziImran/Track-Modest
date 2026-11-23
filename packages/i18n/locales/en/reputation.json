@@ -30,7 +30,20 @@
     },
     "history": {
       "title": "Rep history — {user}",
-      "empty": "No rep history found.",
+      "empty": "No rep history found."
+    },
+    "help": {
+      "marked": "{channel} is now a help channel — use ✅ Solved to reward helpers.",
+      "unmarked": "{channel} is no longer a help channel.",
+      "list": "Help channels: {channels}",
+      "listEmpty": "No help channels are configured on this server.",
+      "button": {
+        "solved": "✅ Solved"
+      },
+      "awarded": "{helper} earned +{amount} rep for helping {asker}.\nNew rep: {newRep}",
+      "skipped": "Helper rep could not be awarded: {reason}.",
+      "notHelpChannel": "This channel is not a configured help channel.",
+      "expired": "This button is no longer valid."
     },
     "leaderboard": {
       "title": "Reputation Leaderboard",

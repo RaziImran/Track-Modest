@@ -1,5 +1,11 @@
 # Track Modest — Agent Rules (read every task)
 
+## Cross-chat continuity (read in every new Kilo chat)
+- A new chat does not automatically include the previous chat transcript. Before starting fresh work, search Kilo's local session history for the recent Track Modes Kilo project session and recall/attach the relevant prior discussion with `@ Past chats` when it affects the requested work. Never assume transcript context is present.
+- The repository files are the durable source of truth: read `.kilo/CURRENT_HANDOFF.md`, `PROGRESS.md`, `DECISIONS.md`, and the current task card. Reconcile them with the active Kilo goal/session, `git status`, and recent commits before editing. Do not infer completion from a checklist tick alone.
+- At each task boundary and before ending or compacting a project-completion run, update `.kilo/CURRENT_HANDOFF.md` with the active/completed card, owned/in-flight paths, checks and result, commit hash if any, next ready card, blockers, and user preferences. Keep it concise; never mark in-flight work complete.
+- Preserve uncommitted edits from another active Kilo task. Confirm ownership and dependencies before touching paths already changed in the working tree; coordinate through the lead and shared board.
+
 ## Source of truth
 - Spec: docs/BOT_DESIGN_SPEC.md. Plan: docs/KILO_CODE_MASTER_PLAN.md. Checklist: PROGRESS.md.
 - Read ONLY the spec line ranges in the current task card. Use: sed -n 'A,Bp' docs/BOT_DESIGN_SPEC.md

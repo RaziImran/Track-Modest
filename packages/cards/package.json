@@ -11,8 +11,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --pass-with-no-tests"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.0"
+  },
   "devDependencies": {
+    "@types/node": "22.10.0",
     "vitest": "2.1.4"
   }
 }

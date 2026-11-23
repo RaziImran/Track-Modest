@@ -1,6 +1,6 @@
 // §16.1 Welcome image card — 1024×450 PNG via @napi-rs/canvas.
 // Drawn by the join handler; fonts bundled in packages/cards/fonts (Inter, Noto Sans).
-import { createCanvas, loadImage, registerFont } from "@napi-rs/canvas";
+import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -13,9 +13,9 @@ const FONT_REGULAR = join(FONT_DIR, "Inter-Regular.ttf");
 const FONT_BOLD = join(FONT_DIR, "Inter-Bold.ttf");
 const FONT_NOTO = join(FONT_DIR, "Noto Sans-Regular.ttf");
 
-if (existsSync(FONT_REGULAR)) registerFont(FONT_REGULAR, { family: "Inter" });
-if (existsSync(FONT_BOLD)) registerFont(FONT_BOLD, { family: "Inter Bold" });
-if (existsSync(FONT_NOTO)) registerFont(FONT_NOTO, { family: "Noto Sans" });
+if (existsSync(FONT_REGULAR)) GlobalFonts.registerFromPath(FONT_REGULAR, "Inter");
+if (existsSync(FONT_BOLD)) GlobalFonts.registerFromPath(FONT_BOLD, "Inter Bold");
+if (existsSync(FONT_NOTO)) GlobalFonts.registerFromPath(FONT_NOTO, "Noto Sans");
 
 const FAMILY = '"Inter", "Noto Sans", sans-serif';
 const FAMILY_BOLD = '"Inter Bold", "Inter", "Noto Sans", sans-serif';
@@ -30,6 +30,8 @@ const PRESET_BACKGROUNDS: Record<string, string> = {
   deep: "#111827",
 };
 
+const DEFAULT_BACKGROUND = "#0f172a";
+
 export interface WelcomeCardOptions {
   background: string; // preset key or image URL
   avatarUrl: string; // user.displayAvatarURL({ size: 256, extension: "png" })
@@ -43,7 +45,7 @@ export interface CardBackground {
 }
 
 export function resolveBackground(background: string | undefined): CardBackground {
-  if (!background) return { kind: "color", value: PRESET_BACKGROUNDS.default };
+  if (!background) return { kind: "color", value: DEFAULT_BACKGROUND };
   if (Object.prototype.hasOwnProperty.call(PRESET_BACKGROUNDS, background)) {
     return { kind: "color", value: PRESET_BACKGROUNDS[background]! };
   }
@@ -69,7 +71,7 @@ export async function generateWelcomeCard(options: WelcomeCardOptions): Promise<
       const image = await loadImage(bg.value);
       ctx.drawImage(image, 0, 0, WIDTH, HEIGHT);
     } catch {
-      ctx.fillStyle = PRESET_BACKGROUNDS.default;
+      ctx.fillStyle = DEFAULT_BACKGROUND;
       ctx.fillRect(0, 0, WIDTH, HEIGHT);
     }
   } else {

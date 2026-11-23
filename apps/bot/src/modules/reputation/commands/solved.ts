@@ -4,6 +4,7 @@ import { localizationsFor } from "@modest/i18n";
 import type { BotCommand, CommandContext } from "@modest/shared";
 import { COLORS } from "../../../core/reply.js";
 import { reputationService } from "../index.js";
+import { awardHelperRep } from "../helpChannels.js";
 
 export const solvedCommand: BotCommand = {
   data: new SlashCommandBuilder()
@@ -27,23 +28,31 @@ export const solvedCommand: BotCommand = {
     }
 
     const helper = interaction.options.getUser("helper", true);
+    const askerId = interaction.user.id;
 
-    if (helper.id === interaction.user.id) {
-      await ctx.error(t("rep:error:cannotSolveSelf"));
+    const outcome = await awardHelperRep(
+      {
+        award: (input) => reputationService.award(input),
+        isBot: (userId) => {
+          if (userId === helper.id) return helper.bot === true;
+          return interaction.client.users.cache.get(userId)?.bot ?? false;
+        },
+      },
+      { guildId, askerId, helperId: helper.id },
+    );
+
+    if (!outcome.ok) {
+      const key =
+        outcome.reason === "self"
+          ? "rep:error:cannotSolveSelf"
+          : outcome.reason === "bot"
+            ? "rep:error:cannotSolveBot"
+            : "rep:error:notInServer";
+      await ctx.error(t(key));
       return;
     }
-    if (helper.bot) {
-      await ctx.error(t("rep:error:cannotSolveBot"));
-      return;
-    }
 
-    const result = await reputationService.award({
-      guildId,
-      userId: helper.id,
-      source: "helper",
-      baseAmount: 10,
-    });
-
+    const result = outcome.result;
     if (result.skipped) {
       await ctx.error(t("rep:solved:skipped", { reason: result.skipReason ?? "caps" }));
       return;
@@ -53,7 +62,7 @@ export const solvedCommand: BotCommand = {
       .setTitle(t("rep:solved:title"))
       .setDescription(
         t("rep:solved:body", {
-          asker: `<@${interaction.user.id}>`,
+          asker: `<@${askerId}>`,
           helper: `<@${helper.id}>`,
           amount: result.delta,
           newRep: result.newRep,

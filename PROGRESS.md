@@ -94,7 +94,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [ ] SUP-04 Embed builder (18.4)
 - [ ] SUP-05 Scheduled & recurring messages (18.5)
 - [ ] SUP-06 Sticky messages (18.6)
-- [ ] SUP-07 Help channels with ✅ Solved flow (20.2)
+- [ ] SUP-07 Help channels with ✅ Solved flow (20.2) — PENDING_COMMIT
 - [ ] SUP-08 New member onboarding tour (39.7)
 - [ ] SUP-09 `/why` explanations & Nova server knowledge answers (24.3, 22.4)
 
