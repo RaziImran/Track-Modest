@@ -12,6 +12,9 @@ import { registerCommand } from "../../core/commandRegistry.js";
 import { welcomeCommand } from "./commands/welcome.js";
 import { autorolesCommand } from "./commands/autoroles.js";
 import { rolemenuCommand } from "./commands/rolemenu.js";
+import { rankCommand } from "./xp/commands/rank.js";
+import { leaderboardCommand } from "./xp/commands/leaderboard.js";
+import { xpadminCommand } from "./xp/commands/xpadmin.js";
 import { CommunityRepository } from "./repository.js";
 import { decideAutoRoles } from "./autoroles.js";
 import {
@@ -33,6 +36,9 @@ const communityRepository = new CommunityRepository({
 registerCommand(welcomeCommand, import.meta.url);
 registerCommand(autorolesCommand, import.meta.url);
 registerCommand(rolemenuCommand, import.meta.url);
+registerCommand(rankCommand, import.meta.url);
+registerCommand(leaderboardCommand, import.meta.url);
+registerCommand(xpadminCommand, import.meta.url);
 
 /** True while the verification gate is on for the guild (Unverified role in use). */
 function isVerificationGateOn(guild: { roles: { cache: { some: (fn: (r: { name: string }) => boolean) => boolean } } }): boolean {

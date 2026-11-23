@@ -82,6 +82,32 @@
         "rolesLabel": "Roles (one per line: <@&roleId> Label)",
         "rolesPlaceholder": "<@&123456789> Gamer\n<@&987654321> Artist"
       }
+    },
+    "xp": {
+      "command": {
+        "description": "View rank cards, leaderboards, and manage XP (admin)."
+      },
+      "error": {
+        "notInServer": "XP settings must be configured in a server.",
+        "userRequired": "A user is required."
+      },
+      "rank": {
+        "title": "Rank Card",
+        "progress": "{xp} / {xpForNext} XP",
+        "level": "Level {level}",
+        "rank": "Rank #{rank}"
+      },
+      "leaderboard": {
+        "title": "{type} Leaderboard",
+        "empty": "No entries on this leaderboard yet.",
+        "error:invalidType": "Invalid leaderboard type."
+      },
+      "levelUp": "{user} reached level {level}!",
+      "admin": {
+        "title": "XP Updated",
+        "reset": "{user}'s XP and level have been reset to 0.",
+        "updated": "{user} {action} {amount} XP — new total: {newTotal} XP (level {level})."
+      }
     }
   }
 }

@@ -66,10 +66,25 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
   ],
   Roles: [],
   Reputation: ["warn.pointExpiryDays", "warn.ladder", "rep.enabled", "rep.thanksReaction", "rep.rankRoles", "rep.helpChannels"],
-  XP: [],
+  XP: [
+    "xp.enabled",
+    "xp.noXpChannels",
+    "xp.multipliers",
+    "xp.eventMultiplier",
+    "xp.announce",
+    "xp.stackRoles",
+    "xp.voiceEnabled",
+  ],
   Nova: [],
   "Economy & Games": [],
-  Tickets: [],
+  Tickets: [
+    "tickets.enabled",
+    "tickets.mode",
+    "tickets.maxOpenPerUser",
+    "tickets.autoCloseHours",
+    "tickets.transcriptChannelId",
+    "tickets.channelId",
+  ],
   Advanced: [],
 };
 
@@ -148,6 +163,19 @@ export const SETTING_LABELS: Record<string, string> = {
   "autoroles.onJoin": "Auto-roles on join",
   "autoroles.bots": "Auto-roles for bots",
   "autoroles.delayMinutes": "Auto-role delay (minutes)",
+  "xp.enabled": "XP enabled",
+  "xp.noXpChannels": "No-XP channels",
+  "xp.multipliers": "XP multipliers (role/channel ID → multiplier)",
+  "xp.eventMultiplier": "Event XP multiplier",
+  "xp.announce": "Level-up announce mode",
+  "xp.stackRoles": "Stack level roles",
+  "xp.voiceEnabled": "Voice XP enabled",
+  "tickets.enabled": "Tickets enabled",
+  "tickets.mode": "Ticket mode (channel or thread)",
+  "tickets.maxOpenPerUser": "Max open tickets per user",
+  "tickets.autoCloseHours": "Auto-close after inactivity (hours)",
+  "tickets.transcriptChannelId": "Transcript log channel",
+  "tickets.channelId": "Ticket parent channel/category",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
