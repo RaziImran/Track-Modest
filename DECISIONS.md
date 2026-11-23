@@ -120,3 +120,35 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Requirements | Per-option `requirements` (min level / min rep / required role) stored in the `options` JSON. Enforced in the button/select handler via `checkRequirements`. Level/rep lookups default to 0 until the XP/rep modules are wired (COM-04 / REP-01). |
 | Dangerous roles | Checked at creation time (refuses the menu) — not at press time. If an admin later grants a menu role dangerous permissions, the press-time `checkRoleSafety` is not re-run (the role was vetted at creation). |
 | Tests | Pure `rolemenu.ts` (checkRoleSafety, validateRoleMenu, computeRoleTransition, checkRequirements, encode/decodeCustomId) 100% covered; the command + handlers in `index.ts`/`rolemenu.ts` are discord-coupled glue (like `/welcome`). |
+
+## COM-04 (XP & levels, §16.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Text XP (15–25 per eligible message, 60s cooldown), voice XP (10/min with conditions), multipliers (per-role/channel/event), level formula `5L² + 50L + 100`, level-up announcements, level roles, `/rank` card, `/leaderboard` (xp/voice/rep), `/xp give|remove|reset` (admin). |
+| Schema reuse | `Member` model already has `xp`, `level`, `messageCount`, `voiceMinutes` fields + `@@index([guildId, xp])`; `LevelRole` model exists. No migration needed. |
+| Pure service | `xp/service.ts` has no discord.js imports. Exports: `xpForNextLevel`, `totalXpForLevel` (precomputed to 500), `levelFromTotalXp` (binary search), `rollTextXp`, `isEligibleMessage`, `computeMultiplier`, `checkLevelUp`, `computeVoiceXp`, `shouldAwardVoiceXp`. 27 tests. |
+| Text XP | `MessageCreate` listener checks `isEligibleMessage` (?3 words or ?10 chars, not command, not AutoMod-deleted), checks Redis `xp:cd:{guildId}:{userId}` cooldown (60s), rolls 15–25 XP, applies multipliers, updates Member. |
+| Voice XP | `VoiceStateUpdate` listener tracks join time; awards 10 XP/min on leave if `shouldAwardVoiceXp` (?2 non-bot members, not self-muted+deafened, not AFK). |
+| Multipliers | Per-role and per-channel multipliers from `xp.multipliers` config override; weekend events via `xp.eventMultiplier` with start/end. `computeMultiplier` multiplies base XP. |
+| Level roles | `LevelRole` table maps level ? roleId. On level-up, grant roles (or replace if `xp.stackRoles` is off). |
+| Rank card | `packages/cards/src/rankcard.ts` renders 800×400 PNG via `@napi-rs/canvas` (GlobalFonts.registerFromPath pattern from welcome.ts). |
+| Commands | `/rank [user]` (rank card image), `/leaderboard type:xp|voice|rep`, `/xp give|remove|reset` (admin, ManageGuild). |
+| Tests | Pure `xp/service.ts` 27 tests; command handlers are discord-coupled glue. |
+
+## SUP-01 (Tickets, §18.1) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Ticket panel with category buttons, ticket creation (channel or thread), claim/close/add-user buttons, HTML transcript, ratings, auto-close with warning. |
+| Schema | `Ticket` Prisma model already exists (id, guildId, number, channelId, openerId, category, status, claimedBy, transcriptUrl, rating, createdAt, closedAt). No migration needed. |
+| Pure service | `tickets/service.ts` has no discord.js imports. Exports: `generateTicketNumber`, `formatTicketChannelName`, `canOpenTicket`, `checkClaimPermission`, `computeRating`, `shouldAutoClose`, `shouldWarn`, `generateTranscriptHtml` (dark-theme HTML with escaping). 34 tests. |
+| Panel | `/ticket panel` (ManageChannels) posts embed with category buttons. Each category has its own staff roles and optional question modal. |
+| Creation | `ticket:create:<categoryId>` button ? creates private channel `ticket-0042` in ticket category (or private thread if `tickets.mode: thread`), visible to opener + staff. Max open per user: 1 (configurable). |
+| Claim | `ticket:claim:<ticketId>` button ? staff claim (checks `checkClaimPermission`). |
+| Close | `ticket:close:<ticketId>` button ? confirm ? generate HTML transcript ? upload to transcript channel ? DM opener ? ask 1–5 rating ? delete channel after 10s (or archive thread). |
+| Add user | `ticket:adduser:<ticketId>` button ? modal ? permissionOverwrites.edit to add user. |
+| Auto-close | Hourly `globalThis.setInterval` sweep checks `shouldAutoClose` (48h default) and `shouldWarn` (12h before auto-close). Uses `globalThis` prefix to satisfy ESLint no-undef. |
+| Ratings | 1–5 star rating via `ticket:rate:<ticketId>:<rating>` buttons; feeds mod stats. |
+| i18n | `packages/i18n/locales/en/tickets.json` with full `tickets.*` namespace. |
+| Tests | Pure `tickets/service.ts` 34 tests; handlers are discord-coupled glue. |

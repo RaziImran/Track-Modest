@@ -1,0 +1,61 @@
+{
+  "tickets": {
+    "panel": {
+      "title": "🎫 Support Tickets",
+      "description": "Select a category below to open a private ticket with our staff.",
+      "noCategories": "No ticket categories are configured yet.",
+      "posted": "Ticket panel posted."
+    },
+    "error": {
+      "notInServer": "Tickets can only be used inside a server.",
+      "disabled": "The tickets module is not enabled on this server.",
+      "categoryNotFound": "That ticket category no longer exists.",
+      "cooldown": "Please wait {seconds}s before opening another ticket.",
+      "maxOpen": "You already have the maximum number of open tickets.",
+      "noThreadParent": "No valid channel is configured for ticket threads.",
+      "createFailed": "Failed to create your ticket. Please try again.",
+      "notFound": "This ticket no longer exists.",
+      "cannotClaim": "You do not have permission to claim this ticket.",
+      "notATicket": "This channel is not an active ticket.",
+      "noPermission": "You need the Manage Channels permission to do that."
+    },
+    "welcome": {
+      "title": "Ticket #{number}",
+      "body": "{category} — opened by {user}\n\nDescribe your issue and our staff will be with you shortly."
+    },
+    "button": {
+      "claim": "Claim",
+      "close": "Close",
+      "addUser": "Add User",
+      "confirmClose": "Confirm Close",
+      "cancel": "Cancel"
+    },
+    "created": "Your ticket has been created: {channel}",
+    "claimed": "This ticket is now claimed by {staff}.",
+    "closed": "This ticket has been closed. Generating transcript…",
+    "adduser": {
+      "title": "Add a user",
+      "label": "User",
+      "invalid": "Please provide a valid user ID or mention.",
+      "added": "{user} has been added to this ticket.",
+      "failed": "Failed to add that user to the ticket."
+    },
+    "close": {
+      "confirmPrompt": "Are you sure you want to close this ticket? A transcript will be saved.",
+      "cancelled": "Ticket close cancelled."
+    },
+    "transcript": {
+      "log": "Transcript for ticket #{number} (opened by {user}):",
+      "dm": "Here is the transcript for your ticket #{number}."
+    },
+    "rating": {
+      "prompt": "How would you rate the support you received for ticket #{number}?",
+      "invalid": "Please choose a rating from 1 to 5.",
+      "thanks": "Thanks for rating {rating}⭐!"
+    },
+    "autoClose": {
+      "warning": "This ticket is inactive and will be closed in about {hours} hour(s).",
+      "log": "Auto-closed transcript for ticket #{number} (opened by {user}):"
+    }
+  }
+}
