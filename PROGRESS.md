@@ -101,7 +101,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 ### Community (COM)
 - [x] COM-01 Welcome/goodbye with image cards (16.1) — 23d3d7c
 - [x] COM-02 Auto-roles (16.2) — c3215a1
-- [ ] COM-03 Role menus (buttons/select/reactions, modes, requirements) (16.3)
+- [x] COM-03 Role menus (buttons/select/reactions, modes, requirements) (16.3)
 - [ ] COM-04 XP & levels, voice XP, multipliers, level roles, `/rank`, leaderboards (16.4)
 - [ ] COM-05 Starboard (17.1)
 - [ ] COM-06 Birthdays (17.2)

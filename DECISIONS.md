@@ -106,3 +106,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings integration | `autoroles.*` are custom override keys (not in `BASE_TABLE`); the existing `SettingsService` fallback (`config.overrides[key] ?? []`) already tolerates them — no service change needed. Added to the Welcome category + labels. |
 | Dangerous-role filtering | Not required by §16.2 (unlike role menus §16.3); admins are trusted to configure safe roles via `/autoroles`. Role-add failures (hierarchy/missing) are caught and skipped per-role. |
 | Tests | Pure `autoroles.ts` (decideAutoRoles, parseRoleIds, parseDelayMinutes) 100% covered; the `/autoroles` command is discord-coupled glue (like `/welcome`). |
+
+## COM-03 (Role menus, §16.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Self-assignable role menus (buttons / select / reactions) with toggle / unique / add-only modes and per-option requirements (min level / min rep / required role). Persisted via `RoleMenu` Prisma model (id, guildId, channelId, messageId, type, mode, title, options JSON). |
+| Safety | `checkRoleSafety` rejects any option whose role carries dangerous permissions (hardcoded bigint bitfield map in `rolemenu.ts` — keeps the module discord-free and unit-testable). Refuses to create a menu with an unsafe role. |
+| CustomId | `<module>:<action>:<args>` = `rm:<menuId>:<roleId>` for buttons; `rm:select:<menuId>` for select menus (roleId supplied by the select value). Decoded and re-validated server-side; never trusts the client. |
+| Persistence | Persistent buttons work via the persisted `messageId` + DB lookup on `rm:<menuId>:<roleId>` (discord.js cannot carry arbitrary args across restarts). Select menus are also supported. |
+| Builder flow | `/rolemenu create` opens a modal (title, type, mode, roles textarea). The modal submit handler parses `<@&roleId> Label` lines, validates the menu, runs the safety check per option, persists the `RoleMenu` row, then posts the menu message and stores its `messageId`. |
+| Modes | `toggle` (add if absent, remove if present), `unique` (pick-one: remove other menu roles, add this one), `add-only` (add only, never remove). `computeRoleTransition` is pure and fully tested. |
+| Requirements | Per-option `requirements` (min level / min rep / required role) stored in the `options` JSON. Enforced in the button/select handler via `checkRequirements`. Level/rep lookups default to 0 until the XP/rep modules are wired (COM-04 / REP-01). |
+| Dangerous roles | Checked at creation time (refuses the menu) — not at press time. If an admin later grants a menu role dangerous permissions, the press-time `checkRoleSafety` is not re-run (the role was vetted at creation). |
+| Tests | Pure `rolemenu.ts` (checkRoleSafety, validateRoleMenu, computeRoleTransition, checkRequirements, encode/decodeCustomId) 100% covered; the command + handlers in `index.ts`/`rolemenu.ts` are discord-coupled glue (like `/welcome`). |

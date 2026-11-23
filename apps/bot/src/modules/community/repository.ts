@@ -13,6 +13,7 @@ import {
   parseDelayMinutes,
   type AutoRoleSettings,
 } from "./autoroles.js";
+import type { RoleMenu } from "./rolemenu.js";
 
 function asBool(value: unknown, fallback: boolean): boolean {
   if (value === true) return true;
@@ -93,6 +94,74 @@ export class CommunityRepository {
     value: unknown,
   ): Promise<void> {
     await setOverride(guildId, `welcome.${path}`, coerceSettingValue(value));
+  }
+
+  // ───────────────────────────── Prisma: role menus (§16.3) ─────────────────────────────
+
+  async createRoleMenu(input: {
+    guildId: string;
+    channelId: string;
+    type: string;
+    mode: string;
+    title: string;
+    options: RoleMenu["options"];
+  }): Promise<RoleMenu> {
+    const row = await prisma.roleMenu.create({
+      data: {
+        guildId: input.guildId,
+        channelId: input.channelId,
+        type: input.type,
+        mode: input.mode,
+        title: input.title,
+        options: input.options as unknown as object,
+      },
+    });
+    return this.mapRoleMenuRow(row);
+  }
+
+  async getRoleMenu(menuId: number): Promise<RoleMenu | null> {
+    const row = await prisma.roleMenu.findUnique({ where: { id: menuId } });
+    return row ? this.mapRoleMenuRow(row) : null;
+  }
+
+  async getRoleMenusByGuild(guildId: string): Promise<RoleMenu[]> {
+    const rows = await prisma.roleMenu.findMany({ where: { guildId } });
+    return rows.map((row) => this.mapRoleMenuRow(row));
+  }
+
+  async updateRoleMenuMessageId(menuId: number, messageId: string): Promise<void> {
+    await prisma.roleMenu.update({
+      where: { id: menuId },
+      data: { messageId },
+    });
+  }
+
+  async deleteRoleMenu(menuId: number): Promise<void> {
+    await prisma.roleMenu.delete({ where: { id: menuId } });
+  }
+
+  private mapRoleMenuRow(row: {
+    id: number;
+    guildId: string;
+    channelId: string;
+    messageId: string | null;
+    type: string;
+    mode: string;
+    title: string;
+    options: unknown;
+    createdAt: Date;
+  }): RoleMenu {
+    return {
+      id: row.id,
+      guildId: row.guildId,
+      channelId: row.channelId,
+      messageId: row.messageId,
+      type: row.type as RoleMenu["type"],
+      mode: row.mode as RoleMenu["mode"],
+      title: row.title,
+      options: Array.isArray(row.options) ? (row.options as RoleMenu["options"]) : [],
+      createdAt: row.createdAt,
+    };
   }
 
   async setGoodbyeSetting(

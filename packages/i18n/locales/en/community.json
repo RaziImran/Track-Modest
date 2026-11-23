@@ -59,6 +59,29 @@
         "delay": "Delay",
         "delayValue": "{minutes} minute(s)"
       }
+    },
+    "rolemenu": {
+      "command": {
+        "description": "Create and manage self-assignable role menus."
+      },
+      "error": {
+        "notInServer": "Role menus must be managed in a server.",
+        "notFound": "Role menu not found.",
+        "failed": "Failed to manage role menus."
+      },
+      "list": {
+        "title": "Role Menus",
+        "empty": "No role menus are configured on this server."
+      },
+      "removed": "Role menu #{id} removed.",
+      "builder": {
+        "title": "Create Role Menu",
+        "titleLabel": "Menu title",
+        "typeLabel": "Type (buttons/select/reactions)",
+        "modeLabel": "Mode (toggle/unique/add-only)",
+        "rolesLabel": "Roles (one per line: <@&roleId> Label)",
+        "rolesPlaceholder": "<@&123456789> Gamer\n<@&987654321> Artist"
+      }
     }
   }
 }
