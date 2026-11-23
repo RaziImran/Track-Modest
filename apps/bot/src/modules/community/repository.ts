@@ -8,6 +8,11 @@ import type { GoodbyeSettings, WelcomeSettings } from "./schemas.js";
 import {
   defaultWelcomeSettings,
 } from "./schemas.js";
+import {
+  parseRoleIds,
+  parseDelayMinutes,
+  type AutoRoleSettings,
+} from "./autoroles.js";
 
 function asBool(value: unknown, fallback: boolean): boolean {
   if (value === true) return true;
@@ -61,6 +66,25 @@ export class CommunityRepository {
       channelId: asString(overrides["goodbye.channelId"]),
       message: asString(overrides["goodbye.message"]),
     };
+  }
+
+  // ───────────────────────────── Prisma: auto-roles (§16.2) ─────────────────────────────
+
+  async getAutoRoleSettings(guildId: string): Promise<AutoRoleSettings> {
+    const overrides = await this.getOverrides(guildId);
+    return {
+      onJoin: parseRoleIds(overrides["autoroles.onJoin"]),
+      bots: parseRoleIds(overrides["autoroles.bots"]),
+      delayMinutes: parseDelayMinutes(overrides["autoroles.delayMinutes"]),
+    };
+  }
+
+  async setAutoRoleField(
+    guildId: string,
+    field: keyof AutoRoleSettings,
+    value: unknown,
+  ): Promise<void> {
+    await setOverride(guildId, `autoroles.${field}`, coerceSettingValue(value));
   }
 
   async setWelcomeSetting(

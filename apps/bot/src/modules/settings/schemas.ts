@@ -60,6 +60,9 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "welcome.waitForVerification",
     "goodbye.channelId",
     "goodbye.message",
+    "autoroles.onJoin",
+    "autoroles.bots",
+    "autoroles.delayMinutes",
   ],
   Roles: [],
   Reputation: ["warn.pointExpiryDays", "warn.ladder", "rep.enabled", "rep.thanksReaction", "rep.rankRoles", "rep.helpChannels"],
@@ -142,6 +145,9 @@ export const SETTING_LABELS: Record<string, string> = {
   "welcome.waitForVerification": "Wait for verification before welcome",
   "goodbye.channelId": "Goodbye channel",
   "goodbye.message": "Goodbye message template",
+  "autoroles.onJoin": "Auto-roles on join",
+  "autoroles.bots": "Auto-roles for bots",
+  "autoroles.delayMinutes": "Auto-role delay (minutes)",
 };
 
 export const MODULE_LABELS: Record<string, string> = {

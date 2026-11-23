@@ -93,3 +93,16 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings handling | `rep.helpChannels` is a custom array override, not a config-engine `SettingKey`; `SettingsService` tolerates this override-only key without calling `resolveSetting` for it (mirrors the SEC-10 `network.*` approach). |
 | Localization | Button/interaction strings use hard-coded English, consistent with existing discord.js button handlers (antiraid, verification) — the i18n package exposes command descriptions only, not a runtime translator. Command responses use `ctx.t` i18n keys under `rep:help.*`. |
 | Tests | Pure logic in `helpChannels.ts` (awardHelperRep, parse/build customId, validateSolvedBinding, resolveThreadHelper, HelpChannelRegistry) is fully unit-tested with 100% coverage; discord wiring in `index.ts`/`helpchannel.ts` is thin glue around these helpers. |
+
+## COM-02 (Auto-roles, §16.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `autoroles.onJoin` (roles on join), `autoroles.bots` (roles for bots), `autoroles.delayMinutes` (optional delay). Settings stored in `GuildConfig.overrides` under `autoroles.*` keys. |
+| Separate listener | Auto-roles run in a dedicated `GuildMemberAdd` listener in `community/index.ts`, not the main `events/guildMemberAdd.ts` handler — that handler returns early for bots (`if (member.user.bot) return`), so it cannot serve `autoroles.bots`. The dedicated listener handles both humans and bots. |
+| Verification gate | When a human joins and the `Unverified` role exists, on-join roles are deferred until verification (spec §16.2 "or on verification if the gate is on"). A `GuildMemberUpdate` listener grants `autoroles.onJoin` when the `Unverified` role is removed. Bots are never gated. |
+| Raid safety | During an active raid boost, assignment is deferred (mirrors §16.1 welcome suppression) to avoid handing roles to raid accounts. |
+| Delay | `decideAutoRoles` computes whether `delayMinutes` has elapsed since `joinedAt` and reports remaining ms; the caller schedules/assigns accordingly. Pure and deterministic. |
+| Settings integration | `autoroles.*` are custom override keys (not in `BASE_TABLE`); the existing `SettingsService` fallback (`config.overrides[key] ?? []`) already tolerates them — no service change needed. Added to the Welcome category + labels. |
+| Dangerous-role filtering | Not required by §16.2 (unlike role menus §16.3); admins are trusted to configure safe roles via `/autoroles`. Role-add failures (hierarchy/missing) are caught and skipped per-role. |
+| Tests | Pure `autoroles.ts` (decideAutoRoles, parseRoleIds, parseDelayMinutes) 100% covered; the `/autoroles` command is discord-coupled glue (like `/welcome`). |

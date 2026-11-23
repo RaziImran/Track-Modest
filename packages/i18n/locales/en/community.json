@@ -36,6 +36,29 @@
       "template": {
         "variables": "Variables: {user}, {username}, {server}, {memberCount}, {memberCountOrdinal}, {accountAge}, {rulesChannel}, {inviter}"
       }
+    },
+    "autoroles": {
+      "command": {
+        "description": "Configure roles automatically assigned to new members and bots."
+      },
+      "error": {
+        "notInServer": "Auto-role settings must be configured in a server.",
+        "failed": "Failed to update auto-role settings."
+      },
+      "none": "none",
+      "saved": {
+        "onJoin": "On-join auto-roles updated ({count} role(s)).",
+        "bots": "Bot auto-roles updated ({count} role(s)).",
+        "delay": "Auto-role delay set to {minutes} minute(s)."
+      },
+      "cleared": "All auto-role settings cleared.",
+      "view": {
+        "title": "Auto-roles",
+        "onJoin": "On join (members)",
+        "bots": "Bots",
+        "delay": "Delay",
+        "delayValue": "{minutes} minute(s)"
+      }
     }
   }
 }
