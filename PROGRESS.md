@@ -88,7 +88,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] LOG-05 Ghost ping detection (13.2) — a3f3317
 
 ### Member support (SUP)
-- [ ] SUP-01 Tickets: panel, categories, questions, claim, transcripts, ratings, auto-close (18.1)
+- [x] SUP-01 Tickets: panel, categories, questions, claim, transcripts, ratings, auto-close (18.1) — 937d453
 - [ ] SUP-02 Modmail with multi-server picker, anonymous replies, block (18.2)
 - [ ] SUP-03 Custom commands & auto-responders (18.3)
 - [ ] SUP-04 Embed builder (18.4)
@@ -102,7 +102,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-01 Welcome/goodbye with image cards (16.1) — 23d3d7c
 - [x] COM-02 Auto-roles (16.2) — c3215a1
 - [x] COM-03 Role menus (buttons/select/reactions, modes, requirements) (16.3) — 259c614
-- [ ] COM-04 XP & levels, voice XP, multipliers, level roles, `/rank`, leaderboards (16.4)
+- [x] COM-04 XP & levels, voice XP, multipliers, level roles, `/rank`, leaderboards (16.4) — 74eccc5
 - [ ] COM-05 Starboard (17.1)
 - [ ] COM-06 Birthdays (17.2)
 - [ ] COM-07 Polls (17.3)
