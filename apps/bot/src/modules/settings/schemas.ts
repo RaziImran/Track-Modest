@@ -12,6 +12,8 @@ export const SettingsCategorySchema = z.enum([
   "Nova",
   "Economy & Games",
   "Tickets",
+  "Starboard",
+  "Birthdays",
   "Advanced",
 ]);
 
@@ -85,6 +87,21 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "tickets.transcriptChannelId",
     "tickets.channelId",
   ],
+  Starboard: [
+    "starboard.enabled",
+    "starboard.channelId",
+    "starboard.emoji",
+    "starboard.threshold",
+    "starboard.allowSelfStar",
+    "starboard.ignoreNsfw",
+  ],
+  Birthdays: [
+    "birthdays.enabled",
+    "birthdays.channelId",
+    "birthdays.roleId",
+    "birthdays.announceEnabled",
+    "birthdays.coinGiftAmount",
+  ],
   Advanced: [],
 };
 
@@ -101,6 +118,8 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   Nova: ["nova"],
   "Economy & Games": ["economy", "games"],
   Tickets: ["tickets"],
+  Starboard: ["starboard"],
+  Birthdays: ["birthdays"],
   Advanced: [],
 };
 
@@ -176,6 +195,17 @@ export const SETTING_LABELS: Record<string, string> = {
   "tickets.autoCloseHours": "Auto-close after inactivity (hours)",
   "tickets.transcriptChannelId": "Transcript log channel",
   "tickets.channelId": "Ticket parent channel/category",
+  "starboard.enabled": "Starboard enabled",
+  "starboard.channelId": "Starboard channel",
+  "starboard.emoji": "Starboard emoji",
+  "starboard.threshold": "Starboard threshold",
+  "starboard.allowSelfStar": "Allow self-star",
+  "starboard.ignoreNsfw": "Ignore NSFW channels",
+  "birthdays.enabled": "Birthdays enabled",
+  "birthdays.channelId": "Birthday announcement channel",
+  "birthdays.roleId": "Birthday role",
+  "birthdays.announceEnabled": "Birthday announcements",
+  "birthdays.coinGiftAmount": "Birthday coin gift amount",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -190,6 +220,7 @@ export const MODULE_LABELS: Record<string, string> = {
   economy: "Economy",
   games: "Games",
   community: "Welcome",
+  birthdays: "Birthdays",
 };
 
 export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
@@ -204,5 +235,7 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   Nova: "Nova (AI)",
   "Economy & Games": "Economy & Games",
   Tickets: "Tickets",
+  Starboard: "Starboard",
+  Birthdays: "Birthdays",
   Advanced: "Advanced",
 };

@@ -107,6 +107,8 @@ export class SettingsService {
       Nova: "AI companion settings.",
       "Economy & Games": "Economy, wallets, and server games.",
       Tickets: "Support ticket system settings.",
+      Starboard: "Starboard settings.",
+      Birthdays: "Birthday announcement and role settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

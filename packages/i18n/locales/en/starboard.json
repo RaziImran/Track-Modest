@@ -1,0 +1,39 @@
+{
+  "starboard": {
+    "command": {
+      "description": "Configure the starboard."
+    },
+    "error": {
+      "notInServer": "Starboard settings must be managed in a server.",
+      "failed": "Failed to update starboard settings."
+    },
+    "config": {
+      "view": {
+        "title": "Starboard Settings",
+        "enabled": "Enabled",
+        "channel": "Channel",
+        "emoji": "Emoji",
+        "threshold": "Threshold",
+        "threshold:default": "Default (by server size)",
+        "selfstar": "Allow Self-Star",
+        "nsfw": "Ignore NSFW Channels"
+      },
+      "channel": {
+        "invalid": "Please select a valid text channel.",
+        "success": "Starboard channel set to {channel}."
+      },
+      "emoji": {
+        "success": "Starboard emoji set to {emoji}."
+      },
+      "threshold": {
+        "success": "Starboard threshold set to {threshold}."
+      },
+      "selfstar": {
+        "success": "Self-star is now {state}."
+      },
+      "nsfw": {
+        "success": "Ignore NSFW channels is now {state}."
+      }
+    }
+  }
+}
