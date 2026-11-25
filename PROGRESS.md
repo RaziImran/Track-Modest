@@ -103,8 +103,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-02 Auto-roles (16.2) — c3215a1
 - [x] COM-03 Role menus (buttons/select/reactions, modes, requirements) (16.3) — 259c614
 - [x] COM-04 XP & levels, voice XP, multipliers, level roles, `/rank`, leaderboards (16.4) — 74eccc5
-- [ ] COM-05 Starboard (17.1)
-- [ ] COM-06 Birthdays (17.2)
+- [x] COM-05 Starboard (17.1) — b5a10f0
+- [x] COM-06 Birthdays (17.2) — e09e078
 - [ ] COM-07 Polls (17.3)
 - [ ] COM-08 Giveaways (17.4)
 - [ ] COM-09 Suggestions (17.5)
