@@ -1,0 +1,21 @@
+{
+  "started": "Giveaway started (id: {{id}})",
+  "ended": "Giveaway ended.",
+  "cancelled": "Giveaway cancelled.",
+  "rerolled": "Rerolled winners: {{winners}}",
+  "entered": "You have entered the giveaway!",
+  "alreadyEntered": "You have already entered.",
+  "disabled": "Giveaways are disabled.",
+  "alreadyEnded": "This giveaway has ended.",
+  "requirementFailed": {
+    "role": "You do not have the required role.",
+    "level": "You do not meet the level requirement.",
+    "rep": "You do not meet the reputation requirement.",
+    "accountAge": "Your account is too new."
+  },
+  "error": {
+    "notInServer": "Not in server.",
+    "badDuration": "Invalid duration.",
+    "notFound": "Giveaway not found."
+  }
+}

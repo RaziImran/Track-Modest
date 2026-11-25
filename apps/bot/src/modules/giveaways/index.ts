@@ -4,10 +4,11 @@ import { registerCommand } from "../../core/commandRegistry.js";
 import { giveawayCommand } from "./commands/giveaway.js";
 import { giveawaysRepository } from "./repository.js";
 import { checkRequirements, pickWinners } from "./service.js";
+import { translate } from "@modest/i18n";
 
 registerCommand(giveawayCommand, import.meta.url);
 
-const t = (key: string): string => `giveaways:${key}`;
+const t = (key: string): string => translate(`giveaways:${key}`);
 
 client.on(Events.InteractionCreate, async (interaction) => {
   if (!interaction.isButton()) return;
@@ -21,7 +22,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
   await interaction.deferReply({ ephemeral: true });
   const giveaway = await giveawaysRepository.getGiveaway(giveawayId);
   if (!giveaway || giveaway.ended) {
-    await interaction.editReply({ content: t("ended"), allowedMentions: { parse: [] } });
+    await interaction.editReply({ content: t("alreadyEnded"), allowedMentions: { parse: [] } });
     return;
   }
   const settings = await giveawaysRepository.getGiveawaySettings(guild.id);

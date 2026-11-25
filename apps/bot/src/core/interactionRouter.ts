@@ -2,6 +2,7 @@ import type { ChatInputCommandInteraction, ContextMenuCommandInteraction } from 
 import { getCommand, clearCommands } from "./commandRegistry.js";
 import { loadConfig } from "./middleware/loadConfig.js";
 import { isModuleEnabled, moduleDisabledMessage } from "./middleware/moduleEnabled.js";
+import { translate } from "@modest/i18n";
 
 export interface RouterOptions {
   onError: (err: unknown, interaction: unknown) => void;
@@ -31,7 +32,7 @@ export function createInteractionRouter(options: RouterOptions) {
         interaction,
         config,
         staffLevel: "none",
-        t: (key: string) => key,
+        t: translate,
         success: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
         error: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
         confirm: async () => false,
@@ -64,7 +65,7 @@ export function createInteractionRouter(options: RouterOptions) {
         interaction,
         config,
         staffLevel: "none",
-        t: (key: string) => key,
+        t: translate,
         success: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
         error: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
         confirm: async () => false,
