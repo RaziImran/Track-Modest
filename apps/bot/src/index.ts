@@ -21,6 +21,8 @@ import "./modules/automod/index.js";
 import "./modules/reputation/index.js";
 import "./modules/community/index.js";
 import "./modules/tickets/index.js";
+import "./modules/starboard/index.js";
+import "./modules/birthdays/index.js";
 import "./modules/setup/index.js";
 import "./events/messageUpdate.js";
 import "./events/messageDelete.js";

@@ -1,0 +1,80 @@
+{
+  "birthdays": {
+    "command": {
+      "description": "Manage your birthday and view upcoming birthdays."
+    },
+    "timezone": {
+      "command": {
+        "description": "Manage your timezone for birthday announcements."
+      }
+    },
+    "error": {
+      "notInServer": "Birthday commands must be used in a server.",
+      "failed": "Failed to process birthday command."
+    },
+    "set": {
+      "invalidDate": "Invalid date. Please provide a valid month (1-12) and day (1-31).",
+      "success": "Your birthday has been set to {birthday}."
+    },
+    "remove": {
+      "success": "Your birthday has been removed."
+    },
+    "list": {
+      "title": "Upcoming Birthdays",
+      "empty": "No birthdays are set in this server.",
+      "today": "Today!",
+      "days": "In {days} day(s)"
+    },
+    "config": {
+      "view": {
+        "title": "Birthday Settings",
+        "enabled": "Enabled",
+        "channel": "Announcement Channel",
+        "role": "Birthday Role",
+        "announce": "Announcements",
+        "coingift": "Coin Gift"
+      },
+      "enable": {
+        "success": "Birthday system enabled."
+      },
+      "disable": {
+        "success": "Birthday system disabled."
+      },
+      "channel": {
+        "invalid": "Please select a valid text channel.",
+        "success": "Birthday announcement channel set to {channel}."
+      },
+      "role": {
+        "success": "Birthday role set to {role}."
+      },
+      "announce": {
+        "success": "Birthday announcements are now {state}."
+      },
+      "coingift": {
+        "success": "Birthday coin gift set to {amount}."
+      }
+    },
+    "announce": {
+      "title": "🎂 Happy Birthday!",
+      "body": "Today is {user}'s birthday! 🎉"
+    },
+    "timezone": {
+      "error": {
+        "notInServer": "Timezone commands must be used in a server.",
+        "failed": "Failed to process timezone command."
+      },
+      "set": {
+        "invalid": "Invalid timezone: {timezone}. Please use an IANA timezone like America/New_York.",
+        "success": "Your timezone has been set to {timezone}."
+      },
+      "remove": {
+        "success": "Your timezone has been removed (will use server default)."
+      },
+      "view": {
+        "title": "Your Timezone",
+        "current": "Current Timezone",
+        "unset": "Not set (using server default)"
+      }
+    }
+  }
+}
