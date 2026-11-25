@@ -15,6 +15,8 @@ export type ModuleName =
   | "tickets"
   | "birthdays"
   | "starboard"
+  | "giveaways"
+  | "polls"
   | "core";
 
 export interface CommandContext {

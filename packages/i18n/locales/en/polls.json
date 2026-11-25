@@ -1,0 +1,15 @@
+{
+  "create:modal:title": "Create Poll",
+  "create:modal:question": "Question",
+  "create:modal:duration": "Duration (e.g. 24h, 1h30m)",
+  "create:modal:anonymous": "Anonymous (true/false)",
+  "create:modal:multi": "Multi-choice (true/false)",
+  "created": "Poll created (id: {{id}})",
+  "ended": "Poll ended.",
+  "error": {
+    "notInServer": "Not in server.",
+    "notFound": "Poll not found.",
+    "badDuration": "Invalid duration.",
+    "invalidOptions": "Invalid options format."
+  }
+}

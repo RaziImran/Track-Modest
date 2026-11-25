@@ -13,6 +13,8 @@ export const SettingsCategorySchema = z.enum([
   "Economy & Games",
   "Tickets",
   "Starboard",
+  "Giveaways",
+  "Polls",
   "Birthdays",
   "Advanced",
 ]);
@@ -95,6 +97,13 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "starboard.allowSelfStar",
     "starboard.ignoreNsfw",
   ],
+  Giveaways: [
+    "giveaways.enabled",
+    "giveaways.antiAltMinAge",
+  ],
+  Polls: [
+    "polls.enabled",
+  ],
   Birthdays: [
     "birthdays.enabled",
     "birthdays.channelId",
@@ -119,6 +128,8 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   "Economy & Games": ["economy", "games"],
   Tickets: ["tickets"],
   Starboard: ["starboard"],
+  Giveaways: ["giveaways"],
+  Polls: ["polls"],
   Birthdays: ["birthdays"],
   Advanced: [],
 };
@@ -201,6 +212,9 @@ export const SETTING_LABELS: Record<string, string> = {
   "starboard.threshold": "Starboard threshold",
   "starboard.allowSelfStar": "Allow self-star",
   "starboard.ignoreNsfw": "Ignore NSFW channels",
+  "giveaways.enabled": "Giveaways enabled",
+  "giveaways.antiAltMinAge": "Anti-alt min account age (days)",
+  "polls.enabled": "Polls enabled",
   "birthdays.enabled": "Birthdays enabled",
   "birthdays.channelId": "Birthday announcement channel",
   "birthdays.roleId": "Birthday role",
@@ -221,6 +235,7 @@ export const MODULE_LABELS: Record<string, string> = {
   games: "Games",
   community: "Welcome",
   birthdays: "Birthdays",
+  polls: "Polls",
 };
 
 export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
@@ -236,6 +251,8 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   "Economy & Games": "Economy & Games",
   Tickets: "Tickets",
   Starboard: "Starboard",
+  Giveaways: "Giveaways",
+  Polls: "Polls",
   Birthdays: "Birthdays",
   Advanced: "Advanced",
 };

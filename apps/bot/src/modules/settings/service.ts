@@ -108,6 +108,8 @@ export class SettingsService {
       "Economy & Games": "Economy, wallets, and server games.",
       Tickets: "Support ticket system settings.",
       Starboard: "Starboard settings.",
+      Giveaways: "Giveaway settings.",
+      Polls: "Poll creation and voting settings.",
       Birthdays: "Birthday announcement and role settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
