@@ -105,8 +105,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-04 XP & levels, voice XP, multipliers, level roles, `/rank`, leaderboards (16.4) — 74eccc5
 - [x] COM-05 Starboard (17.1) — b5a10f0
 - [x] COM-06 Birthdays (17.2) — e09e078
-- [ ] COM-07 Polls (17.3)
-- [ ] COM-08 Giveaways (17.4)
+- [x] COM-07 Polls (17.3) — d12ebea
+- [x] COM-08 Giveaways (17.4) — d12ebea
 - [ ] COM-09 Suggestions (17.5)
 - [ ] COM-10 Temp voice channels (18.7)
 - [ ] COM-11 Social feeds (19.1)

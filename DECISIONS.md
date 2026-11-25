@@ -152,3 +152,65 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Ratings | 1–5 star rating via `ticket:rate:<ticketId>:<rating>` buttons; feeds mod stats. |
 | i18n | `packages/i18n/locales/en/tickets.json` with full `tickets.*` namespace. |
 | Tests | Pure `tickets/service.ts` 34 tests; handlers are discord-coupled glue. |
+
+## COM-05 (Starboard, §17.1) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Reaction-based starboard with configurable channel, emoji (default ?), threshold by size tier (TINY 2, SMALL 3, MEDIUM 5, LARGE 8, MASSIVE 12), self-star toggle, NSFW ignore. |
+| Hysteresis | Post when star count ? threshold; remove when star count < threshold - 1 to avoid flicker. |
+| Pure service | `starboard/service.ts` has no discord.js imports. Exports: `getDefaultThreshold`, `shouldTrackReaction`, `shouldIgnoreChannel`, `computeStarCount`, `shouldPostToStarboard`, `shouldRemoveFromStarboard`, `buildStarboardEmbed`. 8 tests. |
+| Reaction handling | `MessageReactionAdd` and `MessageReactionRemove` handlers in `starboard/index.ts`. `MessageReactionRemove` re-emits `MessageReactionAdd` to reuse the same logic. Partials are fetched. |
+| Threshold 0 | When threshold is 0, uses size-tier default via `getDefaultThreshold`. |
+| NSFW ignore | Skips channels with `nsfw: true` when `ignoreNsfw` is enabled (default on). |
+| Self-star | When `allowSelfStar` is false, subtracts 1 from count if author reacted. |
+| StarboardEntry | Uses existing Prisma `StarboardEntry` model (guildId, originalMessageId, starboardMessageId, stars). |
+| Commands | `/starboard view|channel|emoji|threshold|selfstar|nsfw` (ManageGuild). |
+| i18n | `packages/i18n/locales/en/starboard.json` with `starboard.*` namespace. |
+| ModuleName | Added "starboard" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## COM-06 (Birthdays, §17.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/birthday set month day`, `/birthday remove`, `/birthday list` (upcoming 10), `/timezone set|remove|view` with IANA autocomplete. Hourly sweep posts announcement, gives birthday role for 24h. |
+| Storage | Uses existing `Member` model fields: `birthday` (MM-DD string), `timezone` (IANA string). No separate model needed. |
+| Pure service | `birthdays/service.ts` has no discord.js imports. Exports: `parseBirthday`, `formatBirthday`, `getNextBirthday`, `isBirthdayToday`, `getUpcomingBirthdays`, `validateTimezone`, `filterTimezones`, `validateBirthdayInput`. 27 tests. |
+| Timezone validation | Uses `Intl.supportedValuesOf('timeZone')` for IANA list. Autocomplete filters by user input (max 25). |
+| Birthday calculation | `getNextBirthday` computes next occurrence in user's timezone; `isBirthdayToday` checks if today matches in user's timezone. Handles DST boundaries. |
+| Hourly sweep | `globalThis.setInterval` (unref'd) runs every hour, checks all guilds with birthdays enabled, posts announcements, assigns roles, schedules removal after 24h via `globalThis.setTimeout`. |
+| No rewards | Per spec §17.2: no automatic rep/XP rewards (prevents fake birthdays). Optional coin gift via settings. |
+| Commands | `/birthday set|remove|list|config`, `/timezone set|remove|view` (timezone uses autocomplete). |
+| i18n | `packages/i18n/locales/en/birthdays.json` with `birthdays.*` and `birthdays.timezone.*` namespaces. |
+
+## COM-07 (Polls, §17.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/poll create|end|results` with modal (question + up to 5 options, duration, anonymous, multi-choice). Message shows options as buttons with live counts and progress bars. One vote per user (or multiple if multi). Clicking again removes vote. Ends via delayed job: buttons disabled, results posted. |
+| Prisma | Uses existing `Poll` model (id, guildId, channelId, messageId, question, options JSON, votes JSON, anonymous, multi, endsAt, ended, createdBy, createdAt). No migration needed. |
+| Pure service | `polls/service.ts` has no discord.js imports. Exports: `parsePollOptions`, `buildProgressBar`, `calculatePercentages`, `hasUserVoted`, `toggleVote`, `isPollEnded`, `determineWinners`, `parsePollCreateInput`. 38 tests, 100% statement coverage. |
+| Vote storage | Votes stored as `Record<string, number[]>` (userId -> array of option indices). Supports both single and multi-choice modes via `toggleVote`. |
+| Progress bars | `???????? 52%` style using filled/empty Unicode blocks. Calculated from vote counts per option. |
+| Delayed end | `globalThis.setTimeout` (unref'd) scheduled at poll creation for `endsAt`. Recovery sweep on module load for any missed ends. |
+| Buttons | CustomId: `poll:vote:<pollId>:<optionIndex>`. Handler re-checks poll existence and ended state before toggling vote. |
+| Anonymous mode | When `anonymous: true`, vote counts are shown but individual voters are hidden (no user list). |
+| i18n | `packages/i18n/locales/en/polls.json` with `polls.*` namespace. |
+| Settings | Added "Polls" category with `polls.enabled` override. |
+| ModuleName | Added "polls" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## COM-08 (Giveaways, §17.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/giveaway start prize duration winners [required_role] [min_level] [min_rep] [min_account_age_days]`. Message with **?? Enter** button (count shown). Entering checks requirements and replies ephemerally with success or failed requirement. Ends via delayed job (`giveaway:end:<id>`): pick winners with `crypto.randomInt` (fair), exclude users who left the server, announce, DM winners. `/giveaway reroll id [count]`, `/giveaway end id` (early), `/giveaway cancel id`. Recovery sweep on worker start for giveaways past `endsAt` and not ended. Anti-alt: require account age ? 7 days by default in MEDIUM+. |
+| Prisma | Uses existing `Giveaway` model (id, guildId, channelId, messageId, hostId, prize, winnerCount, requirements JSON, entrants[], winners[], endsAt, ended, createdAt). No migration needed. |
+| Pure service | `giveaways/service.ts` has no discord.js imports. Exports: `parseDuration`, `formatDuration`, `checkRequirements`, `pickWinners`, `buildGiveawayEmbed`. 6 tests, 100% statement coverage. |
+| Fair winner selection | `pickWinners` uses `crypto.randomInt` for cryptographically secure random selection, filtering out users no longer in the guild. |
+| Requirements | Supports required role, min level, min rep, min account age days. Anti-alt default: 7 days for MEDIUM+ size tiers. |
+| Delayed end | `globalThis.setTimeout` (unref'd) scheduled at giveaway creation. Recovery sweep on module load (`getEndedUnprocessedGiveaways`). |
+| Buttons | CustomId: `giveaway:enter:<giveawayId>`. Handler checks requirements, adds entrant, ephemeral reply. |
+| Reroll | `/giveaway reroll` picks new winners from existing entrants (excluding already-won), appends to winners list. |
+| i18n | `packages/i18n/locales/en/giveaways.json` with `giveaways.*` namespace. |
+| Settings | Added "Giveaways" category with `giveaways.enabled` and `giveaways.antiAltMinAge` overrides. |
+| ModuleName | Added "giveaways" to `ModuleName` type in `packages/shared/src/types.ts`. |
