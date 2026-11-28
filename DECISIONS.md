@@ -215,6 +215,35 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Giveaways" category with `giveaways.enabled` and `giveaways.antiAltMinAge` overrides. |
 | ModuleName | Added "giveaways" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## COM-10 (Temporary voice channels, §18.7) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Join-to-create voice channels: a designated "? Create a room" voice channel; joining it creates "{username}'s room" in the same category, moves the user there, stores a `TempVoiceChannel` record. Empty rooms deleted after 10 s grace. Owner controls via `/room` subcommands and an in-channel control panel. |
+| Prisma | Uses existing `TempVoiceChannel` model (id, guildId, channelId, ownerId, createdAt). No migration needed. |
+| Pure service | `tempvoice/service.ts` has no discord.js imports. Exports: `buildRoomName`, `computeNextOwner`, `shouldDeleteEmptyRoom`, `validateRename`, `validateLimit`, `authorizeControl`, `validateTarget`, `describePanel`. 27 tests, 100% statement coverage. |
+| Ownership transfer | When the owner leaves and others remain, `computeNextOwner` picks the longest-present remaining member (ties break by most recently joined id). The DB `ownerId` is updated and the panel is re-sent. |
+| Grace period | `EMPTY_CHANNEL_GRACE_MS = 10_000` (10 s). `scheduleDelete` uses `globalThis.setTimeout` (unref'd) to check emptiness after the grace period. |
+| Controls | `/room rename|limit|lock|unlock|hide|unhide|kick|transfer|delete` — each re-checks ownership from the stored record before acting. Rename/limit use modals; others are button actions. Control panel posted in the room's text chat (or first text channel of the category). |
+| Safety | `allowedMentions: { parse: [] }` on all messages. Owner re-verified from DB record on every control action. `validateLimit` caps at 99. |
+| i18n | `packages/i18n/locales/en/tempvoice.json` with `tempvoice:*` namespace. |
+| Settings | Added "Temp Voice" category with `tempvoice.enabled`, `tempvoice.createChannelId`, `tempvoice.defaultLimit` overrides. |
+| ModuleName | Added "tempvoice" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## SUP-03 (Custom commands & auto-responders, §18.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/customcommand create|list|remove` (create opens a modal). Custom commands invoked via `/c name:<autocomplete>` — one registered command avoids Discord's 100-command cap. Auto-responders match message text by `matchMode` (exact/contains/startsWith/regex) with per-responder per-channel cooldown (default 30 s). |
+| Prisma | Uses existing `CustomCommand` model (id, guildId, trigger, kind, matchMode, response JSON, allowedRoles, cooldownSec, uses, createdBy, createdAt). No migration needed. |
+| Pure service | `customcommands/service.ts` has no discord.js imports. Exports: `validateCommandName`, `normalizeCommandName`, `applyTemplateVars`, `renderResponseContent`, `responderMatches`, `selectResponder`, `cooldownRemainingMs`, `isOnCooldown`, `filterAutocomplete`, `coerceCooldown`, `coerceMatchMode`, `DEFAULT_COOLDOWN_SEC`, `TEMPLATE_VARIABLES`. 37 tests, ?80% statement coverage. |
+| Regex safety | `safeRegex.ts` loads `re2` lazily via `createRequire` with a native `RegExp` fallback. Patterns are length-guarded (max 1000 chars). `re2` is not a pinned dependency; the fallback works without it. |
+| Variables | Welcome-template variables plus `{args}`, `{channel}`, `{random:a|b|c}`. Rendering is pure and injectable for tests. |
+| Safety | All responses use `allowedMentions: { parse: [] }`. Role restrictions checked server-side. Autocomplete filtered client-side prefix match (capped at 25). |
+| i18n | `packages/i18n/locales/en/customcommands.json` with `customcommands:*` namespace. |
+| Settings | Added "Custom Commands" category with `customcommands.enabled` and `customcommands.defaultCooldownSec` overrides. |
+| ModuleName | Added "customcommands" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## COM-09 (Suggestions, §17.5) — DONE
 
 | Topic | Decision |
