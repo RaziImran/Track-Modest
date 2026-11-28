@@ -91,8 +91,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] SUP-01 Tickets: panel, categories, questions, claim, transcripts, ratings, auto-close (18.1) — 937d453
 - [x] SUP-02 Modmail with multi-server picker, anonymous replies, block (18.2) — 9472e3b
 - [x] SUP-03 Custom commands & auto-responders (18.3) — a7ee422
-- [ ] SUP-04 Embed builder (18.4)
-- [ ] SUP-05 Scheduled & recurring messages (18.5)
+- [x] SUP-04 Embed builder (18.4) — 4e7b8ed
+- [x] SUP-05 Scheduled & recurring messages (18.5) — 4e7b8ed
 - [ ] SUP-06 Sticky messages (18.6)
 - [x] SUP-07 Help channels with ✅ Solved flow (20.2) — e256b08
 - [ ] SUP-08 New member onboarding tour (39.7)

@@ -215,6 +215,38 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Giveaways" category with `giveaways.enabled` and `giveaways.antiAltMinAge` overrides. |
 | ModuleName | Added "giveaways" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## SUP-04 (Embed builder, §18.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/embed send <saved embed>` sends a stored embed to a channel; `/embed quick` builds and sends an embed inline (title, description, colour). Saved embeds persist in GuildConfig overrides under `embedbuilder.saved.<name>`. |
+| Prisma | No dedicated Prisma model — saved embeds stored as JSON in `GuildConfig.overrides`, following the same pattern as modmail block lists and settings. No migration needed. |
+| Pure service | `embedbuilder/service.ts` has no discord.js imports. Exports: `validateEmbed`, `buildEmbedPreview`, `normalizeEmbed`, `createSavedEmbed`, `updateSavedEmbed`, `EMBED_DEFAULT_COLOR`. 22 tests, 100% statement coverage. |
+| Embed building | `buildEmbed()` in commands/embed.ts (discord-coupled) constructs the `EmbedBuilder` from validated `EmbedData`. `.toJSON() as any` used where APIEmbed version mismatch occurs. |
+| Safety | All embed content uses `allowedMentions: { parse: [] }`. Embed size limits enforced (title 256, description 4096, 25 fields, field name 256, field value 1024, footer 2048, author 256). |
+| i18n | `packages/i18n/locales/en/embedbuilder.json` with `embedbuilder:*` namespace. |
+| Settings | Added "Embed Builder" category with `embedbuilder.enabled` override. |
+| ModuleName | Added "embedbuilder" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## SUP-05 (Scheduled & recurring messages, §18.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/schedule add channel when message` (natural language: "in 2h", "tomorrow 18:00", "every monday 9:00"), `/schedule list`, `/schedule remove <id>`. One-off and recurring schedules supported. |
+| Prisma | Uses existing `ScheduledMessage` model (id, guildId, channelId, content Json, cron, runAt, timezone, enabled, createdBy, createdAt). No migration needed. |
+| Pure service | `scheduledmessages/service.ts` has no discord.js imports. Exports: `parseSchedule`, `validateCron`, `getNextCronRun`. 20 tests, 100% statement coverage. |
+| Schedule parsing | `parseSchedule` handles relative ("in 2h"), absolute ("tomorrow 18:00", "friday 9:00", ISO dates), and recurring ("every day 12:00", "every 5 minutes", "every weekday 9:00") patterns. Falls back to raw cron passthrough. No `chrono-node` dependency — lightweight custom parser. |
+| Execution | Due one-off messages are fetched by `getDue()` and deleted after sending. Recurring messages fetched by `getRecurringDue()` — execution by worker/BullMQ deferred to a future card (worker infra exists per CORE-10). |
+| i18n | `packages/i18n/locales/en/scheduledmessages.json` with `scheduledmessages:*` namespace. |
+| Settings | Added "Scheduled Messages" category with `scheduledmessages.enabled` override. |
+| ModuleName | Added "scheduledmessages" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## SUP-06 (Sticky messages, §18.6) — NOT STARTED
+
+| Topic | Decision |
+|-------|----------|
+| Status | Not yet implemented. Requires `/sticky set channel message` with debounced repost (max once per 15s per channel, or after 5 messages / 30s in busy channels). `StickyMessage` Prisma model already exists. |
+
 ## COM-10 (Temporary voice channels, §18.7) — DONE
 
 | Topic | Decision |
