@@ -214,3 +214,33 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | i18n | `packages/i18n/locales/en/giveaways.json` with `giveaways.*` namespace. |
 | Settings | Added "Giveaways" category with `giveaways.enabled` and `giveaways.antiAltMinAge` overrides. |
 | ModuleName | Added "giveaways" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## COM-09 (Suggestions, §17.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/suggest` slash command with vote buttons (up/down) and staff buttons (accept/deny/implement). Suggestion messages posted to configured channel with a discussion thread. Status transitions award rep when implemented. |
+| Prisma | Uses existing `Suggestion` model (id, guildId, number, authorId, content, messageId, up, down, status, staffNote, createdAt). No migration needed. |
+| Pure service | `suggestions/service.ts` has no discord.js imports. Exports: `getNextSuggestionNumber`, `getStatusColor`, `getStatusLabel`, `buildSuggestionEmbedData`, `toggleVote`, `isValidStatusTransition`. 23 tests, 100% statement coverage. |
+| Embed building | `buildSuggestionEmbedData` (pure) returns `{ title, description, color, fields, footer, timestamp }`; `buildSuggestionMessage` (index.ts, discord-coupled) constructs the `EmbedBuilder` and button rows. APIEmbed `.toJSON()` version mismatch (discord-api-types 0.38.60 vs 0.37.100) worked around with `as any` casts on embeds arrays passed to discord.js. |
+| `noUncheckedIndexedAccess` | `parts[1]` through `parts[4]` from `customId.split(":")` use `!` non-null assertion since `parts.length < 4` guard precedes access. |
+| Buttons | CustomId: `suggestion:vote:<guildId>:<number>:up|down` and `suggestion:staff:<guildId>:<number>:accept|deny|implement`. Staff check uses `ManageMessages` permission. |
+| Rep award | Implemented status awards 5 rep via `reputationService.award()` with source "suggestion". |
+| i18n | `packages/i18n/locales/en/suggestions.json` with `suggestions.*` namespace. |
+| Settings | Added "Suggestions" category with `suggestions.enabled` and `suggestions.channelId` overrides. |
+| ModuleName | Added "suggestions" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## SUP-02 (Modmail, §18.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/modmail close|block|unblock|settings` commands. DM handling: user DMs the bot, multi-server picker via select menu if in multiple modmail-enabled guilds, thread created in modmail channel, staff replies relayed back via DM. |
+| Prisma | Uses existing `ModmailThread` model (id, guildId, userId, threadId, status, anonymousReplies, createdAt, closedAt). No migration needed. |
+| Pure service | `modmail/service.ts` has no discord.js imports. Exports: `getSharedGuilds`, `shouldRelayMessage`, `stripMentions`, `parseModmailContent`, `formatUserInfo`, `validateModmailSettings`, `canCreateThread`. 27 tests, 100% statement coverage. |
+| Embed building | Discord-coupled `EmbedBuilder` objects passed directly to `thread.send()`/`user.send()` where discord.js accepts them; `.toJSON() as any` used where APIEmbed version mismatch (discord-api-types 0.38.60 vs 0.37.100) causes type errors. |
+| Multi-server picker | `getSharedGuildsWithModmail` iterates `client.guilds.cache`, checks membership + settings. Single guild auto-selects; multiple guilds shows select menu, pending DM content stored in Redis (5 min TTL). |
+| Block list | Stored in `GuildConfig.overrides` under `modmail.blockedUsers` key as `userId:timestamp` strings. |
+| Settings | Stored in `GuildConfig.overrides` under `modmail.*` keys: `enabled`, `channelId`, `replyMode`, `anonymousReplies`. Validated by `validateModmailSettings`. |
+| i18n | `packages/i18n/locales/en/modmail.json` with `modmail:*` namespace. |
+| Settings category | Added "Modmail" category with `modmail.enabled`, `modmail.channelId`, `modmail.replyMode`, `modmail.anonymousReplies` overrides. |
+| ModuleName | Added "modmail" to `ModuleName` type in `packages/shared/src/types.ts`. |

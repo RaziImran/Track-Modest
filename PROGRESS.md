@@ -89,7 +89,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 
 ### Member support (SUP)
 - [x] SUP-01 Tickets: panel, categories, questions, claim, transcripts, ratings, auto-close (18.1) — 937d453
-- [ ] SUP-02 Modmail with multi-server picker, anonymous replies, block (18.2)
+- [x] SUP-02 Modmail with multi-server picker, anonymous replies, block (18.2) — 9472e3b
 - [ ] SUP-03 Custom commands & auto-responders (18.3)
 - [ ] SUP-04 Embed builder (18.4)
 - [ ] SUP-05 Scheduled & recurring messages (18.5)
@@ -107,7 +107,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-06 Birthdays (17.2) — e09e078
 - [x] COM-07 Polls (17.3) — d12ebea
 - [x] COM-08 Giveaways (17.4) — d12ebea
-- [ ] COM-09 Suggestions (17.5)
+- [x] COM-09 Suggestions (17.5) — 9472e3b
 - [ ] COM-10 Temp voice channels (18.7)
 - [ ] COM-11 Social feeds (19.1)
 - [ ] COM-12 Outgoing webhooks (19.2)

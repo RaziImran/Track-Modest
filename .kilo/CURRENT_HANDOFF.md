@@ -18,14 +18,14 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-11-24, COM-03 complete)
+## Verified workspace snapshot (2026-11-26, COM-08 complete)
 
-- Latest commits: COM-03 pending commit; COM-02 = `c3215a1`/`8565f22`; SUP-07 = `e256b08`/`2c184e1`; COM-01 = `23d3d7c`/`34c607d`; REP-01–06 = `4b9f8fe`/`3707546`; MOD-20 = `f891dc5`/`e496983`.
-- COM-03 COMPLETE (role menus, §16.3): pure `rolemenu.ts` (checkRoleSafety, validateRoleMenu, computeRoleTransition, checkRequirements, encode/decodeCustomId) 100% covered with 46 tests; `RoleMenu` Prisma model exists (schema.prisma:317-327); repository methods (createRoleMenu, getRoleMenu, getRoleMenusByGuild, updateRoleMenuMessageId, deleteRoleMenu); `/rolemenu create|list|remove` command with modal builder; button/select interaction handlers in `community/index.ts` with `rm:<menuId>:<roleId>` customId; dangerous-permission check at creation time; toggle/unique/add-only modes; per-option requirements (min level/rep/role) enforced; persistent buttons via messageId+DB lookup.
-- COM-02 COMPLETE (auto-roles, §16.2): pure `autoroles.ts` (100% covered), dedicated GuildMemberAdd listener covering bots, verification-gate re-grant on GuildMemberUpdate, `/autoroles` command, `autoroles.*` overrides.
-- Gates verified this session: workspace `pnpm typecheck` 13/13 (exit 0); `pnpm --filter @modest/bot lint` exit 0 (warnings only); 394 bot tests pass (46 new rolemenu tests); rolemenu.ts coverage 96.47% stmts / 93.33% branches / 100% functions.
-- Next: COM-04 (XP & levels, voice XP, multipliers, level roles, `/rank`, leaderboards, §16.4) or SUP-01 (Tickets, §18.1) per Phase 2 dependency order.
-- Working tree has COM-03 changes staged for commit; do not push to `origin` without user approval.
+- Latest fix: `196f3cd fix(i18n): resolve command translation keys`; COM-07 and COM-08 completed in `d12ebea`.
+- Runtime translation now resolves English namespace keys, nested keys, and interpolation parameters instead of returning raw keys. The giveaways locale's duplicate `ended` key is corrected.
+- Checks: workspace typecheck, lint, and test each completed across 13 packages before the fix; after the fix, i18n typecheck/lint and 9 i18n tests passed, and all 534 bot tests passed.
+- Completed feature cards remain COM-01–08 plus SUP-01 and SUP-07. Next ready card: COM-09 (Suggestions, §17.5), followed by COM-10 and SUP-02 per dependency order.
+- Fix-owned paths: `apps/bot/src/core/interactionRouter.ts`, `apps/bot/src/modules/giveaways/index.ts`, `packages/i18n/src/translate.ts`, `packages/i18n/src/translate.test.ts`, `packages/i18n/src/index.ts`, and `packages/i18n/locales/en/giveaways.json` (committed as `196f3cd`).
+- The handoff edit present before this task was preserved and updated. Do not push to `origin` without user approval.
 
 ## New-chat resume checklist
 
