@@ -27,6 +27,7 @@ export type ModuleName =
   | "socialfeeds"
   | "onboarding"
   | "webhooks"
+  | "backups"
   | "core";
 
 export interface CommandContext {

@@ -121,6 +121,7 @@ export class SettingsService {
       "Social Feeds": "Social feed (YouTube, Twitch, RSS, Reddit) settings.",
       "Onboarding Tour": "New member onboarding tour settings.",
       "Webhooks": "Outgoing webhook delivery settings.",
+      "Backups": "Server backup and restore settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

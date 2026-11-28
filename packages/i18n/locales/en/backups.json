@@ -1,0 +1,50 @@
+{
+  "backups": {
+    "command": "Manage server backups (create, restore, list)",
+    "create": {
+      "started": "Creating server backup…",
+      "success": {
+        "title": "Backup created",
+        "body": "Backup **#{id}** created ({size}).\nCaptured {roles} roles and {channels} channels/categories."
+      },
+      "error": "Failed to create backup: {error}"
+    },
+    "restore": {
+      "preview": {
+        "title": "Restore preview — Backup #{id}",
+        "body": "The following changes will be made (missing items only, nothing will be deleted):\n\n{preview}"
+      },
+      "confirm": "This will recreate missing roles, channels, and restore server settings. Continue?",
+      "cancelled": "Restore cancelled.",
+      "complete": {
+        "title": "Restore complete",
+        "body": "Restored **{rolesCreated}** roles, **{channelsCreated}** channels, and **{settingsRestored}** settings from backup #{id}."
+      },
+      "noChanges": "No changes needed — the server already matches this backup.",
+      "error": {
+        "notOwner": "Only the server owner can restore backups.",
+        "ineligible": "Cannot restore: {reason}",
+        "notFound": "Backup not found.",
+        "failed": "Restore failed: {error}"
+      }
+    },
+    "list": {
+      "title": "Server backups",
+      "empty": "No backups found for this server."
+    },
+    "button": {
+      "confirm": "Confirm restore",
+      "cancel": "Cancel"
+    },
+    "auto": {
+      "scheduled": "Weekly auto-backup scheduled for this server.",
+      "completed": "Weekly auto-backup completed (backup #{id}).",
+      "failed": "Weekly auto-backup failed: {error}"
+    },
+    "error": {
+      "notInServer": "This command must be used in a server.",
+      "noPermission": "You need Administrator permission or be the server owner to manage backups.",
+      "moduleNotReady": "Backup module is not ready yet."
+    }
+  }
+}

@@ -4,6 +4,7 @@ import hub from "./hub.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
 import birthdays from "./birthdays.json" with { type: "json" };
 import suggestions from "./suggestions.json" with { type: "json" };
+import backups from "./backups.json" with { type: "json" };
 
 export default {
   logging,
@@ -12,4 +13,5 @@ export default {
   config,
   birthdays,
   suggestions,
+  backups,
 };
