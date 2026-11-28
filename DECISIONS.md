@@ -241,11 +241,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Scheduled Messages" category with `scheduledmessages.enabled` override. |
 | ModuleName | Added "scheduledmessages" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
-## SUP-06 (Sticky messages, §18.6) — NOT STARTED
+## SUP-06 (Sticky messages, §18.6) — DONE
 
 | Topic | Decision |
 |-------|----------|
-| Status | Not yet implemented. Requires `/sticky set channel message` with debounced repost (max once per 15s per channel, or after 5 messages / 30s in busy channels). `StickyMessage` Prisma model already exists. |
+| Status | Implemented (commit `47ddf2d`). `/sticky set channel message` with debounced repost (max once per 15s per channel, or after 5 messages / 30s in busy channels). `StickyMessage` Prisma model already existed — no migration needed. |
+| Pure service | `sticky/service.ts` has no discord.js imports. Exports: `validateStickyContent`, `shouldRepostSticky`, `createStickyRecord`, `updateStickyAfterRepost`, `STICKY_DEBOUNCE_MS`, `STICKY_BUSY_MESSAGE_COUNT`, `STICKY_BUSY_TIME_MS`. 14 tests, 100% statement coverage. |
+| Repost rules | First repost always fires. Within `STICKY_DEBOUNCE_MS` (15s) ? no repost. Busy channel (?5 messages since last repost): requires both count ?5 AND time ?30s (`STICKY_BUSY_TIME_MS`). Quiet channel (0 messages): reposts after debounce based on time alone. |
+| i18n | `packages/i18n/locales/en/stickymessages.json` with `sticky:*` namespace. |
+| Settings | Added "Sticky Messages" category with `stickymessages.enabled` override. |
+| ModuleName | Added "stickymessages" to `ModuleName` type in `packages/shared/src/types.ts`. |
+| Channel cast | `message.channel` cast to text-based channel shape for `.send()` since `noUncheckedIndexedAccess` narrows `DMChannel | TextChannel | ...` to a union without `send`. |
 
 ## COM-10 (Temporary voice channels, §18.7) — DONE
 

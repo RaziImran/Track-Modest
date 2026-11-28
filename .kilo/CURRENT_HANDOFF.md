@@ -18,13 +18,13 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-11-26, COM-08 complete)
+## Verified workspace snapshot (2026-11-28, SUP-06 complete)
 
-- Latest fix: `196f3cd fix(i18n): resolve command translation keys`; COM-07 and COM-08 completed in `d12ebea`.
-- Runtime translation now resolves English namespace keys, nested keys, and interpolation parameters instead of returning raw keys. The giveaways locale's duplicate `ended` key is corrected.
-- Checks: workspace typecheck, lint, and test each completed across 13 packages before the fix; after the fix, i18n typecheck/lint and 9 i18n tests passed, and all 534 bot tests passed.
-- Completed feature cards remain COM-01–08 plus SUP-01 and SUP-07. Next ready card: COM-09 (Suggestions, §17.5), followed by COM-10 and SUP-02 per dependency order.
-- Fix-owned paths: `apps/bot/src/core/interactionRouter.ts`, `apps/bot/src/modules/giveaways/index.ts`, `packages/i18n/src/translate.ts`, `packages/i18n/src/translate.test.ts`, `packages/i18n/src/index.ts`, and `packages/i18n/locales/en/giveaways.json` (committed as `196f3cd`).
+- Latest fix: `47ddf2d feat(stickymessages): implement SUP-06 Sticky Messages module`; SUP-04 (`4e7b8ed`) and SUP-05 (`4e7b8ed`) previously completed; SUP-06 committed as `47ddf2d`.
+- SUP-06: sticky message module with per-channel sticky repost, debounce rules (max once per 15s per channel, or after 5 messages / 30s in busy channels), service at 100% statement coverage, 14 tests pass, typecheck clean, lint 0 errors.
+- SUP-05: additional coverage tests added to push service.ts to 86.86% statements (above 80% threshold).
+- Completed feature cards: COM-01–08, SUP-01–06, SUP-07. Next ready cards: COM-09 (Suggestions, §17.5), COM-10 (Temp Voice, §18.7), SUP-02 (Modmail, §18.2).
+- Fix-owned paths: `apps/bot/src/modules/stickymessages/` (6 new files), `packages/i18n/locales/en/stickymessages.json`, `apps/bot/src/index.ts`, `packages/shared/src/types.ts`, `apps/bot/src/modules/settings/schemas.ts`, `apps/bot/src/modules/settings/service.ts`, `apps/bot/src/modules/scheduledmessages/service.test.ts` (committed as `47ddf2d`).
 - The handoff edit present before this task was preserved and updated. Do not push to `origin` without user approval.
 
 ## New-chat resume checklist
