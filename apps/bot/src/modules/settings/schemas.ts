@@ -25,6 +25,7 @@ export const SettingsCategorySchema = z.enum([
   "Sticky Messages",
   "Social Feeds",
   "Onboarding Tour",
+  "Webhooks",
   "Advanced",
 ]);
 
@@ -154,6 +155,9 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
   "Onboarding Tour": [
     "onboarding.enabled",
   ],
+  "Webhooks": [
+    "webhooks.enabled",
+  ],
   Advanced: [],
 };
 
@@ -183,6 +187,7 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   "Sticky Messages": ["stickymessages"],
   "Social Feeds": ["socialfeeds"],
   "Onboarding Tour": ["onboarding"],
+  "Webhooks": ["webhooks"],
   Advanced: [],
 };
 
@@ -288,6 +293,7 @@ export const SETTING_LABELS: Record<string, string> = {
   "stickymessages.enabled": "Sticky messages enabled",
   "socialfeeds.enabled": "Social feeds enabled",
   "onboarding.enabled": "Onboarding tour enabled",
+  "webhooks.enabled": "Outgoing webhooks enabled",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -310,6 +316,7 @@ export const MODULE_LABELS: Record<string, string> = {
   stickymessages: "Sticky Messages",
   socialfeeds: "Social Feeds",
   onboarding: "Onboarding Tour",
+  webhooks: "Webhooks",
   birthdays: "Birthdays",
   polls: "Polls",
   suggestions: "Suggestions",
@@ -340,5 +347,6 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   "Sticky Messages": "Sticky Messages",
   "Social Feeds": "Social Feeds",
   "Onboarding Tour": "Onboarding Tour",
+  "Webhooks": "Webhooks",
   Advanced: "Advanced",
 };

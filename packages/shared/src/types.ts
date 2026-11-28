@@ -26,6 +26,7 @@ export type ModuleName =
   | "stickymessages"
   | "socialfeeds"
   | "onboarding"
+  | "webhooks"
   | "core";
 
 export interface CommandContext {

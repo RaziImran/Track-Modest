@@ -1,0 +1,18 @@
+{
+  "webhook": {
+    "add": "Add outgoing webhook",
+    "remove": "Remove outgoing webhook",
+    "list": "List outgoing webhooks",
+    "test": "Test outgoing webhook",
+    "added": "Webhook added (secret generated). Events: {{events}}",
+    "removed": "Webhook removed.",
+    "notFound": "Webhook not found or already inactive.",
+    "none": "No outgoing webhooks configured.",
+    "listHeader": "Outgoing webhooks:",
+    "invalidUrl": "Invalid webhook URL. Must be http or https.",
+    "notInServer": "This command must be run in a server.",
+    "testDelivered": "Test event delivered to webhook.",
+    "testFailed": "Test delivery failed: {{error}}",
+    "deliveryFailed": "Webhook delivery failed after 3 attempts: {{error}}"
+  }
+}
