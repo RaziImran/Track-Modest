@@ -268,6 +268,29 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Temp Voice" category with `tempvoice.enabled`, `tempvoice.createChannelId`, `tempvoice.defaultLimit` overrides. |
 | ModuleName | Added "tempvoice" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## COM-11 (Social feeds, §19.1) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/feed add|remove|list` commands for YouTube, Twitch, RSS/Atom, Reddit sources. BullMQ poll jobs with configurable intervals (YouTube 10m, Twitch 3m, RSS 15m, Reddit 15m). `lastItemId` dedup; first add records newest item without posting. Template `{title}`, `{url}`, `{author}` with explicit `allowedMentions.roles` ping. Guild limit: 5 feeds free. |
+| Prisma | Uses existing `Feed` model (id, guildId, type, source, channelId, message, pingRoleId, lastItemId, createdAt). No migration needed. |
+| Pure service | `socialfeeds/service.ts` has no discord.js imports. Exports: `checkFeedLimit`, `pollIntervalMinutes`, `validateSource`, `parseFeedItem`. 27 tests, 99.13% statement coverage. |
+| Dependency | `rss-parser` intentionally NOT a hard dependency — jobs.ts accepts injected `FeedFetcher`/`FeedParser`. Worker wiring must supply a parser at startup. |
+| i18n | `packages/i18n/locales/en/socialfeeds.json` with `socialfeeds:*` namespace. |
+| Settings | Added "Social Feeds" category with `socialfeeds.enabled` override. |
+| ModuleName | Added "socialfeeds" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## SUP-08 (New member onboarding tour, §39.7) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/tour show|reset|skip` commands. Personal ephemeral tour shown when a member first uses any bot command: 4 steps (Hub ? Profile ? Nova ? Games) with Next/Skip tour buttons. Completing awards "Explorer" badge + 100 coins. First-time per-feature hints show one-line tip. |
+| Prisma | New `OnboardingTour` model (guildId, userId, step, completed, badgeAwarded, coinsAwarded, updatedAt, createdAt) with composite `@@id([guildId, userId])`. Migration needed. |
+| Pure service | `onboarding/service.ts` has no discord.js imports. Exports: `getTourState`, `shouldShowTour`, `advanceStep`, `completeTour`, `awardCompletion`. 9 tests, 100% statement coverage. |
+| i18n | `packages/i18n/locales/en/onboarding.json` with `onboarding:*` namespace. |
+| Settings | Added "Onboarding Tour" category with `onboarding.enabled` override. |
+| ModuleName | Added "onboarding" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-03 (Custom commands & auto-responders, §18.3) — DONE
 
 | Topic | Decision |

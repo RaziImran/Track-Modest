@@ -18,14 +18,17 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-11-28, SUP-06 complete)
+## Verified workspace snapshot (2026-11-28, COM-11 + SUP-08 complete)
 
-- Latest fix: `47ddf2d feat(stickymessages): implement SUP-06 Sticky Messages module`; SUP-04 (`4e7b8ed`) and SUP-05 (`4e7b8ed`) previously completed; SUP-06 committed as `47ddf2d`.
-- SUP-06: sticky message module with per-channel sticky repost, debounce rules (max once per 15s per channel, or after 5 messages / 30s in busy channels), service at 100% statement coverage, 14 tests pass, typecheck clean, lint 0 errors.
-- SUP-05: additional coverage tests added to push service.ts to 86.86% statements (above 80% threshold).
-- Completed feature cards: COM-01–08, SUP-01–06, SUP-07. Next ready cards: COM-09 (Suggestions, §17.5), COM-10 (Temp Voice, §18.7), SUP-02 (Modmail, §18.2).
-- Fix-owned paths: `apps/bot/src/modules/stickymessages/` (6 new files), `packages/i18n/locales/en/stickymessages.json`, `apps/bot/src/index.ts`, `packages/shared/src/types.ts`, `apps/bot/src/modules/settings/schemas.ts`, `apps/bot/src/modules/settings/service.ts`, `apps/bot/src/modules/scheduledmessages/service.test.ts` (committed as `47ddf2d`).
-- The handoff edit present before this task was preserved and updated. Do not push to `origin` without user approval.
+- Latest commit: `7f8d899 feat(socialfeeds,onboarding): implement COM-11 Social Feeds and SUP-08 Onboarding Tour`
+- SUP-06 previously committed as `47ddf2d`; SUP-04/SUP-05 as `4e7b8ed`.
+- COM-11: social feed module with /feed add|remove|list, BullMQ poll jobs (YouTube 10m, Twitch 3m, RSS 15m, Reddit 15m), lastItemId dedup, 5-feed guild limit, service.ts 99.13% coverage (27 tests).
+- SUP-08: onboarding tour with /tour show|reset|skip, per-(guild,user) progress, 4-step tour (Hub→Profile→Nova→Games), Explorer badge + 100 coins, service.ts 100% coverage (9 tests).
+- Prisma schema: OnboardingTour model added with composite @@id([guildId,userId]); client regenerated.
+- ModuleName updated: added "socialfeeds" and "onboarding". Settings categories/labels added for both.
+- Completed feature cards: COM-01–11, SUP-01–08, SUP-07. Remaining Phase 2: COM-12 (webhooks, subagent hit 429 — retry later), COM-13 (backups, Backup model exists), COM-14 (analytics, DailyGuildStat exists), MOD-17 (blocked: dashboard exports {}), SUP-09 (needs AI layer).
+- Fix-owned paths: apps/bot/src/modules/socialfeeds/ (7 files), apps/bot/src/modules/onboarding/ (7 files), packages/i18n/locales/en/{onboarding,socialfeeds}.json, apps/bot/src/index.ts, packages/shared/src/types.ts, apps/bot/src/modules/settings/{schemas,service}.ts, packages/db/prisma/schema.prisma (committed as 7f8d899).
+- Do not push to origin without user approval.
 
 ## New-chat resume checklist
 

@@ -95,7 +95,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] SUP-05 Scheduled & recurring messages (18.5) — 4e7b8ed
 - [x] SUP-06 Sticky messages (18.6) — 47ddf2d
 - [x] SUP-07 Help channels with ✅ Solved flow (20.2) — e256b08
-- [ ] SUP-08 New member onboarding tour (39.7)
+- [x] SUP-08 New member onboarding tour (39.7) — 7f8d899
 - [ ] SUP-09 `/why` explanations & Nova server knowledge answers (24.3, 22.4)
 
 ### Community (COM)
@@ -109,7 +109,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-08 Giveaways (17.4) — d12ebea
 - [x] COM-09 Suggestions (17.5) — 9472e3b
 - [x] COM-10 Temp voice channels (18.7) — a7ee422
-- [ ] COM-11 Social feeds (19.1)
+- [x] COM-11 Social feeds (19.1) — 7f8d899
 - [ ] COM-12 Outgoing webhooks (19.2)
 - [ ] COM-13 Backups & restore (19.3)
 - [ ] COM-14 Analytics & weekly report (19.4–19.5)
