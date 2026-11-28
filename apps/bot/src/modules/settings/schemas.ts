@@ -12,10 +12,12 @@ export const SettingsCategorySchema = z.enum([
   "Nova",
   "Economy & Games",
   "Tickets",
+  "Modmail",
   "Starboard",
   "Giveaways",
   "Polls",
   "Birthdays",
+  "Suggestions",
   "Advanced",
 ]);
 
@@ -89,6 +91,12 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "tickets.transcriptChannelId",
     "tickets.channelId",
   ],
+  Modmail: [
+    "modmail.enabled",
+    "modmail.channelId",
+    "modmail.replyMode",
+    "modmail.anonymousReplies",
+  ],
   Starboard: [
     "starboard.enabled",
     "starboard.channelId",
@@ -111,6 +119,10 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "birthdays.announceEnabled",
     "birthdays.coinGiftAmount",
   ],
+  Suggestions: [
+    "suggestions.enabled",
+    "suggestions.channelId",
+  ],
   Advanced: [],
 };
 
@@ -127,10 +139,12 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   Nova: ["nova"],
   "Economy & Games": ["economy", "games"],
   Tickets: ["tickets"],
+  Modmail: ["modmail"],
   Starboard: ["starboard"],
   Giveaways: ["giveaways"],
   Polls: ["polls"],
   Birthdays: ["birthdays"],
+  Suggestions: ["suggestions"],
   Advanced: [],
 };
 
@@ -206,6 +220,10 @@ export const SETTING_LABELS: Record<string, string> = {
   "tickets.autoCloseHours": "Auto-close after inactivity (hours)",
   "tickets.transcriptChannelId": "Transcript log channel",
   "tickets.channelId": "Ticket parent channel/category",
+  "modmail.enabled": "Modmail enabled",
+  "modmail.channelId": "Modmail channel",
+  "modmail.replyMode": "Reply mode (all or prefix)",
+  "modmail.anonymousReplies": "Anonymous staff replies",
   "starboard.enabled": "Starboard enabled",
   "starboard.channelId": "Starboard channel",
   "starboard.emoji": "Starboard emoji",
@@ -220,6 +238,8 @@ export const SETTING_LABELS: Record<string, string> = {
   "birthdays.roleId": "Birthday role",
   "birthdays.announceEnabled": "Birthday announcements",
   "birthdays.coinGiftAmount": "Birthday coin gift amount",
+  "suggestions.enabled": "Suggestions enabled",
+  "suggestions.channelId": "Suggestions channel",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -230,12 +250,14 @@ export const MODULE_LABELS: Record<string, string> = {
   rep: "Reputation",
   xp: "XP & Levels",
   tickets: "Tickets",
+  modmail: "Modmail",
   nova: "Nova (AI)",
   economy: "Economy",
   games: "Games",
   community: "Welcome",
   birthdays: "Birthdays",
   polls: "Polls",
+  suggestions: "Suggestions",
 };
 
 export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
@@ -250,9 +272,11 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   Nova: "Nova (AI)",
   "Economy & Games": "Economy & Games",
   Tickets: "Tickets",
+  Modmail: "Modmail",
   Starboard: "Starboard",
   Giveaways: "Giveaways",
   Polls: "Polls",
   Birthdays: "Birthdays",
+  Suggestions: "Suggestions",
   Advanced: "Advanced",
 };

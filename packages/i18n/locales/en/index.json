@@ -3,6 +3,7 @@ import moderation from "./moderation.json" with { type: "json" };
 import hub from "./hub.json" with { type: "json" };
 import config from "./config.json" with { type: "json" };
 import birthdays from "./birthdays.json" with { type: "json" };
+import suggestions from "./suggestions.json" with { type: "json" };
 
 export default {
   logging,
@@ -10,4 +11,5 @@ export default {
   hub,
   config,
   birthdays,
+  suggestions,
 };

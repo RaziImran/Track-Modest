@@ -107,10 +107,12 @@ export class SettingsService {
       Nova: "AI companion settings.",
       "Economy & Games": "Economy, wallets, and server games.",
       Tickets: "Support ticket system settings.",
+      Modmail: "Modmail (DM-to-thread relay) settings.",
       Starboard: "Starboard settings.",
       Giveaways: "Giveaway settings.",
       Polls: "Poll creation and voting settings.",
       Birthdays: "Birthday announcement and role settings.",
+      Suggestions: "Suggestion system settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

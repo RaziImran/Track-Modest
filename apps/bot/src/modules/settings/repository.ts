@@ -59,12 +59,17 @@ export async function setOverride(
   });
 }
 
-async function getOverrides(guildId: string): Promise<Record<string, unknown>> {
+export async function getOverrides(guildId: string): Promise<Record<string, unknown>> {
   const row = await prisma.guildConfig.findUnique({
     where: { guildId },
     select: { overrides: true },
   });
   return (row?.overrides as Record<string, unknown>) ?? {};
+}
+
+export async function getOverride(guildId: string, path: string): Promise<unknown> {
+  const overrides = await getOverrides(guildId);
+  return overrides[path];
 }
 
 export async function removeOverride(

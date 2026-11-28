@@ -1,0 +1,38 @@
+{
+  "suggestions": {
+    "error": {
+      "notInServer": "Suggestions can only be submitted in a server.",
+      "disabled": "The suggestions module is not enabled on this server.",
+      "noChannel": "No suggestions channel has been configured. Ask an admin to set one up.",
+      "invalidChannel": "The configured suggestions channel is invalid.",
+      "postFailed": "Failed to post your suggestion. Please try again.",
+      "notFound": "That suggestion could not be found.",
+      "updateFailed": "Failed to update the suggestion. Please try again.",
+      "noPermission": "You do not have permission to perform this action."
+    },
+    "success": {
+      "created": "Your suggestion **#{number}** has been posted in {channel}. A discussion thread has been created."
+    },
+    "dm": {
+      "statusChanged": {
+        "title": "Your suggestion #{number} was updated",
+        "content": "Your suggestion **#{number}** has been marked as **{status}**.",
+        "body": "Status: **{status}**"
+      },
+      "repAwarded": "Rep Awarded"
+    },
+    "button": {
+      "upvote": "👍 Upvote",
+      "downvote": "👎 Downvote",
+      "accept": "Accept",
+      "deny": "Deny",
+      "implement": "Implemented"
+    },
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "denied": "Denied",
+      "implemented": "Implemented"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "modmail": {
+    "dm": {
+      "noServers": "You don't share any servers with modmail enabled.",
+      "chooseServer": "Please select which server you'd like to contact:",
+      "selectServer": "Choose a server...",
+      "sent": "Your message has been sent to the staff team."
+    },
+    "thread": {
+      "title": "Modmail — {user}",
+      "anonymous": "Staff",
+      "closedByStaff": "This modmail thread has been closed by staff."
+    },
+    "close": {
+      "notInThread": "This command must be used inside a modmail thread.",
+      "notModmailThread": "This thread is not an active modmail thread.",
+      "noReason": "No reason provided",
+      "dmTitle": "Modmail Thread Closed",
+      "dmBody": "Your modmail thread has been closed by staff.\nReason: {reason}",
+      "success": "Thread closed. Reason: {reason}"
+    },
+    "block": {
+      "notInServer": "That user is not in this server.",
+      "cannotBlockStaff": "You cannot block a staff member from modmail.",
+      "success": "Blocked {user} from modmail."
+    },
+    "unblock": {
+      "success": "Unblocked {user} from modmail."
+    },
+    "settings": {
+      "title": "Modmail Settings",
+      "updated": "Modmail settings updated.",
+      "noChannel": "No channel configured",
+      "fieldEnabled": "Enabled",
+      "fieldChannel": "Channel",
+      "fieldReplyMode": "Reply Mode",
+      "fieldAnonymous": "Anonymous Replies",
+      "replyModeAll": "All staff messages",
+      "replyModePrefix": "Prefix only (!r)"
+    },
+    "error": {
+      "notInServer": "Modmail commands can only be used inside a server.",
+      "guildNotFound": "Server not found.",
+      "disabled": "Modmail is not enabled on this server.",
+      "invalidChannel": "The configured modmail channel is invalid.",
+      "threadNotFound": "Modmail thread not found.",
+      "blocked": "You are blocked from using modmail on this server.",
+      "notYourMenu": "This menu is not for you.",
+      "noPendingMessage": "No pending message found. Please try again.",
+      "noChannel": "A modmail channel must be configured before enabling.",
+      "invalidChannel": "Invalid channel ID."
+    }
+  }
+}

@@ -13,10 +13,12 @@ export type ModuleName =
   | "economy"
   | "games"
   | "tickets"
+  | "modmail"
   | "birthdays"
   | "starboard"
   | "giveaways"
   | "polls"
+  | "suggestions"
   | "core";
 
 export interface CommandContext {
