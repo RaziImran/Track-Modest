@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "shown": "Server analytics available. Use /stats server for a quick summary.",
+    "server": {
+      "title": "Server stats",
+      "messages": "Messages: {{count}}",
+      "joins": "Joins: {{count}}",
+      "leaves": "Leaves: {{count}}",
+      "netGrowth": "Net growth: {{count}}",
+      "activeUsers": "Active users: {{count}}",
+      "voiceMinutes": "Voice minutes: {{count}}",
+      "automodHits": "Automod hits: {{count}}",
+      "modActions": "Mod actions: {{count}}",
+      "busiestHour": "Busiest hour: {{hour}}:00"
+    }
+  },
+  "weekly": {
+    "title": "Weekly health report",
+    "optOut": "Opt out"
+  }
+}

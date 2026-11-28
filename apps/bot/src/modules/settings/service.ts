@@ -122,6 +122,7 @@ export class SettingsService {
       "Onboarding Tour": "New member onboarding tour settings.",
       "Webhooks": "Outgoing webhook delivery settings.",
       "Backups": "Server backup and restore settings.",
+      "Analytics": "Analytics and weekly health report settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

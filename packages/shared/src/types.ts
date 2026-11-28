@@ -28,6 +28,7 @@ export type ModuleName =
   | "onboarding"
   | "webhooks"
   | "backups"
+  | "analytics"
   | "core";
 
 export interface CommandContext {
