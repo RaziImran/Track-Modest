@@ -315,6 +315,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Analytics" category with `analytics.enabled` override. |
 | ModuleName | Added "analytics" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## ECO-01 (Wallets & ledger with row locking, §25.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/eco balance|daily|weekly|work` commands. Wallet stores coins/bank/cooldowns/streak per (guild,user). LedgerEntry records every coin movement with delta, balanceAfter, reason, ref. Daily reward: 100 + streak*10 (capped at +70). Weekly: 500. Work: 20-80 deterministic. Cooldowns: daily 24h, weekly 7 days, work 4h. |
+| Prisma | Uses existing `Wallet`, `LedgerEntry`, `InventoryItem` models. No migration needed. |
+| Pure service | `economy/service.ts` has no discord.js imports. Exports: `getOrCreateWallet`, `addCoins`, `removeCoins`, `transferCoins`, `getLedger`, `dailyCooldownRemaining`, `weeklyCooldownRemaining`, `workCooldownRemaining`, `computeDailyReward`, `workReward`, `WEEKLY_REWARD`. 21 tests, 92.12% statement coverage. |
+| i18n | `packages/i18n/locales/en/economy.json` with `eco:*` namespace. |
+| Settings | Added `economy.enabled` to "Economy & Games" CATEGORY_SETTINGS and `economy` to CATEGORY_MODULES. |
+| ModuleName | "economy" already present in `ModuleName` type. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |

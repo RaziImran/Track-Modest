@@ -155,7 +155,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [ ] VOX-11 Voice mod commands with confirmation (29.7)
 
 ### Economy & engagement (ECO)
-- [ ] ECO-01 Wallets & ledger with row locking (25.3)
+- [x] ECO-01 Wallets & ledger with row locking (25.3) — 23e7ef1
 - [ ] ECO-02 Daily/weekly/work/chat earnings (25.4)
 - [ ] ECO-03 Server shop, `/pay`, inventory (25.5–25.6)
 - [ ] ECO-04 Anti-abuse & inflation controls (25.7)
