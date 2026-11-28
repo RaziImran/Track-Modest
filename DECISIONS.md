@@ -292,6 +292,29 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Webhooks" category with `webhooks.enabled` override. |
 | ModuleName | Added "webhooks" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## COM-13 (Server backups & restore, §19.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/backup create|restore|list` commands. Backup captures roles, channels, and server settings (no messages, no member list for privacy/size). Weekly auto-backup (Monday 03:00 UTC) via BullMQ, retention: 4 free / 10 premium. Restore is owner-only, shows diff preview with confirm/cancel buttons, creates missing items only (never deletes). |
+| Prisma | Uses existing `Backup` model (id BigInt, guildId, createdBy, data JSON, sizeBytes, createdAt). No migration needed. |
+| Pure service | `backups/service.ts` has no discord.js imports. Exports: `BackupServiceImpl` with `create`, `get`, `list`, `computeDiff`, `checkRestoreEligibility`, `formatDiffPreview`. 15 tests, 92.42% statement coverage. |
+| Diff logic | `computeDiff` compares backup vs current server state by role name (skipping @everyone/managed) and channel name+parent key. Only missing items are flagged for creation. Settings diff compares name, verificationLevel, systemChannelId. |
+| i18n | `packages/i18n/locales/en/backups.json` with `backups:*` namespace. |
+| Settings | Added "Backups" category with `backups.enabled` override. |
+| ModuleName | Added "backups" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
+## COM-14 (Analytics & weekly health report, §19.4-19.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/stats server` command. Redis counters flushed to `DailyGuildStat` every 10 min (upsert, increment). `activeUsers` via Redis HyperLogLog `PFADD`/`PFCOUNT`. Weekly health report: Monday 10:00 guild timezone, DMs owner with new/left members, messages, busiest hour, automod hits, raids blocked, cases by type, open reports, top 3 helpers by rep, strictness/size recommendations. Opt-out button. |
+| Prisma | Uses existing `DailyGuildStat` model (id BigInt, guildId, date, messages, joins, leaves, voiceMinutes, automodHits, modActions, activeUsers, createdAt). No migration needed. |
+| Pure service | `analytics/service.ts` has no discord.js imports. Exports stats computation, weekly report formatting, opt-out logic. 7 tests, 98.31% statement coverage. |
+| i18n | `packages/i18n/locales/en/analytics.json` with `analytics:*` namespace. |
+| Settings | Added "Analytics" category with `analytics.enabled` override. |
+| ModuleName | Added "analytics" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |

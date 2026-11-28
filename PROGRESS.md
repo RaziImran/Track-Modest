@@ -111,8 +111,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-10 Temp voice channels (18.7) — a7ee422
 - [x] COM-11 Social feeds (19.1) — 7f8d899
 - [x] COM-12 Outgoing webhooks (19.2) — 2e0ce61
-- [ ] COM-13 Backups & restore (19.3)
-- [ ] COM-14 Analytics & weekly report (19.4–19.5)
+- [x] COM-13 Backups & restore (19.3) — a281b58
+- [x] COM-14 Analytics & weekly report (19.4–19.5) — 41b94d3
 - [ ] COM-15 Friends, rivals, gifting (40.5)
 
 ### Reputation (REP)

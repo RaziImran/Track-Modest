@@ -18,14 +18,15 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-11-28, COM-11 + SUP-08 + COM-12 complete)
+## Verified workspace snapshot (2026-11-28, COM-13 + COM-14 complete)
 
-- Latest commit: `2e0ce61 feat(webhooks): implement COM-12 Outgoing Webhooks`
-- COM-11 previously committed as `7f8d899`; SUP-08 as `7f8d899`; SUP-06 as `47ddf2d`.
-- COM-12: outgoing webhook module with /webhook add|remove|list|test, HMAC-SHA256 signing, 3-attempt exponential backoff retry (1s/4s/16s), OutgoingWebhook Prisma model, service.ts 100% coverage (24 tests), typecheck clean, lint 0 errors.
-- Completed feature cards: COM-01–12, SUP-01–08, SUP-07.
-- Remaining: COM-13 (backups, Backup model exists), COM-14 (analytics, DailyGuildStat exists), MOD-17 (blocked: @modest/dashboard exports {}), SUP-09 (needs AI layer).
-- Fix-owned paths: apps/bot/src/modules/webhooks/ (7 files), packages/i18n/locales/en/webhooks.json, apps/bot/src/index.ts, packages/shared/src/types.ts, apps/bot/src/modules/settings/{schemas,service}.ts (committed as 2e0ce61).
+- Latest commit: `41b94d3 feat(analytics): implement COM-14 Analytics & Weekly Report`
+- COM-13 previously committed as `a281b58`; COM-12 as `2e0ce61`; COM-11/SUP-08 as `7f8d899`; SUP-06 as `47ddf2d`.
+- COM-13: backups module with /backup create|restore|list, weekly auto-backup BullMQ job, diff preview with confirm/cancel, owner-only restore missing-items-only, service.ts 92.42% coverage (15 tests), typecheck clean, lint 0 errors.
+- COM-14: analytics module with /stats server command, DailyGuildStat repository, weekly health report (Monday 10:00), Redis counters + HyperLogLog active users, opt-out button, service.ts 98.31% coverage (7 tests), typecheck clean, lint 0 errors.
+- Completed feature cards: COM-01–14, SUP-01–08, SUP-07.
+- Remaining: MOD-17 (blocked: @modest/dashboard exports {}), SUP-09 (needs AI layer).
+- Fix-owned paths: apps/bot/src/modules/backups/ (8 files), apps/bot/src/modules/analytics/ (8 files), packages/i18n/locales/en/{backups,analytics}.json, apps/bot/src/index.ts, packages/shared/src/types.ts, apps/bot/src/modules/settings/{schemas,service}.ts (COM-13: a281b58, COM-14: 41b94d3).
 - Do not push to origin without user approval.
 
 ## New-chat resume checklist
