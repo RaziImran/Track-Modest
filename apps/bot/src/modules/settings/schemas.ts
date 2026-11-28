@@ -22,6 +22,7 @@ export const SettingsCategorySchema = z.enum([
   "Temp Voice",
   "Embed Builder",
   "Scheduled Messages",
+  "Sticky Messages",
   "Advanced",
 ]);
 
@@ -142,6 +143,9 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
   "Scheduled Messages": [
     "scheduledmessages.enabled",
   ],
+  "Sticky Messages": [
+    "stickymessages.enabled",
+  ],
   Advanced: [],
 };
 
@@ -168,6 +172,7 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   "Temp Voice": ["tempvoice"],
   "Embed Builder": ["embedbuilder"],
   "Scheduled Messages": ["scheduledmessages"],
+  "Sticky Messages": ["stickymessages"],
   Advanced: [],
 };
 
@@ -270,6 +275,7 @@ export const SETTING_LABELS: Record<string, string> = {
   "tempvoice.defaultLimit": "Default user limit per room",
   "embedbuilder.enabled": "Embed builder enabled",
   "scheduledmessages.enabled": "Scheduled messages enabled",
+  "stickymessages.enabled": "Sticky messages enabled",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -289,6 +295,7 @@ export const MODULE_LABELS: Record<string, string> = {
   tempvoice: "Temp Voice",
   embedbuilder: "Embed Builder",
   scheduledmessages: "Scheduled Messages",
+  stickymessages: "Sticky Messages",
   birthdays: "Birthdays",
   polls: "Polls",
   suggestions: "Suggestions",
@@ -316,5 +323,6 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   "Temp Voice": "Temp Voice",
   "Embed Builder": "Embed Builder",
   "Scheduled Messages": "Scheduled Messages",
+  "Sticky Messages": "Sticky Messages",
   Advanced: "Advanced",
 };

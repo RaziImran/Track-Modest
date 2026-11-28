@@ -1,0 +1,11 @@
+{
+  "stickymessages": {
+    "error:notInServer": "This command can only be used in a server.",
+    "error:invalid": "Invalid sticky message: {error}",
+    "error:none": "No sticky message set for this channel.",
+    "success:set": "Sticky message set for {channel}.",
+    "success:removed": "Sticky message removed from {channel}.",
+    "list:none": "No sticky messages for this server.",
+    "list:header": "Sticky messages ({count}):"
+  }
+}

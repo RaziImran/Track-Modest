@@ -66,6 +66,53 @@ describe("Scheduled Messages Service", () => {
       expect(result.runAt!.getUTCHours()).toBe(15);
       expect(result.runAt!.getUTCMinutes()).toBe(30);
     });
+
+    it("parses US date '12/25/2024 3:30pm'", () => {
+      const result = parseSchedule({ when: "12/25/2024 3:30pm", timezone: "UTC" });
+      expect(result.error).toBeUndefined();
+      expect(result.runAt).toBeInstanceOf(Date);
+      expect(result.runAt!.getUTCFullYear()).toBe(2024);
+      expect(result.runAt!.getUTCMonth()).toBe(11);
+      expect(result.runAt!.getUTCDate()).toBe(25);
+      expect(result.runAt!.getUTCHours()).toBe(15);
+      expect(result.runAt!.getUTCMinutes()).toBe(30);
+    });
+
+    it("parses 'today 9:00'", () => {
+      const result = parseSchedule({ when: "today 9:00", timezone: "UTC" });
+      expect(result.error).toBeUndefined();
+      expect(result.runAt).toBeInstanceOf(Date);
+      expect(result.runAt!.getUTCHours()).toBe(9);
+    });
+
+    it("parses 'today 9:00am'", () => {
+      const result = parseSchedule({ when: "today 9:00am", timezone: "UTC" });
+      expect(result.error).toBeUndefined();
+      expect(result.runAt).toBeInstanceOf(Date);
+      expect(result.runAt!.getUTCHours()).toBe(9);
+    });
+
+    it("parses 'today 9:00pm'", () => {
+      const result = parseSchedule({ when: "today 9:00pm", timezone: "UTC" });
+      expect(result.error).toBeUndefined();
+      expect(result.runAt).toBeInstanceOf(Date);
+      expect(result.runAt!.getUTCHours()).toBe(21);
+    });
+
+    it("parses simple time '18:00'", () => {
+      const result = parseSchedule({ when: "18:00", timezone: "UTC" });
+      expect(result.error).toBeUndefined();
+      expect(result.runAt).toBeInstanceOf(Date);
+      expect(result.runAt!.getUTCHours()).toBe(18);
+    });
+
+    it("parses simple time with ampm '6:30pm'", () => {
+      const result = parseSchedule({ when: "6:30pm", timezone: "UTC" });
+      expect(result.error).toBeUndefined();
+      expect(result.runAt).toBeInstanceOf(Date);
+      expect(result.runAt!.getUTCHours()).toBe(18);
+      expect(result.runAt!.getUTCMinutes()).toBe(30);
+    });
   });
 
   describe("parseSchedule — recurring", () => {

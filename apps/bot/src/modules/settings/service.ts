@@ -117,6 +117,7 @@ export class SettingsService {
       "Temp Voice": "Temporary voice channel settings.",
       "Embed Builder": "Embed builder settings.",
       "Scheduled Messages": "Scheduled and recurring message settings.",
+      "Sticky Messages": "Sticky message settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

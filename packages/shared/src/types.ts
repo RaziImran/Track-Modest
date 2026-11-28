@@ -23,6 +23,7 @@ export type ModuleName =
   | "tempvoice"
   | "embedbuilder"
   | "scheduledmessages"
+  | "stickymessages"
   | "core";
 
 export interface CommandContext {
