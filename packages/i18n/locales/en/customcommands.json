@@ -1,0 +1,29 @@
+{
+  "customcommands": {
+    "error": {
+      "notInServer": "Custom commands must be managed in a server.",
+      "failed": "Failed to manage custom commands.",
+      "notFound": "Custom command not found."
+    },
+    "list": {
+      "title": "Custom Commands & Auto-responders",
+      "empty": "No custom commands or auto-responders are configured on this server."
+    },
+    "removed": "Custom command #{id} removed.",
+    "builder": {
+      "title": "Create Custom Command",
+      "nameLabel": "Command name",
+      "responseLabel": "Response",
+      "responsePlaceholder": "Hello {user}! Args: {args}. Try {random:hi|hey|yo}.",
+      "invalidName": "Invalid command name ({reason}). Use 1-32 lowercase letters, numbers, dashes, or underscores.",
+      "emptyResponse": "The response cannot be empty.",
+      "duplicate": "A command named '{name}' already exists.",
+      "created": "Custom command #{id} ('{name}') created. Use it with /c name:{name}."
+    },
+    "c": {
+      "notFound": "No custom command named '{name}' exists.",
+      "forbidden": "You do not have permission to use this command.",
+      "empty": "This command has no response configured."
+    }
+  }
+}

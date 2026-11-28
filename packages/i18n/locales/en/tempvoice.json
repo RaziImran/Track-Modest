@@ -1,0 +1,37 @@
+{
+  "renamed": "Room renamed to “{{name}}”.",
+  "limitSet": "User limit set to {{limit}}.",
+  "locked": "Room locked.",
+  "unlocked": "Room unlocked.",
+  "hidden": "Room hidden.",
+  "unhidden": "Room unhidden.",
+  "kicked": "Member removed from the room.",
+  "transferred": "Ownership transferred to <@{{member}}>.",
+  "deleted": "Room deleted.",
+  "panel": {
+    "title": "Room controls",
+    "description": "You own this room. Use the buttons or /room.",
+    "help": "Use /room rename, limit, lock, unlock, hide, unhide, kick, transfer, or delete. Only the owner can manage the room.",
+    "rename": "Rename",
+    "limit": "Limit",
+    "lock": "Lock / Unlock",
+    "hide": "Hide / Unhide",
+    "delete": "Delete",
+    "field": {
+      "Owner": "Owner",
+      "Members": "Members",
+      "Limit": "User limit",
+      "Locked": "Locked",
+      "Hidden": "Hidden"
+    }
+  },
+  "error": {
+    "notInServer": "Not in a server.",
+    "notInRoom": "You are not in a temporary room you own.",
+    "notOwner": "Only the room owner can do that.",
+    "invalidName": "Invalid room name.",
+    "invalidLimit": "Invalid limit (0–99).",
+    "noTarget": "That member is not in the room.",
+    "selfTarget": "You cannot target yourself."
+  }
+}

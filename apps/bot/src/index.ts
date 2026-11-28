@@ -20,6 +20,8 @@ import "./modules/bannetwork/index.js";
 import "./modules/automod/index.js";
 import "./modules/reputation/index.js";
 import "./modules/community/index.js";
+import "./modules/customcommands/index.js";
+import "./modules/tempvoice/index.js";
 import "./modules/tickets/index.js";
 import "./modules/starboard/index.js";
 import "./modules/birthdays/index.js";

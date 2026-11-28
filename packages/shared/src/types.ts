@@ -10,6 +10,7 @@ export type ModuleName =
   | "xp"
   | "companion"
   | "community"
+  | "customcommands"
   | "economy"
   | "games"
   | "tickets"
@@ -19,6 +20,7 @@ export type ModuleName =
   | "giveaways"
   | "polls"
   | "suggestions"
+  | "tempvoice"
   | "core";
 
 export interface CommandContext {

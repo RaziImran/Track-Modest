@@ -113,6 +113,8 @@ export class SettingsService {
       Polls: "Poll creation and voting settings.",
       Birthdays: "Birthday announcement and role settings.",
       Suggestions: "Suggestion system settings.",
+      "Custom Commands": "Custom commands and auto-responder settings.",
+      "Temp Voice": "Temporary voice channel settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

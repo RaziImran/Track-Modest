@@ -18,6 +18,8 @@ export const SettingsCategorySchema = z.enum([
   "Polls",
   "Birthdays",
   "Suggestions",
+  "Custom Commands",
+  "Temp Voice",
   "Advanced",
 ]);
 
@@ -123,6 +125,15 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "suggestions.enabled",
     "suggestions.channelId",
   ],
+  "Custom Commands": [
+    "customcommands.enabled",
+    "customcommands.defaultCooldownSec",
+  ],
+  "Temp Voice": [
+    "tempvoice.enabled",
+    "tempvoice.createChannelId",
+    "tempvoice.defaultLimit",
+  ],
   Advanced: [],
 };
 
@@ -145,6 +156,8 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   Polls: ["polls"],
   Birthdays: ["birthdays"],
   Suggestions: ["suggestions"],
+  "Custom Commands": ["customcommands"],
+  "Temp Voice": ["tempvoice"],
   Advanced: [],
 };
 
@@ -240,6 +253,11 @@ export const SETTING_LABELS: Record<string, string> = {
   "birthdays.coinGiftAmount": "Birthday coin gift amount",
   "suggestions.enabled": "Suggestions enabled",
   "suggestions.channelId": "Suggestions channel",
+  "customcommands.enabled": "Custom commands enabled",
+  "customcommands.defaultCooldownSec": "Auto-responder cooldown (seconds)",
+  "tempvoice.enabled": "Temp voice enabled",
+  "tempvoice.createChannelId": "Join-to-create voice channel",
+  "tempvoice.defaultLimit": "Default user limit per room",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -255,6 +273,8 @@ export const MODULE_LABELS: Record<string, string> = {
   economy: "Economy",
   games: "Games",
   community: "Welcome",
+  customcommands: "Custom Commands",
+  tempvoice: "Temp Voice",
   birthdays: "Birthdays",
   polls: "Polls",
   suggestions: "Suggestions",
@@ -278,5 +298,7 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   Polls: "Polls",
   Birthdays: "Birthdays",
   Suggestions: "Suggestions",
+  "Custom Commands": "Custom Commands",
+  "Temp Voice": "Temp Voice",
   Advanced: "Advanced",
 };
