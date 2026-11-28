@@ -1,0 +1,9 @@
+{
+  "embedbuilder": {
+    "error:notInServer": "This command can only be used in a server.",
+    "error:notFound": "Saved embed '{name}' not found.",
+    "error:invalid": "Invalid embed: {error}",
+    "error:invalidColor": "Invalid colour. Use a hex value like 5865f2.",
+    "success:sent": "Embed '{name}' sent to {channel}."
+  }
+}

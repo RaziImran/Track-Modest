@@ -115,6 +115,8 @@ export class SettingsService {
       Suggestions: "Suggestion system settings.",
       "Custom Commands": "Custom commands and auto-responder settings.",
       "Temp Voice": "Temporary voice channel settings.",
+      "Embed Builder": "Embed builder settings.",
+      "Scheduled Messages": "Scheduled and recurring message settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

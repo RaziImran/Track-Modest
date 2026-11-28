@@ -21,6 +21,8 @@ export type ModuleName =
   | "polls"
   | "suggestions"
   | "tempvoice"
+  | "embedbuilder"
+  | "scheduledmessages"
   | "core";
 
 export interface CommandContext {

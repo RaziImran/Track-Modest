@@ -20,6 +20,8 @@ export const SettingsCategorySchema = z.enum([
   "Suggestions",
   "Custom Commands",
   "Temp Voice",
+  "Embed Builder",
+  "Scheduled Messages",
   "Advanced",
 ]);
 
@@ -134,6 +136,12 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "tempvoice.createChannelId",
     "tempvoice.defaultLimit",
   ],
+  "Embed Builder": [
+    "embedbuilder.enabled",
+  ],
+  "Scheduled Messages": [
+    "scheduledmessages.enabled",
+  ],
   Advanced: [],
 };
 
@@ -158,6 +166,8 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   Suggestions: ["suggestions"],
   "Custom Commands": ["customcommands"],
   "Temp Voice": ["tempvoice"],
+  "Embed Builder": ["embedbuilder"],
+  "Scheduled Messages": ["scheduledmessages"],
   Advanced: [],
 };
 
@@ -258,6 +268,8 @@ export const SETTING_LABELS: Record<string, string> = {
   "tempvoice.enabled": "Temp voice enabled",
   "tempvoice.createChannelId": "Join-to-create voice channel",
   "tempvoice.defaultLimit": "Default user limit per room",
+  "embedbuilder.enabled": "Embed builder enabled",
+  "scheduledmessages.enabled": "Scheduled messages enabled",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -275,6 +287,8 @@ export const MODULE_LABELS: Record<string, string> = {
   community: "Welcome",
   customcommands: "Custom Commands",
   tempvoice: "Temp Voice",
+  embedbuilder: "Embed Builder",
+  scheduledmessages: "Scheduled Messages",
   birthdays: "Birthdays",
   polls: "Polls",
   suggestions: "Suggestions",
@@ -300,5 +314,7 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   Suggestions: "Suggestions",
   "Custom Commands": "Custom Commands",
   "Temp Voice": "Temp Voice",
+  "Embed Builder": "Embed Builder",
+  "Scheduled Messages": "Scheduled Messages",
   Advanced: "Advanced",
 };

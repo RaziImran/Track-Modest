@@ -1,0 +1,12 @@
+{
+  "scheduledmessages": {
+    "error:notInServer": "This command can only be used in a server.",
+    "error:parseFailed": "Could not parse schedule: {error}",
+    "error:invalidId": "Invalid scheduled message ID.",
+    "error:notFound": "Scheduled message not found or you don't have permission to remove it.",
+    "success:created": "Scheduled message #{id} created — {when}",
+    "success:removed": "Scheduled message #{id} removed.",
+    "list:none": "No scheduled messages for this server.",
+    "list:header": "Scheduled messages ({count}):"
+  }
+}

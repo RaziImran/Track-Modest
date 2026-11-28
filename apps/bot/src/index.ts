@@ -21,6 +21,8 @@ import "./modules/automod/index.js";
 import "./modules/reputation/index.js";
 import "./modules/community/index.js";
 import "./modules/customcommands/index.js";
+import "./modules/embedbuilder/index.js";
+import "./modules/scheduledmessages/index.js";
 import "./modules/tempvoice/index.js";
 import "./modules/tickets/index.js";
 import "./modules/starboard/index.js";
