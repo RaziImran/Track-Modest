@@ -687,3 +687,34 @@ enum ReviewStatus {
   RESOLVED
   EXPIRED
 }
+
+// ───────────────────────────── SUPPORT: ONBOARDING ─────────────────────────────
+
+model OnboardingTour {
+  guildId       String
+  userId        String
+  step          Int      @default(0)        // 0-3: Hub, Profile, Nova, Games
+  completed     Boolean  @default(false)
+  badgeAwarded  Boolean  @default(false)
+  coinsAwarded  Boolean  @default(false)
+  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now())
+  @@id([guildId, userId])
+  @@index([guildId, userId])
+}
+
+// ───────────────────────────── INTEGRATIONS: OUTGOING WEBHOOKS ─────────────────
+
+model OutgoingWebhook {
+  id          BigInt   @id @default(autoincrement())
+  guildId     String
+  name        String?      // owner-chosen label
+  url         String       // external endpoint
+  secret      String       // HMAC-SHA256 signing secret
+  events      String       // comma-separated event types: "mod_action,mod_notice,..."
+  channelId   String?      // Discord channel where events originate (for context)
+  active      Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  @@index([guildId, active])
+}

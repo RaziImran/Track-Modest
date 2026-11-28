@@ -24,6 +24,8 @@ export type ModuleName =
   | "embedbuilder"
   | "scheduledmessages"
   | "stickymessages"
+  | "socialfeeds"
+  | "onboarding"
   | "core";
 
 export interface CommandContext {

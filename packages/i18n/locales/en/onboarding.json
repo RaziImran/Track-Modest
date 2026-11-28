@@ -1,0 +1,12 @@
+{
+  "tour": {
+    "show": "Show tour",
+    "reset": "Reset tour",
+    "skip": "Skip tour",
+    "step": "Step {{step}} of 4: {{label}}",
+    "completed": "Tour completed! You earned the Explorer badge and 100 coins.",
+    "next": "Next",
+    "skipTour": "Skip tour",
+    "shown": "Onboarding tour ready. Use /tour show to start."
+  }
+}

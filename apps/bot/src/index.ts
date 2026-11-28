@@ -24,6 +24,8 @@ import "./modules/customcommands/index.js";
 import "./modules/embedbuilder/index.js";
 import "./modules/scheduledmessages/index.js";
 import "./modules/stickymessages/index.js";
+import "./modules/socialfeeds/index.js";
+import "./modules/onboarding/index.js";
 import "./modules/tempvoice/index.js";
 import "./modules/tickets/index.js";
 import "./modules/starboard/index.js";

@@ -23,6 +23,8 @@ export const SettingsCategorySchema = z.enum([
   "Embed Builder",
   "Scheduled Messages",
   "Sticky Messages",
+  "Social Feeds",
+  "Onboarding Tour",
   "Advanced",
 ]);
 
@@ -146,6 +148,12 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
   "Sticky Messages": [
     "stickymessages.enabled",
   ],
+  "Social Feeds": [
+    "socialfeeds.enabled",
+  ],
+  "Onboarding Tour": [
+    "onboarding.enabled",
+  ],
   Advanced: [],
 };
 
@@ -173,6 +181,8 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   "Embed Builder": ["embedbuilder"],
   "Scheduled Messages": ["scheduledmessages"],
   "Sticky Messages": ["stickymessages"],
+  "Social Feeds": ["socialfeeds"],
+  "Onboarding Tour": ["onboarding"],
   Advanced: [],
 };
 
@@ -276,6 +286,8 @@ export const SETTING_LABELS: Record<string, string> = {
   "embedbuilder.enabled": "Embed builder enabled",
   "scheduledmessages.enabled": "Scheduled messages enabled",
   "stickymessages.enabled": "Sticky messages enabled",
+  "socialfeeds.enabled": "Social feeds enabled",
+  "onboarding.enabled": "Onboarding tour enabled",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -296,6 +308,8 @@ export const MODULE_LABELS: Record<string, string> = {
   embedbuilder: "Embed Builder",
   scheduledmessages: "Scheduled Messages",
   stickymessages: "Sticky Messages",
+  socialfeeds: "Social Feeds",
+  onboarding: "Onboarding Tour",
   birthdays: "Birthdays",
   polls: "Polls",
   suggestions: "Suggestions",
@@ -324,5 +338,7 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   "Embed Builder": "Embed Builder",
   "Scheduled Messages": "Scheduled Messages",
   "Sticky Messages": "Sticky Messages",
+  "Social Feeds": "Social Feeds",
+  "Onboarding Tour": "Onboarding Tour",
   Advanced: "Advanced",
 };

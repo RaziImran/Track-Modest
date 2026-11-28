@@ -118,6 +118,8 @@ export class SettingsService {
       "Embed Builder": "Embed builder settings.",
       "Scheduled Messages": "Scheduled and recurring message settings.",
       "Sticky Messages": "Sticky message settings.",
+      "Social Feeds": "Social feed (YouTube, Twitch, RSS, Reddit) settings.",
+      "Onboarding Tour": "New member onboarding tour settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

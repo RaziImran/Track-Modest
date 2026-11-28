@@ -1,0 +1,19 @@
+{
+  "socialfeeds": {
+    "error:notInServer": "This command can only be used in a server.",
+    "error:failed": "Something went wrong managing the feed.",
+    "error:invalidType": "Unknown feed type.",
+    "error:invalidYouTube": "Invalid YouTube source. Use a channel URL or channel ID (UC…).",
+    "error:invalidTwitch": "Invalid Twitch channel login.",
+    "error:invalidRss": "Invalid RSS/Atom URL. Use a full http(s) link.",
+    "error:invalidReddit": "Invalid subreddit. Use a name or a reddit.com/r/<sub> URL.",
+    "error:invalidSource": "Invalid feed source for the selected type.",
+    "error:limit": "This server has reached the free limit of {limit} feeds.",
+    "error:notFound": "Feed not found or you don't have permission to remove it.",
+    "success:added": "Feed #{id} added ({type}). New items will be polled every {minutes} minutes.",
+    "success:removed": "Feed #{id} removed.",
+    "list:none": "No social feeds for this server.",
+    "list:title": "Social feeds",
+    "list:interval": "every {minutes} min"
+  }
+}
