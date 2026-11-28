@@ -1,0 +1,16 @@
+{
+  "eco": {
+    "balance": "Balance",
+    "daily": "Daily reward",
+    "weekly": "Weekly reward",
+    "work": "Work",
+    "dailyReward": "🎁 Daily reward: {{coins}} coins (streak: {{streak})!",
+    "weeklyReward": "🎁 Weekly reward: {{coins}} coins!",
+    "workReward": "💼 You worked and earned {{coins}} coins!",
+    "dailyCooldown": "Daily reward available in {{seconds}}s.",
+    "weeklyCooldown": "Weekly reward available in {{seconds}}s.",
+    "workCooldown": "Work available again in {{seconds}}s.",
+    "balanceDisplay": "💰 Balance: {{coins}} coins\n🏦 Bank: {{bank}} coins",
+    "insufficientFunds": "Insufficient funds."
+  }
+}

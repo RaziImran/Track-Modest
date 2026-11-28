@@ -92,7 +92,9 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
     "xp.voiceEnabled",
   ],
   Nova: [],
-  "Economy & Games": [],
+  "Economy & Games": [
+    "economy.enabled",
+  ],
   Tickets: [
     "tickets.enabled",
     "tickets.mode",
@@ -295,6 +297,7 @@ export const SETTING_LABELS: Record<string, string> = {
   "suggestions.channelId": "Suggestions channel",
   "customcommands.enabled": "Custom commands enabled",
   "customcommands.defaultCooldownSec": "Auto-responder cooldown (seconds)",
+  "economy.enabled": "Economy enabled",
   "tempvoice.enabled": "Temp voice enabled",
   "tempvoice.createChannelId": "Join-to-create voice channel",
   "tempvoice.defaultLimit": "Default user limit per room",
