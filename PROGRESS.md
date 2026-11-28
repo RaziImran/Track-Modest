@@ -110,7 +110,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-09 Suggestions (17.5) — 9472e3b
 - [x] COM-10 Temp voice channels (18.7) — a7ee422
 - [x] COM-11 Social feeds (19.1) — 7f8d899
-- [ ] COM-12 Outgoing webhooks (19.2)
+- [x] COM-12 Outgoing webhooks (19.2) — 2e0ce61
 - [ ] COM-13 Backups & restore (19.3)
 - [ ] COM-14 Analytics & weekly report (19.4–19.5)
 - [ ] COM-15 Friends, rivals, gifting (40.5)

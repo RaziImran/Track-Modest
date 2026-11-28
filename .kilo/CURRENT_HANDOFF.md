@@ -18,16 +18,14 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-11-28, COM-11 + SUP-08 complete)
+## Verified workspace snapshot (2026-11-28, COM-11 + SUP-08 + COM-12 complete)
 
-- Latest commit: `7f8d899 feat(socialfeeds,onboarding): implement COM-11 Social Feeds and SUP-08 Onboarding Tour`
-- SUP-06 previously committed as `47ddf2d`; SUP-04/SUP-05 as `4e7b8ed`.
-- COM-11: social feed module with /feed add|remove|list, BullMQ poll jobs (YouTube 10m, Twitch 3m, RSS 15m, Reddit 15m), lastItemId dedup, 5-feed guild limit, service.ts 99.13% coverage (27 tests).
-- SUP-08: onboarding tour with /tour show|reset|skip, per-(guild,user) progress, 4-step tour (Hub→Profile→Nova→Games), Explorer badge + 100 coins, service.ts 100% coverage (9 tests).
-- Prisma schema: OnboardingTour model added with composite @@id([guildId,userId]); client regenerated.
-- ModuleName updated: added "socialfeeds" and "onboarding". Settings categories/labels added for both.
-- Completed feature cards: COM-01–11, SUP-01–08, SUP-07. Remaining Phase 2: COM-12 (webhooks, subagent hit 429 — retry later), COM-13 (backups, Backup model exists), COM-14 (analytics, DailyGuildStat exists), MOD-17 (blocked: dashboard exports {}), SUP-09 (needs AI layer).
-- Fix-owned paths: apps/bot/src/modules/socialfeeds/ (7 files), apps/bot/src/modules/onboarding/ (7 files), packages/i18n/locales/en/{onboarding,socialfeeds}.json, apps/bot/src/index.ts, packages/shared/src/types.ts, apps/bot/src/modules/settings/{schemas,service}.ts, packages/db/prisma/schema.prisma (committed as 7f8d899).
+- Latest commit: `2e0ce61 feat(webhooks): implement COM-12 Outgoing Webhooks`
+- COM-11 previously committed as `7f8d899`; SUP-08 as `7f8d899`; SUP-06 as `47ddf2d`.
+- COM-12: outgoing webhook module with /webhook add|remove|list|test, HMAC-SHA256 signing, 3-attempt exponential backoff retry (1s/4s/16s), OutgoingWebhook Prisma model, service.ts 100% coverage (24 tests), typecheck clean, lint 0 errors.
+- Completed feature cards: COM-01–12, SUP-01–08, SUP-07.
+- Remaining: COM-13 (backups, Backup model exists), COM-14 (analytics, DailyGuildStat exists), MOD-17 (blocked: @modest/dashboard exports {}), SUP-09 (needs AI layer).
+- Fix-owned paths: apps/bot/src/modules/webhooks/ (7 files), packages/i18n/locales/en/webhooks.json, apps/bot/src/index.ts, packages/shared/src/types.ts, apps/bot/src/modules/settings/{schemas,service}.ts (committed as 2e0ce61).
 - Do not push to origin without user approval.
 
 ## New-chat resume checklist

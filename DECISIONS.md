@@ -280,6 +280,18 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Social Feeds" category with `socialfeeds.enabled` override. |
 | ModuleName | Added "socialfeeds" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## COM-12 (Outgoing webhooks, §19.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/webhook add|remove|list|test` commands. Owners forward moderation events to an external URL. Payload: JSON of the case without message content. Signed with HMAC-SHA256 using a per-guild secret (header `X-Modest-Signature`). Retries with exponential backoff (3 attempts: 1s, 4s, 16s). |
+| Prisma | Uses existing `OutgoingWebhook` model (id BigInt, guildId, name, url, secret, events, channelId, active, createdAt, updatedAt). No migration needed. |
+| Pure service | `webhooks/service.ts` has no discord.js imports. Exports: `generateWebhookSecret`, `signPayload`, `buildSignatureHeader`, `verifySignature`, `backoffDelayMs`, `webhookHandlesEvent`, `isValidWebhookUrl`, `successResult`, `failureResult`. 24 tests, 100% statement coverage. |
+| Security | HMAC-SHA256 signatures verified with `timingSafeEqual` (constant-time comparison). Per-guild random 32-byte secret. Payload excludes message content (privacy). |
+| i18n | `packages/i18n/locales/en/webhooks.json` with `webhooks:*` namespace. |
+| Settings | Added "Webhooks" category with `webhooks.enabled` override. |
+| ModuleName | Added "webhooks" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |
