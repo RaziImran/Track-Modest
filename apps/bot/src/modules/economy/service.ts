@@ -10,6 +10,34 @@ import type {
   WalletRecord,
 } from "./schemas.js";
 
+/** Member data needed for anti-abuse checks (pure, no discord.js). */
+export interface MemberProfile {
+  userId: string;
+  guildId: string;
+  createdAt: Date;
+  rep: number;
+  messageCount: number;
+}
+
+/** Result of payUser with anti-abuse checks. */
+export interface PayUserResult extends PayResult {
+  error?: "insufficient_balance" | "account_too_young" | "negative_rep";
+}
+
+/** Result of alt funneling detection. */
+export interface AltFunnelingResult {
+  flagged: boolean;
+  senderCount: number;
+  senders: Array<{ userId: string; messageCount: number }>;
+}
+
+/** Button press rate limit check result. */
+export interface ButtonRateLimitResult {
+  allowed: boolean;
+  currentRate: number;
+  cooldownApplied: boolean;
+}
+
 /** Row-locked wallet update: add delta to coins and append a ledger entry. */
 export interface EconomyServiceDeps {
   getWallet: (_input: BalanceInput) => Promise<WalletRecord | null>;
@@ -24,6 +52,14 @@ export interface EconomyServiceDeps {
   addInventoryItem: (_input: BalanceInput & { itemKey: string; quantity: number }) => Promise<void>;
   /** Decrement or remove an inventory item. */
   removeInventoryItem: (_input: BalanceInput & { itemKey: string; quantity: number }) => Promise<boolean>;
+  /** Get member profile for anti-abuse checks (createdAt, rep, messageCount). */
+  getMemberProfile: (_guildId: string, _userId: string) => Promise<MemberProfile | null>;
+  /** Get total coins in circulation for a guild. */
+  getTotalCoinsInCirculation: (_guildId: string) => Promise<bigint>;
+  /** Get recent pay senders to a recipient (for alt funneling detection). */
+  getRecentPaySenders: (_guildId: string, _recipientId: string, _limit: number) => Promise<MemberProfile[]>;
+  /** Redis-based button press rate limiter. */
+  checkButtonRateLimit: (_guildId: string, _userId: string, _panelId: string) => Promise<ButtonRateLimitResult>;
 }
 
 /** Get or create a wallet and return its current state. */
@@ -259,7 +295,10 @@ export async function purchaseItem(
 
 // ───────────────────────────── /pay (§25.6) ─────────────────────────────
 
-/** Transfer coins from one user to another with tax. Sender pays tax as coin sink. */
+/** Minimum account age in milliseconds (7 days). */
+const MIN_ACCOUNT_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** Transfer coins with anti-abuse checks: blocks accounts < 7 days old or rep < 0. */
 export async function payUser(
   deps: EconomyServiceDeps,
   from: BalanceInput,
@@ -267,7 +306,19 @@ export async function payUser(
   amount: bigint,
   taxRatePercent: number,
   ref?: string,
-): Promise<PayResult> {
+): Promise<PayUserResult> {
+  // Anti-abuse: check sender account age (Discord account creation date)
+  const fromMember = await deps.getMemberProfile(from.guildId, from.userId);
+  if (fromMember) {
+    const accountAge = Date.now() - fromMember.createdAt.getTime();
+    if (accountAge < MIN_ACCOUNT_AGE_MS) {
+      return { success: false, error: "account_too_young", fromCoins: "0" };
+    }
+    if (fromMember.rep < 0) {
+      return { success: false, error: "negative_rep", fromCoins: "0" };
+    }
+  }
+
   const { tax, net } = calculateTax(amount, taxRatePercent);
 
   // Sender must cover amount + tax
@@ -286,7 +337,7 @@ export async function payUser(
     reason: "trade",
     ref,
   });
-  if (!fromResult.success) return fromResult as unknown as PayResult;
+  if (!fromResult.success) return fromResult as unknown as PayUserResult;
 
   // Credit net amount to recipient (tax is a coin sink, not transferred)
   const toResult = await addCoins(deps, {
@@ -296,7 +347,27 @@ export async function payUser(
     reason: "trade",
     ref,
   });
-  if (!toResult.success) return toResult as unknown as PayResult;
+  if (!toResult.success) return toResult as unknown as PayUserResult;
+
+  // Alt funneling detection: check if recipient has received from >= 3 low-message accounts
+  const recentSenders = await deps.getRecentPaySenders(to.guildId, to.userId, 10);
+  const lowMessageSenders = recentSenders.filter((s) => s.messageCount < 20);
+  if (lowMessageSenders.length >= 3) {
+    // Flag for mods - this would be handled by the caller (command) creating a mod log case
+    // The service returns the flagged senders for the caller to act on
+    return {
+      success: true,
+      fromCoins: fromResult.coins,
+      toCoins: toResult.coins,
+      tax: Number(tax),
+      // Add alt funneling info to result (using a custom property that won't break PayResult)
+      _altFunneling: {
+        flagged: true,
+        senderCount: lowMessageSenders.length,
+        senders: lowMessageSenders.map((s) => ({ userId: s.userId, messageCount: s.messageCount })),
+      } as AltFunnelingResult,
+    } as PayUserResult & { _altFunneling: AltFunnelingResult };
+  }
 
   return {
     success: true,
@@ -304,6 +375,39 @@ export async function payUser(
     toCoins: toResult.coins,
     tax: Number(tax),
   };
+}
+
+/** Detect alt funneling: check if user received from >= 3 accounts with < 20 messages each. */
+export async function detectAltFunneling(
+  deps: EconomyServiceDeps,
+  guildId: string,
+  recipientId: string,
+): Promise<AltFunnelingResult> {
+  const recentSenders = await deps.getRecentPaySenders(guildId, recipientId, 20);
+  const lowMessageSenders = recentSenders.filter((s) => s.messageCount < 20);
+  return {
+    flagged: lowMessageSenders.length >= 3,
+    senderCount: lowMessageSenders.length,
+    senders: lowMessageSenders.map((s) => ({ userId: s.userId, messageCount: s.messageCount })),
+  };
+}
+
+/** Get total coins in circulation for a guild (sum of all wallet coins). */
+export async function getTotalCoinsInCirculation(
+  deps: EconomyServiceDeps,
+  guildId: string,
+): Promise<bigint> {
+  return deps.getTotalCoinsInCirculation(guildId);
+}
+
+/** Check button press rate limit for game panels (max 5/s, automation detection >= 10/s for 30s). */
+export async function checkButtonRateLimit(
+  deps: EconomyServiceDeps,
+  guildId: string,
+  userId: string,
+  panelId: string,
+): Promise<ButtonRateLimitResult> {
+  return deps.checkButtonRateLimit(guildId, userId, panelId);
 }
 
 // ───────────────────────────── Inventory ─────────────────────────────

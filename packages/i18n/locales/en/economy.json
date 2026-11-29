@@ -12,5 +12,24 @@
     "workCooldown": "Work available again in {{seconds}}s.",
     "balanceDisplay": "💰 Balance: {{coins}} coins\n🏦 Bank: {{bank}} coins",
     "insufficientFunds": "Insufficient funds."
+  },
+  "pay": {
+    "guildOnly": "This command must be run in a server.",
+    "noBots": "Cannot pay bots.",
+    "self": "Cannot pay yourself.",
+    "insufficientFunds": "You don't have enough coins for this payment.",
+    "accountTooYoung": "Your account must be at least 7 days old to send payments.",
+    "negativeRep": "You cannot send payments while your reputation is negative.",
+    "success": "Paid {{user}} {{amount}} coins{{tax}}."
+  },
+  "shop": {
+    "noItems": "No shop items configured.",
+    "itemNotFound": "Item not found.",
+    "purchaseFailed": "Purchase failed: {{error}}",
+    "purchased": "Purchased **{{name}}** for {{price}} coins."
+  },
+  "inventory": {
+    "empty": "Your inventory is empty.",
+    "title": "**Inventory**"
   }
 }

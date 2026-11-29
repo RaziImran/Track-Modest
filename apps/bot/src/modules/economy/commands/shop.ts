@@ -1,4 +1,5 @@
 // §25.5-25.6 Shop, /pay, inventory slash commands.
+import { client } from "../../../client.js";
 import {
   SlashCommandBuilder,
   type ChatInputCommandInteraction,
@@ -7,6 +8,7 @@ import type { BotCommand, CommandContext } from "@modest/shared";
 import { localizationsFor } from "@modest/i18n";
 import { economyRepository, EconomyRepository } from "../repository.js";
 import { getInventory, payUser, purchaseItem } from "../service.js";
+import { createCase, incrementCaseCounter } from "../../moderation/repository.js";
 
 export const shopCommand: BotCommand = {
   data: (() => {
@@ -133,30 +135,20 @@ export const payCommand: BotCommand = {
     const interaction = ctx.interaction as ChatInputCommandInteraction;
     const guild = interaction.guild;
     if (!guild) {
-      await interaction.editReply({ content: "This command must be run in a server." });
+      await interaction.editReply({ content: ctx.t("pay:guildOnly"), allowedMentions: { parse: [] } });
       return;
     }
     const target = interaction.options.getUser("user", true);
     if (target.bot) {
-      await interaction.editReply({ content: "Cannot pay bots.", allowedMentions: { parse: [] } });
+      await interaction.editReply({ content: ctx.t("pay:noBots"), allowedMentions: { parse: [] } });
       return;
     }
     if (target.id === interaction.user.id) {
-      await interaction.editReply({ content: "Cannot pay yourself.", allowedMentions: { parse: [] } });
+      await interaction.editReply({ content: ctx.t("pay:self"), allowedMentions: { parse: [] } });
       return;
     }
     const amount = interaction.options.getInteger("amount", true);
     const guildId = guild.id;
-
-    // Check account age (min 7 days per spec §25.7)
-    const accountAgeDays = (Date.now() - target.createdTimestamp) / (1000 * 60 * 60 * 24);
-    if (accountAgeDays < 7) {
-      await interaction.editReply({
-        content: "Recipient account must be at least 7 days old.",
-        allowedMentions: { parse: [] },
-      });
-      return;
-    }
 
     const deps = EconomyRepository.createServiceDeps(economyRepository);
     const result = await payUser(
@@ -169,16 +161,45 @@ export const payCommand: BotCommand = {
     );
 
     if (!result.success) {
-      await interaction.editReply({
-        content: `Payment failed: ${result.error}`,
-        allowedMentions: { parse: [] },
-      });
+      let errorMsg = "Payment failed.";
+      if (result.error === "insufficient_balance") {
+        errorMsg = ctx.t("pay:insufficientFunds");
+      } else if (result.error === "account_too_young") {
+        errorMsg = ctx.t("pay:accountTooYoung");
+      } else if (result.error === "negative_rep") {
+        errorMsg = ctx.t("pay:negativeRep");
+      } else if (result.error) {
+        errorMsg = ctx.t(`pay:${result.error}`);
+      }
+      await interaction.editReply({ content: errorMsg, allowedMentions: { parse: [] } });
       return;
+    }
+
+    // Check for alt funneling and create mod log case if flagged
+    // The payUser function returns _altFunneling in the result when flagged
+    const payResult = result as any; // Type assertion for _altFunneling property
+    if (payResult._altFunneling?.flagged) {
+      try {
+        const caseNumber = await incrementCaseCounter(guildId);
+        await createCase({
+          guildId,
+          type: "NOTE_ONLY",
+          targetId: target.id,
+          moderatorId: client.user!.id, // Bot's own ID for automatic actions
+          reason: `Alt funneling detected: ${payResult._altFunneling.senderCount} accounts with <20 messages each sent coins to <@${target.id}>.`,
+          automatic: true,
+          ruleKey: "alt_funneling",
+          points: 0,
+          caseNumber,
+        });
+      } catch {
+        // Mod log creation failed silently; payment still succeeds
+      }
     }
 
     const taxText = result.tax && result.tax > 0 ? ` (${result.tax} coin tax)` : "";
     await interaction.editReply({
-      content: `Paid ${target.username} ${amount} coins${taxText}.`,
+      content: ctx.t("pay:success", { user: target.username, amount, tax: taxText }),
       allowedMentions: { parse: [] },
     });
   },

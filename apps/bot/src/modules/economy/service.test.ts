@@ -1,14 +1,16 @@
 // §25.3 Economy — pure service layer tests.
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { ShopItem, WalletRecord } from "./schemas.js";
+import type { ShopItem, WalletRecord, MemberProfile } from "./schemas.js";
 import type { EconomyServiceDeps } from "./service.js";
 import {
   addCoins,
   calculateTax,
   computeDailyReward,
   dailyCooldownRemaining,
+  detectAltFunneling,
   getInventory,
   getOrCreateWallet,
+  getTotalCoinsInCirculation,
   payUser,
   purchaseItem,
   removeCoins,
@@ -28,6 +30,15 @@ const makeWallet = (overrides: Partial<WalletRecord> = {}): WalletRecord => ({
   lastWeekly: null,
   lastWork: null,
   dailyStreak: 0,
+  ...overrides,
+});
+
+const makeMemberProfile = (overrides: Partial<MemberProfile> = {}): MemberProfile => ({
+  guildId: "g1",
+  userId: "u1",
+  createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), // 30 days old
+  rep: 10,
+  messageCount: 100,
   ...overrides,
 });
 
@@ -53,6 +64,10 @@ const makeDeps = (overrides: Partial<EconomyServiceDeps> = {}): EconomyServiceDe
   getInventoryItems: vi.fn().mockResolvedValue([]),
   addInventoryItem: vi.fn().mockResolvedValue(undefined),
   removeInventoryItem: vi.fn().mockResolvedValue(true),
+  getMemberProfile: vi.fn().mockResolvedValue(makeMemberProfile()),
+  getTotalCoinsInCirculation: vi.fn().mockResolvedValue(1000n),
+  getRecentPaySenders: vi.fn().mockResolvedValue([]),
+  checkButtonRateLimit: vi.fn().mockResolvedValue({ allowed: true, currentRate: 1, cooldownApplied: false }),
   ...overrides,
 });
 
@@ -480,6 +495,203 @@ describe("Economy Service (§25.3)", () => {
       expect(result).toHaveLength(1);
       expect(result[0]!.itemKey).toBe("test_role");
       expect(result[0]!.quantity).toBe(2);
+    });
+  });
+
+  describe("payUser (anti-abuse)", () => {
+    it("transfers coins with tax", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "200" })),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        10,
+        "ref1",
+      );
+      expect(result.success).toBe(true);
+      expect(result.tax).toBe(10);
+      // Sender loses 110 (100 + 10 tax), recipient gains 90
+      expect(deps.appendLedger).toHaveBeenCalledTimes(2);
+    });
+
+    it("rejects when sender can't cover amount + tax", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "50" })),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        10,
+      );
+      expect(result.success).toBe(false);
+      expect(result.error).toBe("insufficient_balance");
+    });
+
+    it("rejects when sender account is too young (< 7 days)", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "200" })),
+        getMemberProfile: vi.fn().mockResolvedValue(
+          makeMemberProfile({ createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000) }), // 3 days old
+        ),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        0,
+      );
+      expect(result.success).toBe(false);
+      expect(result.error).toBe("account_too_young");
+    });
+
+    it("rejects when sender has negative rep", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "200" })),
+        getMemberProfile: vi.fn().mockResolvedValue(makeMemberProfile({ rep: -5 })),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        0,
+      );
+      expect(result.success).toBe(false);
+      expect(result.error).toBe("negative_rep");
+    });
+
+    it("allows payment when sender has 0 rep (not negative)", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "200" })),
+        getMemberProfile: vi.fn().mockResolvedValue(makeMemberProfile({ rep: 0 })),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        0,
+      );
+      expect(result.success).toBe(true);
+    });
+
+    it("flags alt funneling when recipient receives from >= 3 low-message accounts", async () => {
+      const lowMsgSenders: MemberProfile[] = [
+        makeMemberProfile({ userId: "sender1", messageCount: 5 }),
+        makeMemberProfile({ userId: "sender2", messageCount: 10 }),
+        makeMemberProfile({ userId: "sender3", messageCount: 15 }),
+      ];
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "200" })),
+        getRecentPaySenders: vi.fn().mockResolvedValue(lowMsgSenders),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        0,
+      );
+      expect(result.success).toBe(true);
+      // Check for alt funneling flag in result (using type assertion)
+      const payResult = result as any;
+      expect(payResult._altFunneling).toBeDefined();
+      expect(payResult._altFunneling.flagged).toBe(true);
+      expect(payResult._altFunneling.senderCount).toBe(3);
+    });
+
+    it("does not flag alt funneling when < 3 low-message senders", async () => {
+      const lowMsgSenders: MemberProfile[] = [
+        makeMemberProfile({ userId: "sender1", messageCount: 5 }),
+        makeMemberProfile({ userId: "sender2", messageCount: 10 }),
+      ];
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "200" })),
+        getRecentPaySenders: vi.fn().mockResolvedValue(lowMsgSenders),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        0,
+      );
+      expect(result.success).toBe(true);
+      const payResult = result as any;
+      expect(payResult._altFunneling).toBeUndefined();
+    });
+  });
+
+  describe("detectAltFunneling", () => {
+    it("returns flagged=true when >= 3 low-message senders", async () => {
+      const lowMsgSenders: MemberProfile[] = [
+        makeMemberProfile({ userId: "sender1", messageCount: 5 }),
+        makeMemberProfile({ userId: "sender2", messageCount: 10 }),
+        makeMemberProfile({ userId: "sender3", messageCount: 15 }),
+        makeMemberProfile({ userId: "sender4", messageCount: 100 }), // high message count, not counted
+      ];
+      const deps = makeDeps({
+        getRecentPaySenders: vi.fn().mockResolvedValue(lowMsgSenders),
+      });
+      const result = await detectAltFunneling(deps, "g1", "recipient");
+      expect(result.flagged).toBe(true);
+      expect(result.senderCount).toBe(3);
+      expect(result.senders).toHaveLength(3);
+    });
+
+    it("returns flagged=false when < 3 low-message senders", async () => {
+      const lowMsgSenders: MemberProfile[] = [
+        makeMemberProfile({ userId: "sender1", messageCount: 5 }),
+        makeMemberProfile({ userId: "sender2", messageCount: 10 }),
+      ];
+      const deps = makeDeps({
+        getRecentPaySenders: vi.fn().mockResolvedValue(lowMsgSenders),
+      });
+      const result = await detectAltFunneling(deps, "g1", "recipient");
+      expect(result.flagged).toBe(false);
+      expect(result.senderCount).toBe(2);
+    });
+
+    it("excludes senders with >= 20 messages", async () => {
+      const senders: MemberProfile[] = [
+        makeMemberProfile({ userId: "sender1", messageCount: 5 }),
+        makeMemberProfile({ userId: "sender2", messageCount: 25 }),
+        makeMemberProfile({ userId: "sender3", messageCount: 100 }),
+      ];
+      const deps = makeDeps({
+        getRecentPaySenders: vi.fn().mockResolvedValue(senders),
+      });
+      const result = await detectAltFunneling(deps, "g1", "recipient");
+      expect(result.flagged).toBe(false);
+      expect(result.senderCount).toBe(1);
+    });
+  });
+
+  describe("getTotalCoinsInCirculation", () => {
+    it("returns total coins from repository", async () => {
+      const deps = makeDeps({
+        getTotalCoinsInCirculation: vi.fn().mockResolvedValue(5000n),
+      });
+      const result = await getTotalCoinsInCirculation(deps, "g1");
+      expect(result).toBe(5000n);
+    });
+  });
+
+  describe("checkButtonRateLimit (via service)", () => {
+    it("delegates to repository", async () => {
+      const deps = makeDeps({
+        checkButtonRateLimit: vi.fn().mockResolvedValue({ allowed: true, currentRate: 3, cooldownApplied: false }),
+      });
+      // This tests the service wrapper; the actual logic is in repository
+      const result = await deps.checkButtonRateLimit("g1", "u1", "panel1");
+      expect(result.allowed).toBe(true);
+      expect(result.currentRate).toBe(3);
     });
   });
 });

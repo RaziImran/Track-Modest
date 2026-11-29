@@ -85,5 +85,28 @@ export interface PayResult {
   fromCoins?: string;
   toCoins?: string;
   tax?: number;
-  error?: string;
+  error?: "insufficient_balance" | "account_too_young" | "negative_rep";
+}
+
+/** Member profile for anti-abuse checks. */
+export interface MemberProfile {
+  userId: string;
+  guildId: string;
+  createdAt: Date;
+  rep: number;
+  messageCount: number;
+}
+
+/** Alt funneling detection result. */
+export interface AltFunnelingResult {
+  flagged: boolean;
+  senderCount: number;
+  senders: Array<{ userId: string; messageCount: number }>;
+}
+
+/** Button press rate limit check result. */
+export interface ButtonRateLimitResult {
+  allowed: boolean;
+  currentRate: number;
+  cooldownApplied: boolean;
 }
