@@ -347,6 +347,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Reuses existing `economy.enabled` setting. |
 | ModuleName | "economy" already present in `ModuleName` type. |
 
+## ECO-04 (Anti-abuse & inflation controls, §25.7) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/pay` blocked for accounts < 7 days old or rep < 0. Alt funneling: recipient from ?3 senders each with <20 messages ? mod-log case. Button press rate limit: max 5/s per user per panel (Redis sorted set), automation ?10/s for 30s ? 10-min cooldown + mod-log note. `getTotalCoinsInCirculation` for dashboard inflation monitoring. |
+| Prisma | Reuses `Wallet`, `LedgerEntry`, `InventoryItem`, `Member` models. No new models or migration needed. |
+| Pure service | `economy/service.ts` has no discord.js imports. New exports: `detectAltFunneling`, `getTotalCoinsInCirculation`, `checkButtonRateLimit`. Extended `payUser` with account-age and rep checks. Extended `EconomyServiceDeps` with `getMemberProfile`, `getTotalCoinsInCirculation`, `getRecentPaySenders`, `checkButtonRateLimit`. 49 tests total, 93.68% statement coverage. |
+| i18n | `packages/i18n/locales/en/economy.json` — added `pay.*` error keys (accountTooYoung, negativeRep, insufficientFunds, self, guildOnly, noBots, success) plus `shop.*` and `inventory.*` keys. |
+| Settings | Reuses existing `economy.enabled` setting. |
+| ModuleName | "economy" already present in `ModuleName` type. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |
