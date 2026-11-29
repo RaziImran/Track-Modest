@@ -113,7 +113,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] COM-12 Outgoing webhooks (19.2) — 2e0ce61
 - [x] COM-13 Backups & restore (19.3) — a281b58
 - [x] COM-14 Analytics & weekly report (19.4–19.5) — 41b94d3
-- [ ] COM-15 Friends, rivals, gifting (40.5)
+- [x] COM-15 Friends, rivals, gifting (40.5) — 39c7efa
 
 ### Reputation (REP)
 - [x] REP-01 Earning sources with caps (20.2) — 4b9f8fe
