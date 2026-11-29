@@ -156,7 +156,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 
 ### Economy & engagement (ECO)
 - [x] ECO-01 Wallets & ledger with row locking (25.3) — 23e7ef1
-- [ ] ECO-02 Daily/weekly/work/chat earnings (25.4)
+- [x] ECO-02 Daily/weekly/work/chat earnings (25.4) — 71d8229
 - [ ] ECO-03 Server shop, `/pay`, inventory (25.5–25.6)
 - [ ] ECO-04 Anti-abuse & inflation controls (25.7)
 - [ ] ECO-05 Season Pass (40.2)

@@ -319,12 +319,22 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 
 | Topic | Decision |
 |-------|----------|
-| Scope | `/eco balance|daily|weekly|work` commands. Wallet stores coins/bank/cooldowns/streak per (guild,user). LedgerEntry records every coin movement with delta, balanceAfter, reason, ref. Daily reward: 100 + streak*10 (capped at +70). Weekly: 500. Work: 20-80 deterministic. Cooldowns: daily 24h, weekly 7 days, work 4h. |
+| Scope | `/eco balance|daily|weekly|work` commands. Wallet stores coins/bank/cooldowns/streak per (guild,user). LedgerEntry records every coin movement with delta, balanceAfter, reason, ref. Daily reward: 100 + streak*10 (capped at +200 at streak 20). Weekly: 1,000. Work: 50-150 deterministic. Cooldowns: daily 20h, weekly 7 days, work 1h. Streak breaks if > 48h. |
 | Prisma | Uses existing `Wallet`, `LedgerEntry`, `InventoryItem` models. No migration needed. |
-| Pure service | `economy/service.ts` has no discord.js imports. Exports: `getOrCreateWallet`, `addCoins`, `removeCoins`, `transferCoins`, `getLedger`, `dailyCooldownRemaining`, `weeklyCooldownRemaining`, `workCooldownRemaining`, `computeDailyReward`, `workReward`, `WEEKLY_REWARD`. 21 tests, 92.12% statement coverage. |
+| Pure service | `economy/service.ts` has no discord.js imports. Exports: `getOrCreateWallet`, `addCoins`, `removeCoins`, `transferCoins`, `getLedger`, `dailyCooldownRemaining`, `weeklyCooldownRemaining`, `workCooldownRemaining`, `computeDailyReward`, `workReward`, `WEEKLY_REWARD`. 22 tests, 92.06% statement coverage. |
 | i18n | `packages/i18n/locales/en/economy.json` with `eco:*` namespace. |
 | Settings | Added `economy.enabled` to "Economy & Games" CATEGORY_SETTINGS and `economy` to CATEGORY_MODULES. |
 | ModuleName | "economy" already present in `ModuleName` type. |
+
+## ECO-02 (Daily/weekly/work/chat earnings, §25.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Chat earnings: MessageCreate event awards 1-3 coins per eligible XP message, sharing the XP cooldown. Uses `xpRepository.getXpCooldown`/`setXpCooldown` and `xp service.isEligibleMessage`. Adds "chat" reason to ledger schema. |
+| Prisma | Reuses `Wallet` and `LedgerEntry` models from ECO-01. No migration needed. |
+| Event wiring | MessageCreate listener in `economy/index.ts`; imports `xpRepository` and `isEligibleMessage` from `community/xp` module (shared cooldown). |
+| Pure service | No new pure service functions — reuses `addCoins` from ECO-01 service layer. |
+| i18n | No new keys — reuses existing `eco:*` namespace. |
 
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
