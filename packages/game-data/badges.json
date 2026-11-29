@@ -1,0 +1,22 @@
+{
+  "badges": [
+    { "key": "first_badge", "name": "First Steps", "description": "Earned your first badge.", "icon": "🎯", "hidden": false },
+    { "key": "collector_bronze", "name": "Bronze Collector", "description": "Collected 25 badges.", "icon": "🥉", "hidden": false },
+    { "key": "collector_silver", "name": "Silver Collector", "description": "Collected 50 badges.", "icon": "🥈", "hidden": false },
+    { "key": "collector_gold", "name": "Gold Collector", "description": "Collected 75 badges.", "icon": "🥇", "hidden": false },
+    { "key": "collector_platinum", "name": "Platinum Collector", "description": "Collected 100 badges.", "icon": "💎", "hidden": false },
+    { "key": "angler_novice", "name": "Novice Angler", "description": "Collected 25 fish species.", "icon": "🎣", "hidden": false },
+    { "key": "angler_adept", "name": "Adept Angler", "description": "Collected 50 fish species.", "icon": "🎣", "hidden": false },
+    { "key": "angler_master", "name": "Master Angler", "description": "Collected 75 fish species.", "icon": "🎣", "hidden": false },
+    { "key": "angler_legend", "name": "Legendary Angler", "description": "Collected 100 fish species.", "icon": "🎣", "hidden": false },
+    { "key": "card_copper", "name": "Copper Card Collector", "description": "Collected 25 cards.", "icon": "🃏", "hidden": false },
+    { "key": "card_silver", "name": "Silver Card Collector", "description": "Collected 50 cards.", "icon": "🃏", "hidden": false },
+    { "key": "card_gold", "name": "Gold Card Collector", "description": "Collected 75 cards.", "icon": "🃏", "hidden": false },
+    { "key": "card_diamond", "name": "Diamond Card Collector", "description": "Collected 100 cards.", "icon": "🃏", "hidden": false },
+    { "key": "bestiary_bronze", "name": "Hollowdeep Bestiary Bronze", "description": "Documented 25 Hollowdeep creatures.", "icon": "🐉", "hidden": false },
+    { "key": "bestiary_silver", "name": "Hollowdeep Bestiary Silver", "description": "Documented 50 Hollowdeep creatures.", "icon": "🐉", "hidden": false },
+    { "key": "bestiary_gold", "name": "Hollowdeep Bestiary Gold", "description": "Documented 75 Hollowdeep creatures.", "icon": "🐉", "hidden": false },
+    { "key": "bestiary_platinum", "name": "Hollowdeep Bestiary Platinum", "description": "Documented 100 Hollowdeep creatures.", "icon": "🐉", "hidden": false },
+    { "key": "completionist", "name": "Completionist", "description": "Completed a collection at 100%.", "icon": "✨", "hidden": false }
+  ]
+}

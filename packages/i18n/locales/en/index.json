@@ -7,6 +7,7 @@ import suggestions from "./suggestions.json" with { type: "json" };
 import backups from "./backups.json" with { type: "json" };
 import friends from "./friends.json" with { type: "json" };
 import seasonpass from "./seasonpass.json" with { type: "json" };
+import collections from "./collections.json" with { type: "json" };
 
 export default {
   logging,
@@ -18,4 +19,5 @@ export default {
   backups,
   friends,
   seasonpass,
+  collections,
 };

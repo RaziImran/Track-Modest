@@ -125,6 +125,7 @@ export class SettingsService {
       "Analytics": "Analytics and weekly health report settings.",
       "Friends": "Friends and gifting settings.",
       "Season Pass": "Season pass tier and reward settings.",
+      "Collections": "Badge and item collection tracking settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

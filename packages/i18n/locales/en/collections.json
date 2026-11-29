@@ -1,0 +1,26 @@
+{
+  "collections": {
+    "noGuild": "This command must be run in a server.",
+    "badges": {
+      "title": "Badge Collection",
+      "progress": "{owned}/{total} badges ({completion}%)",
+      "empty": "No badges available to collect yet."
+    },
+    "milestone": {
+      "reached": "Milestone reached: {percent}% of badges collected!",
+      "reward": "Badge reward: {badge}"
+    },
+    "items": {
+      "title": "Item Collections",
+      "gameNotFound": "No item collection defined for game '{game}'.",
+      "progress": "{game}: {owned}/{total} items ({completion}%)",
+      "empty": "You haven't collected any {game} items yet."
+    },
+    "grant": {
+      "success": "You earned the {badge} badge!",
+      "already": "You already have the {badge} badge.",
+      "unknown": "Unknown badge key: {key}."
+    },
+    "enabled": "Collections enabled"
+  }
+}

@@ -30,6 +30,7 @@ export type ModuleName =
   | "webhooks"
   | "backups"
   | "analytics"
+  | "collections"
   | "core" | "seasonpass";
 
 export interface CommandContext {

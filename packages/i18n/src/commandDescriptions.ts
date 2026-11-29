@@ -44,6 +44,7 @@ export const commandDescriptions: CommandDescriptionMap = {
   checkperms: { en: "Permission Doctor: audit bot permissions and server security." },
   friend: { en: "Manage friends and send gifts." },
   seasonpass: { en: "View your season pass progress." },
+  collections: { en: "View your badge and item collections." },
 };
 
 /**
