@@ -764,6 +764,18 @@ model SeasonProgress {
   @@id([guildId, userId, seasonId])
 }
 
+model Reminder {                   // §40.6 Opt-in reminders with quiet hours
+  id                  String    @id @default(cuid())
+  guildId             String
+  userId              String
+  reminderType        String    @default("daily")
+  enabled             Boolean   @default(false)
+  quietHoursStart     Int       @default(22) // 0-23 hour
+  quietHoursEnd       Int       @default(8)
+  lastReminderDate    DateTime?
+  timezone            String    @default("UTC")
+  @@unique([guildId, userId, reminderType])
+}
 model Streak {                     // §40.4 Streaks (daily / nova / quest)
   guildId           String
   userId            String

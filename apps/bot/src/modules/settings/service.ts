@@ -127,6 +127,7 @@ export class SettingsService {
       "Season Pass": "Season pass tier and reward settings.",
       "Collections": "Badge and item collection tracking settings.",
       "Streaks": "Daily, Nova, and quest streak settings.",
+      "Reminders": "Opt-in DM reminders and quiet hours.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 
