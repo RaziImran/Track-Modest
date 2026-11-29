@@ -126,6 +126,7 @@ export class SettingsService {
       "Friends": "Friends and gifting settings.",
       "Season Pass": "Season pass tier and reward settings.",
       "Collections": "Badge and item collection tracking settings.",
+      "Streaks": "Daily, Nova, and quest streak settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

@@ -8,6 +8,7 @@ import backups from "./backups.json" with { type: "json" };
 import friends from "./friends.json" with { type: "json" };
 import seasonpass from "./seasonpass.json" with { type: "json" };
 import collections from "./collections.json" with { type: "json" };
+import streaks from "./streaks.json" with { type: "json" };
 
 export default {
   logging,
@@ -20,4 +21,5 @@ export default {
   friends,
   seasonpass,
   collections,
+  streaks,
 };

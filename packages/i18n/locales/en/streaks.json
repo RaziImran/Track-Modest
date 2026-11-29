@@ -1,0 +1,29 @@
+{
+  "streaks": {
+    "noGuild": "This command must be run in a server.",
+    "status": {
+      "title": "Your Streaks",
+      "daily": "Daily: {streak} days ({active})",
+      "nova": "Nova: {streak} days ({active})",
+      "quest": "Quest: {streak} ({active})",
+      "active": "active",
+      "inactive": "inactive",
+      "freezes": "Freezes stored: {freezes}/3"
+    },
+    "claim": {
+      "success": "Daily streak claimed! You are on a {streak}-day streak.",
+      "already": "You already claimed your daily streak today (streak: {streak}).",
+      "frozen": "A streak freeze covered your missed day. Streak: {streak}."
+    },
+    "freeze": {
+      "granted": "You earned a streak freeze ({freezes}/3 stored).",
+      "earned": "You earned a streak freeze!"
+    },
+    "repair": {
+      "success": "Streak repaired! Your {streak} streak is restored.",
+      "tooLate": "The 24-hour repair window has passed.",
+      "notEnoughQuests": "Complete 3 quests today to repair your streak."
+    },
+    "enabled": "Streaks enabled"
+  }
+}

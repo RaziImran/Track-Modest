@@ -763,3 +763,18 @@ model SeasonProgress {
   claimedTiers Int[]    @default([])
   @@id([guildId, userId, seasonId])
 }
+
+model Streak {                     // §40.4 Streaks (daily / nova / quest)
+  guildId           String
+  userId            String
+  type              String   @default("daily") // "daily" | "nova" | "quest"
+  dailyStreak       Int      @default(0)
+  novaStreak        Int      @default(0)
+  questStreak       Int      @default(0)
+  lastClaimDate     DateTime?
+  lastNovaDate      DateTime?
+  lastQuestDate     DateTime?
+  freezes           Int      @default(0)
+  freezeLastGranted DateTime?
+  @@id([guildId, userId, type])
+}
