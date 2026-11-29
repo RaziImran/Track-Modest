@@ -1,0 +1,14 @@
+{
+  "guardrails": {
+    "noGuild": "This command must be run in a server.",
+    "view": "Your guardrails — Drop odds: {dropOdds} · Break reminder: {breakReminder} · Leaderboard opt-out: {leaderboardOptOut} · Engagement DM opt-out: {privacyOptOut}",
+    "set": {
+      "dropodds": "Drop odds display set to {state}.",
+      "breakreminder": "2-hour break reminder set to {state}.",
+      "leaderboards": "Leaderboard opt-out set to {state}.",
+      "privacy": "Engagement DM opt-out set to {state}."
+    },
+    "breakReminder": "You've been playing for 2 hours — stretch break? 🧃",
+    "enabled": "Guardrails enabled"
+  }
+}

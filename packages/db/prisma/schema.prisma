@@ -790,3 +790,13 @@ model Streak {                     // §40.4 Streaks (daily / nova / quest)
   freezeLastGranted DateTime?
   @@id([guildId, userId, type])
 }
+
+model GuardrailSettings {          // §40.7 Guardrails (mandatory engagement safety)
+  guildId                String   // Discord guild ID
+  userId                 String   // Discord user ID
+  showDropOdds           Boolean  @default(true)  // show mystery-crate drop odds in UI
+  breakReminderEnabled   Boolean  @default(true)  // 2-hour playtime break reminder
+  leaderboardOptOut      Boolean  @default(false) // hide self from leaderboards
+  privacyOptOut          Boolean  @default(false) // opt out of engagement DMs / tracking
+  @@id([guildId, userId])
+}

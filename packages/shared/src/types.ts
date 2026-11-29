@@ -33,6 +33,7 @@ export type ModuleName =
   | "collections"
   | "streaks"
   | "reminders"
+  | "guardrails"
   | "core" | "seasonpass";
 
 export interface CommandContext {
