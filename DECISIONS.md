@@ -380,6 +380,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Season Pass" category with `seasonpass.enabled` override. Module `seasonpass` added to `CATEGORY_MODULES`. |
 | ModuleName | Added "seasonpass" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## ECO-06 (Collections, §40.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/collections badges|items` commands. Badge collection tracks owned vs total badges with completion %. Item collections per game (fishing, cards, hollowdeep) with completion % and rewards at 25/50/75/100%. Badges defined in `packages/game-data/badges.json`, seeded into `Badge` table. Granted by `badges.grant(g, u, key)` cross-module API; idempotent. |
+| Prisma | Reuses existing `Badge`, `MemberBadge`, `InventoryItem` models. No new models or migration needed. |
+| Pure service | `collections/service.ts` has no discord.js imports. Exports: `getCollectionCompletion`, `getMilestoneRewards`, `getBadgeCollection`, `grantBadge`, `getItemCollection`, `getGameCollections`. 21 tests, service.ts coverage 97.22%. |
+| i18n | `packages/i18n/locales/en/collections.json` with `collections:*` namespace. Registered in `packages/i18n/locales/en/index.json`. Command description added to `packages/i18n/src/commandDescriptions.ts`. Badge definitions in `packages/game-data/badges.json` (20 badges). |
+| Settings | Added "Collections" category with `collections.enabled` override. Module `collections` added to `CATEGORY_MODULES`. |
+| ModuleName | Added "collections" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |
