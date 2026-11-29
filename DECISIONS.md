@@ -391,6 +391,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Collections" category with `collections.enabled` override. Module `collections` added to `CATEGORY_MODULES`. |
 | ModuleName | Added "collections" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## ECO-07 (Streaks with freezes & repair, §40.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/streaks view|claim` commands. Daily streak (claim daily), Nova streak (talk daily), quest streak. Streak freeze: 1 automatic freeze per 7 days; extra freezes earnable in games (max 3 stored). Streak repair: within 24 h after breaking, restore by completing 3 quests that day. Streak type is per-user: "daily", "nova", "quest". |
+| Prisma | New `Streak` model (guildId,userId,type,dailyStreak,novaStreak,questStreak,lastClaimDate,lastNovaDate,lastQuestDate,freezes,freezeLastGranted) with composite `@@id([guildId,userId,type])`. Migration `20261129200000_add_streaks` created; Prisma client regenerated. |
+| Pure service | `streaks/service.ts` has no discord.js imports. Exports: `claimDailyStreak`, `getStreak`, `applyFreeze`, `repairStreak`, `getStreakStatus`. 25 tests, service.ts coverage 100% stmts / 97.61% branch / 100% funcs / 100% lines. |
+| i18n | `packages/i18n/locales/en/streaks.json` with `streaks:*` namespace. Registered in `packages/i18n/locales/en/index.json`. Command description added to `packages/i18n/src/commandDescriptions.ts`. |
+| Settings | Added "Streaks" category with `streaks.enabled` override. Module `streaks` added to `CATEGORY_MODULES`. |
+| ModuleName | Added "streaks" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |
