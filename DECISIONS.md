@@ -336,6 +336,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Pure service | No new pure service functions — reuses `addCoins` from ECO-01 service layer. |
 | i18n | No new keys — reuses existing `eco:*` namespace. |
 
+## ECO-03 (Server shop, /pay, inventory, §25.5–25.6) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/eco shop|buy|pay|inventory` commands. Shop items stored in guild config overrides (key "shop.items"). `purchaseItem` validates coins/level/role permissions, deducts coins, appends ledger, adds inventory item, optionally grants role. `payUser` transfers coins with tax calculation. `getInventory` returns user's inventory items. |
+| Prisma | Reuses `Wallet`, `LedgerEntry`, `InventoryItem` models. No migration needed. |
+| Pure service | `economy/service.ts` has no discord.js imports. Exports: `calculateTax`, `validateShopItemPurchase`, `purchaseItem`, `payUser`, `getInventory`. 15 new tests (37 total), 95.68% statement coverage. |
+| i18n | `packages/i18n/locales/en/economy.json` with `eco:*` namespace (shop, buy, pay, inventory keys). |
+| Settings | Reuses existing `economy.enabled` setting. |
+| ModuleName | "economy" already present in `ModuleName` type. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |

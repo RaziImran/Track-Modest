@@ -3,7 +3,10 @@ import type {
   BalanceInput,
   CoinsDeltaInput,
   EconomyResult,
+  InventoryItemRecord,
   LedgerEntryRecord,
+  PayResult,
+  ShopItem,
   WalletRecord,
 } from "./schemas.js";
 
@@ -13,6 +16,14 @@ export interface EconomyServiceDeps {
   createWallet: (_input: BalanceInput & { coins?: bigint; bank?: bigint }) => Promise<WalletRecord>;
   updateWalletCoins: (_input: BalanceInput & { coins: bigint }) => Promise<WalletRecord>;
   appendLedger: (_input: CoinsDeltaInput & { balanceAfter: bigint }) => Promise<LedgerEntryRecord>;
+  /** Shop items stored in guild config overrides (key = "shop.items"). */
+  getShopItems: (_guildId: string) => Promise<ShopItem[]>;
+  /** Get inventory items for a user. */
+  getInventoryItems: (_input: BalanceInput) => Promise<InventoryItemRecord[]>;
+  /** Create or increment an inventory item. */
+  addInventoryItem: (_input: BalanceInput & { itemKey: string; quantity: number }) => Promise<void>;
+  /** Decrement or remove an inventory item. */
+  removeInventoryItem: (_input: BalanceInput & { itemKey: string; quantity: number }) => Promise<boolean>;
 }
 
 /** Get or create a wallet and return its current state. */
@@ -165,4 +176,142 @@ export const WEEKLY_REWARD = 1000n;
 /** Work reward: random 50–150 coins (deterministic for tests). */
 export function workReward(seed: number): number {
   return 50 + (seed % 101); // 50-150
+}
+
+// ───────────────────────────── Shop (§25.5) ─────────────────────────────
+
+/** Calculate tax for a /pay transfer (spec: configurable 0–10% coin sink). */
+export function calculateTax(amount: bigint, taxRatePercent: number): { tax: bigint; net: bigint } {
+  const rate = Math.max(0, Math.min(10, taxRatePercent));
+  const tax = (amount * BigInt(rate)) / 100n;
+  return { tax, net: amount - tax };
+}
+
+/** Validate a shop item can be purchased by a member. Pure check. */
+export function validateShopItemPurchase(
+  item: ShopItem,
+  userCoins: bigint,
+  userLevel: number,
+  _memberRoleIds: string[],
+  roleHasPermissions: (_roleId: string) => boolean,
+): { allowed: boolean; reason?: string } {
+  if (userCoins < BigInt(item.price)) {
+    return { allowed: false, reason: "insufficient_coins" };
+  }
+  if (item.requiredLevel !== undefined && userLevel < item.requiredLevel) {
+    return { allowed: false, reason: "level_too_low" };
+  }
+  if (item.roleId && roleHasPermissions(item.roleId)) {
+    return { allowed: false, reason: "role_has_permissions" };
+  }
+  if (item.stock !== null && item.stock <= 0) {
+    return { allowed: false, reason: "out_of_stock" };
+  }
+  return { allowed: true };
+}
+
+/** Purchase a shop item: deduct coins, add to inventory, append ledger. */
+export async function purchaseItem(
+  deps: EconomyServiceDeps,
+  input: {
+    guildId: string;
+    userId: string;
+    item: ShopItem;
+    userCoins: bigint;
+    userLevel: number;
+    memberRoleIds: string[];
+    roleHasPermissions: (_roleId: string) => boolean;
+  },
+): Promise<EconomyResult> {
+  const validation = validateShopItemPurchase(
+    input.item,
+    input.userCoins,
+    input.userLevel,
+    input.memberRoleIds,
+    input.roleHasPermissions,
+  );
+  if (!validation.allowed) {
+    return { success: false, error: validation.reason, coins: input.userCoins.toString() };
+  }
+
+  const newCoins = input.userCoins - BigInt(input.item.price);
+  const updated = await deps.updateWalletCoins({
+    guildId: input.guildId,
+    userId: input.userId,
+    coins: newCoins,
+  });
+  await deps.appendLedger({
+    guildId: input.guildId,
+    userId: input.userId,
+    delta: -BigInt(input.item.price),
+    reason: "shop_sale",
+    ref: input.item.key,
+    balanceAfter: BigInt(updated.coins),
+  });
+  await deps.addInventoryItem({
+    guildId: input.guildId,
+    userId: input.userId,
+    itemKey: input.item.key,
+    quantity: 1,
+  });
+  return { success: true, coins: updated.coins, balanceAfter: updated.coins };
+}
+
+// ───────────────────────────── /pay (§25.6) ─────────────────────────────
+
+/** Transfer coins from one user to another with tax. Sender pays tax as coin sink. */
+export async function payUser(
+  deps: EconomyServiceDeps,
+  from: BalanceInput,
+  to: BalanceInput,
+  amount: bigint,
+  taxRatePercent: number,
+  ref?: string,
+): Promise<PayResult> {
+  const { tax, net } = calculateTax(amount, taxRatePercent);
+
+  // Sender must cover amount + tax
+  const fromWallet = await getOrCreateWallet(deps, from);
+  const fromCoins = BigInt(fromWallet.coins);
+  const totalCost = amount + tax;
+  if (fromCoins < totalCost) {
+    return { success: false, error: "insufficient_balance", fromCoins: fromWallet.coins };
+  }
+
+  // Deduct amount + tax from sender
+  const fromResult = await removeCoins(deps, {
+    guildId: from.guildId,
+    userId: from.userId,
+    delta: -totalCost,
+    reason: "trade",
+    ref,
+  });
+  if (!fromResult.success) return fromResult as unknown as PayResult;
+
+  // Credit net amount to recipient (tax is a coin sink, not transferred)
+  const toResult = await addCoins(deps, {
+    guildId: to.guildId,
+    userId: to.userId,
+    delta: net,
+    reason: "trade",
+    ref,
+  });
+  if (!toResult.success) return toResult as unknown as PayResult;
+
+  return {
+    success: true,
+    fromCoins: fromResult.coins,
+    toCoins: toResult.coins,
+    tax: Number(tax),
+  };
+}
+
+// ───────────────────────────── Inventory ─────────────────────────────
+
+/** Get inventory items for a user. */
+export async function getInventory(
+  deps: EconomyServiceDeps,
+  input: BalanceInput,
+): Promise<InventoryItemRecord[]> {
+  return deps.getInventoryItems(input);
 }

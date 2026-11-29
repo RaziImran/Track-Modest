@@ -1,7 +1,13 @@
 // §25.3 Economy — Prisma repository layer.
 import { prisma } from "@modest/db";
-import type { LedgerEntryRecord, WalletRecord } from "./schemas.js";
+import type {
+  InventoryItemRecord,
+  LedgerEntryRecord,
+  ShopItem,
+  WalletRecord,
+} from "./schemas.js";
 import type { EconomyServiceDeps } from "./service.js";
+import { getGuildConfig } from "../settings/repository.js";
 
 export class EconomyRepository {
   /** Get a wallet by guild+user. Returns null if none exists. */
@@ -100,6 +106,104 @@ export class EconomyRepository {
     return rows.map((row) => this.mapLedger(row));
   }
 
+  /** Get shop items from guild config overrides (key "shop.items"). */
+  async getShopItems(guildId: string): Promise<ShopItem[]> {
+    const config = await getGuildConfig(guildId);
+    if (!config) return [];
+    const raw = config.overrides["shop.items"];
+    if (!raw || typeof raw !== "string") return [];
+    try {
+      const parsed = JSON.parse(raw) as ShopItem[];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  /** Get inventory items for a user. */
+  async getInventoryItems(input: {
+    guildId: string;
+    userId: string;
+  }): Promise<InventoryItemRecord[]> {
+    const rows = await prisma.inventoryItem.findMany({
+      where: { guildId: input.guildId, userId: input.userId },
+      orderBy: { itemKey: "asc" },
+    });
+    return rows.map((row) => ({
+      guildId: row.guildId,
+      userId: row.userId,
+      itemKey: row.itemKey,
+      quantity: row.quantity,
+    }));
+  }
+
+  /** Create or increment an inventory item. */
+  async addInventoryItem(input: {
+    guildId: string;
+    userId: string;
+    itemKey: string;
+    quantity: number;
+  }): Promise<void> {
+    await prisma.inventoryItem.upsert({
+      where: {
+        guildId_userId_itemKey: {
+          guildId: input.guildId,
+          userId: input.userId,
+          itemKey: input.itemKey,
+        },
+      },
+      update: { quantity: { increment: input.quantity } },
+      create: {
+        guildId: input.guildId,
+        userId: input.userId,
+        itemKey: input.itemKey,
+        quantity: input.quantity,
+      },
+    });
+  }
+
+  /** Decrement or remove an inventory item. Returns false if not enough quantity. */
+  async removeInventoryItem(input: {
+    guildId: string;
+    userId: string;
+    itemKey: string;
+    quantity: number;
+  }): Promise<boolean> {
+    const row = await prisma.inventoryItem.findUnique({
+      where: {
+        guildId_userId_itemKey: {
+          guildId: input.guildId,
+          userId: input.userId,
+          itemKey: input.itemKey,
+        },
+      },
+    });
+    if (!row || row.quantity < input.quantity) return false;
+    if (row.quantity === input.quantity) {
+      await prisma.inventoryItem.delete({
+        where: {
+          guildId_userId_itemKey: {
+            guildId: input.guildId,
+            userId: input.userId,
+            itemKey: input.itemKey,
+          },
+        },
+      });
+    } else {
+      await prisma.inventoryItem.update({
+        where: {
+          guildId_userId_itemKey: {
+            guildId: input.guildId,
+            userId: input.userId,
+            itemKey: input.itemKey,
+          },
+        },
+        data: { quantity: row.quantity - input.quantity },
+      });
+    }
+    return true;
+  }
+
   /** Create service deps from repository instance. */
   static createServiceDeps(repo: EconomyRepository): EconomyServiceDeps {
     return {
@@ -116,6 +220,21 @@ export class EconomyRepository {
         reason: string;
         ref?: string | null;
       }) => repo.appendLedger(input),
+      getShopItems: (guildId: string) => repo.getShopItems(guildId),
+      getInventoryItems: (input: { guildId: string; userId: string }) =>
+        repo.getInventoryItems(input),
+      addInventoryItem: (input: {
+        guildId: string;
+        userId: string;
+        itemKey: string;
+        quantity: number;
+      }) => repo.addInventoryItem(input),
+      removeInventoryItem: (input: {
+        guildId: string;
+        userId: string;
+        itemKey: string;
+        quantity: number;
+      }) => repo.removeInventoryItem(input),
     };
   }
 

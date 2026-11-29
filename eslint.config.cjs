@@ -27,7 +27,7 @@ module.exports = [
       "quotes": ["error", "double", { avoidEscape: true }],
       "indent": ["error", 2],
       "comma-dangle": ["error", "only-multiline"],
-      "no-unused-vars": "warn",
+      "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
       "no-console": "warn",
       "no-debugger": "warn",
       "eqeqeq": ["error", "always"],

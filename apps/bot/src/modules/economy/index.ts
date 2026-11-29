@@ -1,8 +1,9 @@
-// §25.3-25.4 Economy — module wiring: /eco command + chat earnings event.
+// §25.3-25.6 Economy — module wiring: /eco command + chat earnings + shop/pay/inventory.
 import { client } from "../../client.js";
 import { Events } from "discord.js";
 import { registerCommand } from "../../core/commandRegistry.js";
 import { ecoCommand } from "./commands/eco.js";
+import { buyCommand, inventoryCommand, payCommand, shopCommand } from "./commands/shop.js";
 import { economyRepository, EconomyRepository } from "./repository.js";
 import { addCoins } from "./service.js";
 import { xpRepository } from "../community/xp/index.js";
@@ -10,6 +11,10 @@ import { isEligibleMessage } from "../community/xp/service.js";
 import { getGuildConfig } from "../settings/repository.js";
 
 registerCommand(ecoCommand, import.meta.url);
+registerCommand(shopCommand, import.meta.url);
+registerCommand(buyCommand, import.meta.url);
+registerCommand(payCommand, import.meta.url);
+registerCommand(inventoryCommand, import.meta.url);
 
 // ───────────────────────────── Chat earnings (§25.4) ─────────────────────────────
 // Awards 1–3 coins per eligible XP message, sharing the XP cooldown.
@@ -42,4 +47,8 @@ client.on(Events.MessageCreate, async (message: any) => {
 });
 
 export { ecoCommand };
+export { shopCommand };
+export { buyCommand };
+export { payCommand };
+export { inventoryCommand };
 export { economyRepository };

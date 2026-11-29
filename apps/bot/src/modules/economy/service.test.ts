@@ -1,14 +1,19 @@
 // §25.3 Economy — pure service layer tests.
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { WalletRecord } from "./schemas.js";
+import type { ShopItem, WalletRecord } from "./schemas.js";
 import type { EconomyServiceDeps } from "./service.js";
 import {
   addCoins,
+  calculateTax,
   computeDailyReward,
   dailyCooldownRemaining,
+  getInventory,
   getOrCreateWallet,
+  payUser,
+  purchaseItem,
   removeCoins,
   transferCoins,
+  validateShopItemPurchase,
   weeklyCooldownRemaining,
   workCooldownRemaining,
   workReward,
@@ -44,6 +49,10 @@ const makeDeps = (overrides: Partial<EconomyServiceDeps> = {}): EconomyServiceDe
     ref: null,
     createdAt: new Date(),
   }),
+  getShopItems: vi.fn().mockResolvedValue([]),
+  getInventoryItems: vi.fn().mockResolvedValue([]),
+  addInventoryItem: vi.fn().mockResolvedValue(undefined),
+  removeInventoryItem: vi.fn().mockResolvedValue(true),
   ...overrides,
 });
 
@@ -248,6 +257,229 @@ describe("Economy Service (§25.3)", () => {
       expect(r1).toBe(r2);
       expect(r1).toBeGreaterThanOrEqual(50);
       expect(r1).toBeLessThanOrEqual(150);
+    });
+  });
+
+  describe("calculateTax", () => {
+    it("returns zero tax for 0% rate", () => {
+      const result = calculateTax(100n, 0);
+      expect(result.tax).toBe(0n);
+      expect(result.net).toBe(100n);
+    });
+
+    it("returns 10% tax for 10% rate", () => {
+      const result = calculateTax(100n, 10);
+      expect(result.tax).toBe(10n);
+      expect(result.net).toBe(90n);
+    });
+
+    it("clamps tax rate to 0-10", () => {
+      const result = calculateTax(100n, 100);
+      expect(result.tax).toBe(10n);
+      expect(result.net).toBe(90n);
+      const result2 = calculateTax(100n, -5);
+      expect(result2.tax).toBe(0n);
+      expect(result2.net).toBe(100n);
+    });
+
+    it("calculates proportional tax", () => {
+      const result = calculateTax(250n, 4);
+      expect(result.tax).toBe(10n);
+      expect(result.net).toBe(240n);
+    });
+  });
+
+  describe("validateShopItemPurchase", () => {
+    const item: ShopItem = {
+      key: "test_role",
+      name: "Test Role",
+      price: 50,
+      stock: null,
+      requiredLevel: 5,
+      roleId: "role1",
+      description: "A test role",
+    };
+
+    it("allows purchase when all conditions met", () => {
+      const result = validateShopItemPurchase(
+        item,
+        100n,
+        10,
+        [],
+        () => false,
+      );
+      expect(result.allowed).toBe(true);
+    });
+
+    it("rejects insufficient coins", () => {
+      const result = validateShopItemPurchase(
+        item,
+        10n,
+        10,
+        [],
+        () => false,
+      );
+      expect(result.allowed).toBe(false);
+      expect(result.reason).toBe("insufficient_coins");
+    });
+
+    it("rejects level too low", () => {
+      const result = validateShopItemPurchase(
+        item,
+        100n,
+        3,
+        [],
+        () => false,
+      );
+      expect(result.allowed).toBe(false);
+      expect(result.reason).toBe("level_too_low");
+    });
+
+    it("rejects role with permissions", () => {
+      const result = validateShopItemPurchase(
+        item,
+        100n,
+        10,
+        [],
+        () => true,
+      );
+      expect(result.allowed).toBe(false);
+      expect(result.reason).toBe("role_has_permissions");
+    });
+
+    it("rejects out of stock", () => {
+      const limitedItem: ShopItem = { ...item, stock: 0 };
+      const result = validateShopItemPurchase(
+        limitedItem,
+        100n,
+        10,
+        [],
+        () => false,
+      );
+      expect(result.allowed).toBe(false);
+      expect(result.reason).toBe("out_of_stock");
+    });
+
+    it("allows unlimited stock item", () => {
+      const unlimitedItem: ShopItem = { ...item, stock: null };
+      const result = validateShopItemPurchase(
+        unlimitedItem,
+        100n,
+        10,
+        [],
+        () => false,
+      );
+      expect(result.allowed).toBe(true);
+    });
+  });
+
+  describe("purchaseItem", () => {
+    const item: ShopItem = {
+      key: "test_role",
+      name: "Test Role",
+      price: 50,
+      stock: null,
+      requiredLevel: 1,
+    };
+
+    it("deducts coins and adds to inventory on success", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "100" })),
+      });
+      const result = await purchaseItem(deps, {
+        guildId: "g1",
+        userId: "u1",
+        item,
+        userCoins: 100n,
+        userLevel: 10,
+        memberRoleIds: [],
+        roleHasPermissions: () => false,
+      });
+      expect(result.success).toBe(true);
+      expect(deps.updateWalletCoins).toHaveBeenCalledWith({
+        guildId: "g1",
+        userId: "u1",
+        coins: expect.any(BigInt),
+      });
+      expect(deps.addInventoryItem).toHaveBeenCalledWith({
+        guildId: "g1",
+        userId: "u1",
+        itemKey: "test_role",
+        quantity: 1,
+      });
+      expect(deps.appendLedger).toHaveBeenCalledWith({
+        guildId: "g1",
+        userId: "u1",
+        delta: -50n,
+        reason: "shop_sale",
+        ref: "test_role",
+        balanceAfter: expect.any(BigInt),
+      });
+    });
+
+    it("returns insufficient_coins error", async () => {
+      const deps = makeDeps();
+      const result = await purchaseItem(deps, {
+        guildId: "g1",
+        userId: "u1",
+        item,
+        userCoins: 10n,
+        userLevel: 10,
+        memberRoleIds: [],
+        roleHasPermissions: () => false,
+      });
+      expect(result.success).toBe(false);
+      expect(result.error).toBe("insufficient_coins");
+      expect(deps.updateWalletCoins).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("payUser", () => {
+    it("transfers coins with tax", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "200" })),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        10,
+        "ref1",
+      );
+      expect(result.success).toBe(true);
+      expect(result.tax).toBe(10);
+      // Sender loses 110 (100 + 10 tax), recipient gains 90
+      expect(deps.appendLedger).toHaveBeenCalledTimes(2);
+    });
+
+    it("rejects when sender can't cover amount + tax", async () => {
+      const deps = makeDeps({
+        getWallet: vi.fn().mockResolvedValue(makeWallet({ coins: "50" })),
+      });
+      const result = await payUser(
+        deps,
+        { guildId: "g1", userId: "from" },
+        { guildId: "g1", userId: "to" },
+        100n,
+        10,
+      );
+      expect(result.success).toBe(false);
+      expect(result.error).toBe("insufficient_balance");
+    });
+  });
+
+  describe("getInventory", () => {
+    it("returns inventory items", async () => {
+      const deps = makeDeps({
+        getInventoryItems: vi.fn().mockResolvedValue([
+          { guildId: "g1", userId: "u1", itemKey: "test_role", quantity: 2 },
+        ]),
+      });
+      const result = await getInventory(deps, { guildId: "g1", userId: "u1" });
+      expect(result).toHaveLength(1);
+      expect(result[0]!.itemKey).toBe("test_role");
+      expect(result[0]!.quantity).toBe(2);
     });
   });
 });

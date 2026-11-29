@@ -58,3 +58,32 @@ export interface EconomyResult {
   balanceAfter?: string;
   error?: string;
 }
+
+/** Shop item configuration (stored in guild config overrides as JSON). */
+export interface ShopItem {
+  key: string;
+  name: string;
+  price: number;
+  stock: number | null; // null = unlimited
+  requiredLevel?: number;
+  roleId?: string; // role to grant on purchase
+  expiryDays?: number; // optional role expiry
+  description?: string;
+}
+
+/** User inventory item (from Prisma InventoryItem model). */
+export interface InventoryItemRecord {
+  guildId: string;
+  userId: string;
+  itemKey: string;
+  quantity: number;
+}
+
+/** /pay transfer result. */
+export interface PayResult {
+  success: boolean;
+  fromCoins?: string;
+  toCoins?: string;
+  tax?: number;
+  error?: string;
+}
