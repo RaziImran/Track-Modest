@@ -125,12 +125,11 @@ export async function getLedger(
   return [];
 }
 
-/** Compute daily cooldown remaining in seconds. */
+/** Compute daily cooldown remaining in seconds (20h per spec §25.4). */
 export function dailyCooldownRemaining(lastDaily: Date | null, now: Date = new Date()): number {
   if (!lastDaily) return 0;
   const nextDaily = new Date(lastDaily);
-  nextDaily.setUTCDate(nextDaily.getUTCDate() + 1);
-  nextDaily.setUTCHours(0, 0, 0, 0);
+  nextDaily.setUTCSeconds(nextDaily.getUTCSeconds() + 20 * 60 * 60);
   const remaining = Math.ceil((nextDaily.getTime() - now.getTime()) / 1000);
   return Math.max(0, remaining);
 }
@@ -145,25 +144,25 @@ export function weeklyCooldownRemaining(lastWeekly: Date | null, now: Date = new
   return Math.max(0, remaining);
 }
 
-/** Compute work cooldown remaining in seconds (4 hours). */
+/** Compute work cooldown remaining in seconds (1h per spec §25.4). */
 export function workCooldownRemaining(lastWork: Date | null, now: Date = new Date()): number {
   if (!lastWork) return 0;
-  const nextWork = new Date(lastWork.getTime() + 4 * 60 * 60 * 1000);
+  const nextWork = new Date(lastWork.getTime() + 60 * 60 * 1000);
   const remaining = Math.ceil((nextWork.getTime() - now.getTime()) / 1000);
   return Math.max(0, remaining);
 }
 
-/** Daily reward: 100 coins + streak bonus. */
+/** Daily reward: 100 coins + streak bonus (max streak bonus 200 at streak 20). */
 export function computeDailyReward(streak: number): { coins: number; newStreak: number } {
   const newStreak = streak + 1;
-  const bonus = Math.min(streak, 7) * 10; // up to +70 coins for 7-day streak
+  const bonus = Math.min(streak, 20) * 10; // up to +200 coins for 20-day streak
   return { coins: 100 + bonus, newStreak };
 }
 
-/** Weekly reward: 500 coins. */
-export const WEEKLY_REWARD = 500n;
+/** Weekly reward: 1,000 coins. */
+export const WEEKLY_REWARD = 1000n;
 
-/** Work reward: 20–80 coins (deterministic for tests). */
+/** Work reward: random 50–150 coins (deterministic for tests). */
 export function workReward(seed: number): number {
-  return 20 + (seed % 61); // 20-80
+  return 50 + (seed % 101); // 50-150
 }

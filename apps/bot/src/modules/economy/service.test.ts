@@ -167,16 +167,16 @@ describe("Economy Service (§25.3)", () => {
       expect(dailyCooldownRemaining(null)).toBe(0);
     });
 
-    it("returns 0 when more than 24h passed", () => {
+    it("returns 0 when more than 20h passed", () => {
       const yesterday = new Date(Date.now() - 25 * 60 * 60 * 1000);
       expect(dailyCooldownRemaining(yesterday)).toBe(0);
     });
 
-    it("returns positive seconds when within 24h", () => {
+    it("returns positive seconds when within 20h", () => {
       const anHourAgo = new Date(Date.now() - 60 * 60 * 1000);
       const remaining = dailyCooldownRemaining(anHourAgo);
       expect(remaining).toBeGreaterThan(0);
-      expect(remaining).toBeLessThanOrEqual(24 * 60 * 60);
+      expect(remaining).toBeLessThanOrEqual(20 * 60 * 60);
     });
   });
 
@@ -202,16 +202,16 @@ describe("Economy Service (§25.3)", () => {
       expect(workCooldownRemaining(null)).toBe(0);
     });
 
-    it("returns 0 when more than 4h passed", () => {
-      const fiveHoursAgo = new Date(Date.now() - 5 * 60 * 60 * 1000);
-      expect(workCooldownRemaining(fiveHoursAgo)).toBe(0);
+    it("returns 0 when more than 1h passed", () => {
+      const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000);
+      expect(workCooldownRemaining(twoHoursAgo)).toBe(0);
     });
 
-    it("returns positive seconds when within 4h", () => {
-      const anHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+    it("returns positive seconds when within 1h", () => {
+      const anHourAgo = new Date(Date.now() - 30 * 60 * 1000);
       const remaining = workCooldownRemaining(anHourAgo);
       expect(remaining).toBeGreaterThan(0);
-      expect(remaining).toBeLessThanOrEqual(4 * 60 * 60);
+      expect(remaining).toBeLessThanOrEqual(60 * 60);
     });
   });
 
@@ -228,20 +228,26 @@ describe("Economy Service (§25.3)", () => {
       expect(result.newStreak).toBe(6);
     });
 
-    it("caps streak bonus at 7", () => {
-      const result = computeDailyReward(10);
-      expect(result.coins).toBe(100 + 7 * 10);
-      expect(result.newStreak).toBe(11);
+    it("caps streak bonus at 200 (streak 20)", () => {
+      const result = computeDailyReward(19);
+      expect(result.coins).toBe(100 + 19 * 10);
+      expect(result.newStreak).toBe(20);
+    });
+
+    it("caps streak bonus at 200 for streak beyond 20", () => {
+      const result = computeDailyReward(30);
+      expect(result.coins).toBe(100 + 20 * 10);
+      expect(result.newStreak).toBe(31);
     });
   });
 
   describe("workReward", () => {
-    it("returns deterministic value between 20 and 80", () => {
+    it("returns deterministic value between 50 and 150", () => {
       const r1 = workReward(1);
       const r2 = workReward(1);
       expect(r1).toBe(r2);
-      expect(r1).toBeGreaterThanOrEqual(20);
-      expect(r1).toBeLessThanOrEqual(80);
+      expect(r1).toBeGreaterThanOrEqual(50);
+      expect(r1).toBeLessThanOrEqual(150);
     });
   });
 });
