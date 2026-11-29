@@ -402,6 +402,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Streaks" category with `streaks.enabled` override. Module `streaks` added to `CATEGORY_MODULES`. |
 | ModuleName | Added "streaks" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## ECO-08 (Opt-in reminders with quiet hours, §40.6) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/reminders` command: opt-in/opt-out DM reminders for daily reward ready, streak ending in 3h, crops ready. Max 1 reminder DM per day per user. Never between quiet hours (default 22:00–08:00, configurable per user). Always includes a "Turn off" button via command settings. |
+| Prisma | New `Reminder` model (id, guildId, userId, reminderType, enabled, quietHoursStart, quietHoursEnd, lastReminderDate, timezone) with composite `@@id([guildId,userId,reminderType])`. Migration `20261130_add_reminder` created; Prisma client regenerated. |
+| Pure service | `reminders/service.ts` has no discord.js imports. Exports: `isWithinQuietHours`, `canSendReminder`, `shouldSendReminder`, `toggleReminder`, `setQuietHours`. 14 tests, service.ts coverage 100% stmts / 100% branch / 100% funcs / 100% lines. |
+| i18n | `packages/i18n/locales/en/reminders.json` with `reminders:*` namespace. Registered in `packages/i18n/locales/en/index.json`. Command description added to `packages/i18n/src/commandDescriptions.ts`. |
+| Settings | Added "Reminders" category with `reminders.enabled` override. Module `reminders` added to `CATEGORY_MODULES`. |
+| ModuleName | Added "reminders" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |
