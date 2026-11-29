@@ -42,6 +42,7 @@ export const commandDescriptions: CommandDescriptionMap = {
   report: { en: "Report a user for rule violations." },
   staffactivity: { en: "Show staff members with zero moderation actions in the last 30 days." },
   checkperms: { en: "Permission Doctor: audit bot permissions and server security." },
+  friend: { en: "Manage friends and send gifts." },
 };
 
 /**

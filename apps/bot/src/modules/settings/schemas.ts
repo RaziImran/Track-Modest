@@ -28,6 +28,7 @@ export const SettingsCategorySchema = z.enum([
   "Webhooks",
   "Backups",
   "Analytics",
+  "Friends",
   "Advanced",
 ]);
 
@@ -168,6 +169,9 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
   "Analytics": [
     "analytics.enabled",
   ],
+  "Friends": [
+    "friends.enabled",
+  ],
   Advanced: [],
 };
 
@@ -200,6 +204,7 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   "Webhooks": ["webhooks"],
   "Backups": ["backups"],
   "Analytics": ["analytics"],
+  "Friends": ["friends"],
   Advanced: [],
 };
 
@@ -309,6 +314,7 @@ export const SETTING_LABELS: Record<string, string> = {
   "webhooks.enabled": "Outgoing webhooks enabled",
   "backups.enabled": "Server backups enabled",
   "analytics.enabled": "Analytics & weekly report enabled",
+  "friends.enabled": "Friends enabled",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -334,6 +340,7 @@ export const MODULE_LABELS: Record<string, string> = {
   webhooks: "Webhooks",
   backups: "Backups",
   analytics: "Analytics",
+  friends: "Friends",
   birthdays: "Birthdays",
   polls: "Polls",
   suggestions: "Suggestions",
@@ -367,5 +374,6 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   "Webhooks": "Webhooks",
   "Backups": "Backups",
   "Analytics": "Analytics",
+  "Friends": "Friends",
   Advanced: "Advanced",
 };

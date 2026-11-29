@@ -112,12 +112,39 @@ model Member {                    // one row per (guild, user) the bot has seen 
 }
 
 model UserGlobal {               // data not tied to one guild
-  userId         String   @id
-  locale         String?
-  aiDataConsent  Boolean  @default(false)    // accepted AI privacy notice
-  aiConsentAt    DateTime?
-  blockedFromAI  Boolean  @default(false)    // abuse
-  createdAt      DateTime @default(now())
+  userId                     String   @id
+  locale                     String?
+  aiDataConsent              Boolean  @default(false)    // accepted AI privacy notice
+  aiConsentAt                DateTime?
+  blockedFromAI              Boolean  @default(false)    // abuse
+  globalGamesLeaderboardOptIn Boolean @default(false)  // COM-15: opt-in to cross-server game leaderboards (games only, never rep)
+  createdAt                  DateTime @default(now())
+}
+
+// ───────────────────────────── FRIENDS & GIFTS (COM-15, §40.5) ─────────────────────────────
+
+model Friend {                   // mutual friendship within a guild (§40.5)
+  guildId      String
+  userId       String            // one side of the friendship
+  friendUserId String            // the other side
+  status       String   @default("accepted") // "pending" | "accepted" | "blocked"
+  createdAt    DateTime @default(now())
+  @@id([guildId, userId, friendUserId])
+  @@index([guildId, userId])
+  @@index([guildId, friendUserId])
+}
+
+model Gift {                     // item sent from one user to another (§40.5)
+  id          Int      @id @default(autoincrement())
+  guildId     String
+  giverId     String
+  receiverId  String
+  itemKey     String
+  quantity    Int      @default(1)
+  claimed     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  @@index([guildId, receiverId, claimed])
+  @@index([guildId, giverId, createdAt])
 }
 
 // ───────────────────────────── MODERATION ─────────────────────────────

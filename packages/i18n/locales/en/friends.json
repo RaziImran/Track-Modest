@@ -1,0 +1,23 @@
+{
+  "friend:error:notInServer": "This command can only be used in a server.",
+  "friend:error:moduleNotReady": "The friends module is not ready yet.",
+  "friend:error:userRequired": "You must specify a user.",
+  "friend:error:itemRequired": "You must specify an item key.",
+  "friend:add:cannotAddSelf": "You cannot add yourself as a friend.",
+  "friend:add:cannotAddBot": "You cannot add a bot as a friend.",
+  "friend:add:error:alreadyFriends": "You are already friends with this user.",
+  "friend:add:error:unknown": "Failed to add friend.",
+  "friend:add:success": "You are now friends with {user}.",
+  "friend:list:title": "Your Friends",
+  "friend:list:empty": "You have no friends yet. Use `/friend add` to add one.",
+  "friend:remove:cannotRemoveSelf": "You cannot remove yourself.",
+  "friend:remove:notFriends": "You are not friends with this user.",
+  "friend:remove:success": "You are no longer friends with {user}.",
+  "friend:gift:cannotGiftSelf": "You cannot gift an item to yourself.",
+  "friend:gift:cannotGiftBot": "You cannot gift an item to a bot.",
+  "friend:gift:error:notFriends": "You can only gift items to friends.",
+  "friend:gift:error:dailyGiftLimit": "You have reached your daily gift limit.",
+  "friend:gift:error:insufficientInventory": "You do not have enough of this item to gift.",
+  "friend:gift:error:unknown": "Failed to send gift.",
+  "friend:gift:success": "You sent {quantity}x {item} to {user}."
+}

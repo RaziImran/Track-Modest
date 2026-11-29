@@ -12,6 +12,7 @@ export type ModuleName =
   | "community"
   | "customcommands"
   | "economy"
+  | "friends"
   | "games"
   | "tickets"
   | "modmail"
