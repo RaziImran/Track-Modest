@@ -30,7 +30,7 @@ export type ModuleName =
   | "webhooks"
   | "backups"
   | "analytics"
-  | "core";
+  | "core" | "seasonpass";
 
 export interface CommandContext {
   interaction: unknown;

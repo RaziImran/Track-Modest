@@ -745,3 +745,21 @@ model OutgoingWebhook {
   updatedAt   DateTime     @updatedAt
   @@index([guildId, active])
 }
+
+// ECO-05 Season Pass
+model Season {
+  seasonId  String   @id
+  startDate DateTime
+  endDate   DateTime
+  isActive  Boolean  @default(true)
+  tierCount Int      @default(50)
+}
+
+model SeasonProgress {
+  guildId      String
+  userId       String
+  seasonId     String
+  seasonXp     Int      @default(0)
+  claimedTiers Int[]    @default([])
+  @@id([guildId, userId, seasonId])
+}

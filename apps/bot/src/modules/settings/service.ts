@@ -124,6 +124,7 @@ export class SettingsService {
       "Backups": "Server backup and restore settings.",
       "Analytics": "Analytics and weekly health report settings.",
       "Friends": "Friends and gifting settings.",
+      "Season Pass": "Season pass tier and reward settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

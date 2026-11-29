@@ -31,6 +31,7 @@ import "./modules/backups/index.js";
 import "./modules/analytics/index.js";
 import "./modules/economy/index.js";
 import "./modules/friends/index.js";
+import "./modules/seasonpass/index.js";
 import "./modules/tempvoice/index.js";
 import "./modules/tickets/index.js";
 import "./modules/starboard/index.js";

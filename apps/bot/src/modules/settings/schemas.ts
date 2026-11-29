@@ -29,6 +29,7 @@ export const SettingsCategorySchema = z.enum([
   "Backups",
   "Analytics",
   "Friends",
+  "Season Pass",
   "Advanced",
 ]);
 
@@ -172,6 +173,9 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
   "Friends": [
     "friends.enabled",
   ],
+  "Season Pass": [
+    "seasonpass.enabled",
+  ],
   Advanced: [],
 };
 
@@ -205,6 +209,7 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   "Backups": ["backups"],
   "Analytics": ["analytics"],
   "Friends": ["friends"],
+  "Season Pass": ["seasonpass"],
   Advanced: [],
 };
 
@@ -315,6 +320,7 @@ export const SETTING_LABELS: Record<string, string> = {
   "backups.enabled": "Server backups enabled",
   "analytics.enabled": "Analytics & weekly report enabled",
   "friends.enabled": "Friends enabled",
+  "seasonpass.enabled": "Season Pass enabled",
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -341,6 +347,7 @@ export const MODULE_LABELS: Record<string, string> = {
   backups: "Backups",
   analytics: "Analytics",
   friends: "Friends",
+  seasonpass: "Season Pass",
   birthdays: "Birthdays",
   polls: "Polls",
   suggestions: "Suggestions",
@@ -375,5 +382,6 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   "Backups": "Backups",
   "Analytics": "Analytics",
   "Friends": "Friends",
+  "Season Pass": "Season Pass",
   Advanced: "Advanced",
 };
