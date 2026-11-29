@@ -11,6 +11,7 @@ import collections from "./collections.json" with { type: "json" };
 import streaks from "./streaks.json" with { type: "json" };
 import reminders from "./reminders.json" with { type: "json" };
 import guardrails from "./guardrails.json" with { type: "json" };
+import profile from "./profile.json" with { type: "json" };
 
 export default {
   logging,
@@ -26,4 +27,5 @@ export default {
   streaks,
   reminders,
   guardrails,
+  profile,
 };

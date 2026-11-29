@@ -129,6 +129,7 @@ export class SettingsService {
       "Streaks": "Daily, Nova, and quest streak settings.",
       "Reminders": "Opt-in DM reminders and quiet hours.",
       "Guardrails": "Engagement safety: drop odds display, break reminders, leaderboard and DM opt-outs.",
+      "Profile": "Profile card and badge collection settings.",
       Advanced: "Custom overrides, channel overrides, and reset options.",
     };
 

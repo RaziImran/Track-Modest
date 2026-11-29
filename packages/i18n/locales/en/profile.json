@@ -1,0 +1,29 @@
+{
+  "profile": {
+    "title": "Profile",
+    "noGuild": "This command must be run in a server.",
+    "disabled": "The profile module is disabled on this server.",
+    "card": {
+      "level": "Level {{level}}",
+      "xp": "{{xp}} / {{xpForNext}} XP",
+      "coins": "💰 {{coins}} coins",
+      "bond": "Nova bond Lv.{{level}} · {{streak}} day streak 🔥",
+      "prestige": "Shopkeeper prestige: ★ {{stars}}",
+      "depth": "Hollowdeep deepest depth: {{depth}}",
+      "rank": "Rank {{label}}",
+      "rep": "Rep {{rep}}"
+    },
+    "badges": {
+      "title": "Badges for {{user}}",
+      "earned": "Earned",
+      "locked": "Locked",
+      "hidden": "???",
+      "none": "No badges available yet.",
+      "empty": "This user hasn't earned any badges yet.",
+      "granted": "You earned the {badge} badge!",
+      "already": "You already have the {badge} badge.",
+      "unknown": "Unknown badge key: {key}."
+    },
+    "enabled": "Profile enabled"
+  }
+}

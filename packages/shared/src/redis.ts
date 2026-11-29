@@ -35,6 +35,7 @@ export const redisKeys = {
   aiConvo: (guildId: string, channelId: string) => `ai:convo:${guildId}:${channelId}`,
   voiceSession: (guildId: string) => `voice:session:${guildId}`,
   panel: (messageId: string) => `panel:${messageId}`,
+  profileCard: (guildId: string, userId: string, hash: string) => `profile:card:${guildId}:${userId}:${hash}`,
 };
 
 export type { Redis };

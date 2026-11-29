@@ -16,6 +16,7 @@ export const SettingsCategorySchema = z.enum([
   "Starboard",
   "Giveaways",
   "Polls",
+  "Profile",
   "Birthdays",
   "Suggestions",
   "Custom Commands",
@@ -130,6 +131,9 @@ export const CATEGORY_SETTINGS: Record<SettingsCategory, string[]> = {
   Polls: [
     "polls.enabled",
   ],
+  Profile: [
+    "profile.enabled",
+  ],
   Birthdays: [
     "birthdays.enabled",
     "birthdays.channelId",
@@ -212,6 +216,7 @@ export const CATEGORY_MODULES: Record<SettingsCategory, string[]> = {
   Starboard: ["starboard"],
   Giveaways: ["giveaways"],
   Polls: ["polls"],
+  Profile: ["profile"],
   Birthdays: ["birthdays"],
   Suggestions: ["suggestions"],
   "Custom Commands": ["customcommands"],
@@ -318,6 +323,7 @@ export const SETTING_LABELS: Record<string, string> = {
   "giveaways.enabled": "Giveaways enabled",
   "giveaways.antiAltMinAge": "Anti-alt min account age (days)",
   "polls.enabled": "Polls enabled",
+  "profile.enabled": "Profile enabled",
   "birthdays.enabled": "Birthdays enabled",
   "birthdays.channelId": "Birthday announcement channel",
   "birthdays.roleId": "Birthday role",
@@ -378,6 +384,7 @@ export const MODULE_LABELS: Record<string, string> = {
   guardrails: "Guardrails",
   birthdays: "Birthdays",
   polls: "Polls",
+  profile: "Profile",
   suggestions: "Suggestions",
 };
 
@@ -415,5 +422,6 @@ export const CATEGORY_LABELS: Record<SettingsCategory, string> = {
   Streaks: "Streaks",
   Reminders: "Reminders",
   Guardrails: "Guardrails",
+  Profile: "Profile",
   Advanced: "Advanced",
 };
