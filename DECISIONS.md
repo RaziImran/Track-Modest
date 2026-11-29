@@ -413,6 +413,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Reminders" category with `reminders.enabled` override. Module `reminders` added to `CATEGORY_MODULES`. |
 | ModuleName | Added "reminders" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## ECO-09 (Guardrails, §40.7) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/guardrails` command with subcommands view / dropodds / breakreminder / leaderboards / privacy. Engagement safety: drop odds shown on mystery crates (earned only, never purchasable), no fake scarcity/countdown pressure, break reminder after 2 continuous hours of game interactions (user-disableable), leaderboard opt-out (`/privacy leaderboards off`), all engagement DMs opt-in. |
+| Prisma | New `GuardrailSettings` model (guildId,userId,showDropOdds,breakReminderEnabled,leaderboardOptOut,privacyOptOut) with composite `@@id([guildId,userId])`. Migration `20261130_add_guardrail_settings` created; Prisma client regenerated. |
+| Pure service | `guardrails/service.ts` has no discord.js imports. Exports: `getGuardrailSettings`, `updateGuardrailSettings`, `setDropOdds`, `setBreakReminder`, `setLeaderboardOptOut`, `setPrivacyOptOut`, `shouldShowDropOdds`, `isVisibleOnLeaderboards`, `shouldShowBreakReminder` (2-hour threshold). 21 tests, service.ts coverage 100% stmts / 100% branch / 100% funcs / 100% lines. |
+| i18n | `packages/i18n/locales/en/guardrails.json` with `guardrails:*` namespace. Registered in `packages/i18n/locales/en/index.json`. |
+| Settings | Added "Guardrails" category with `guardrails.enabled` override. Module `guardrails` added to `CATEGORY_MODULES`. Description added to `settings/service.ts`. |
+| ModuleName | Added "guardrails" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |

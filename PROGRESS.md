@@ -163,7 +163,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] ECO-06 Collections (40.3) — 96d4d51
 - [x] ECO-07 Streaks with freezes & repair (40.4) — b0d82c8
 - [x] ECO-08 Opt-in reminders with quiet hours (40.6) — 3968526
-- [ ] ECO-09 Guardrails: odds shown, break reminders, leaderboard opt-out (40.7)
+- [x] ECO-09 Guardrails: odds shown, break reminders, leaderboard opt-out (40.7) — 4840379
 - [ ] ECO-10 Profile card, badges (150+), achievements (30)
 
 ### Games (GAME)
