@@ -159,7 +159,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] ECO-02 Daily/weekly/work/chat earnings (25.4) — 71d8229
 - [x] ECO-03 Server shop, `/pay`, inventory (25.5–25.6) — 30194b1
 - [x] ECO-04 Anti-abuse & inflation controls (25.7) — 004e584
-- [ ] ECO-05 Season Pass (40.2)
+- [x] ECO-05 Season Pass (40.2) — bcd3d9c
 - [ ] ECO-06 Collections (40.3)
 - [ ] ECO-07 Streaks with freezes & repair (40.4)
 - [ ] ECO-08 Opt-in reminders with quiet hours (40.6)

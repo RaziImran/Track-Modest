@@ -369,6 +369,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Reuses existing `economy.enabled` setting. |
 | ModuleName | "economy" already present in `ModuleName` type. |
 
+## ECO-05 (Season Pass, §40.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/seasonpass` command to view progress and claim tier rewards. 50 tiers per 6-week season. Season XP earned from daily quests (100), weekly challenges (500), game wins (10–50), helping (thanks/solved: 50), voice time (10 per 30 min, capped). Rewards: coins, profile backgrounds, card frames, badges, Nova outfits, Hollowdeep cosmetics, titles. No paid tier. |
+| Prisma | New `Season` model (seasonId, startDate, endDate, isActive, tierCount) and `SeasonProgress` model (guildId, userId, seasonId, seasonXp, claimedTiers Int[]) with composite `@@id([guildId,userId,seasonId])`. Migration `20261129193000_add_season_pass` created; Prisma client regenerated. |
+| Pure service | `seasonpass/service.ts` has no discord.js imports. Exports: `isSeasonActive`, `getActiveSeason`, `getProgress`, `addSeasonXp`, `getCurrentTier`, `getAvailableTiers`, `claimTier`. 4 tests, service.ts coverage 85.93%. |
+| i18n | `packages/i18n/locales/en/seasonpass.json` with `seasonpass:*` namespace. Registered in `packages/i18n/locales/en/index.json`. Command description added to `packages/i18n/src/commandDescriptions.ts`. |
+| Settings | Added "Season Pass" category with `seasonpass.enabled` override. Module `seasonpass` added to `CATEGORY_MODULES`. |
+| ModuleName | Added "seasonpass" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## SUP-08 (New member onboarding tour, §39.7) — DONE
 
 | Topic | Decision |
