@@ -315,6 +315,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Added "Analytics" category with `analytics.enabled` override. |
 | ModuleName | Added "analytics" to `ModuleName` type in `packages/shared/src/types.ts`. |
 
+## COM-15 (Friends, rivals, gifting, §40.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/friend add|list|remove|gift` commands. Friend rows stored bidirectionally in `Friend` model (guildId,userId,friendUserId,status,createdAt) with composite `@@id([guildId,userId,friendUserId])`. `Gift` model (id,giverId,receiverId,itemKey,quantity,claimed,createdAt) tracks gifted items. Daily gift limit of 3 per giver enforced via Redis counter (`gift:daily:<giverId>:<date>`). `computeRival` returns the closest competitor above the user on the XP leaderboard with XP gap. Cross-server global game leaderboards opt-in per user via `UserGlobal.globalGamesLeaderboardOptIn`. |
+| Prisma | New `Friend` and `Gift` models; added `globalGamesLeaderboardOptIn Boolean @default(false)` to `UserGlobal`. Migration `20261129170000_add_friends_and_gifts` created; Prisma client regenerated. |
+| Pure service | `friends/service.ts` has no discord.js imports. Exports: `addFriend`, `removeFriend`, `listFriends`, `sendGift`, `claimGift`, `listUnclaimedGifts`, `computeRival`, `getGlobalGameLeaderboard`, `isGlobalLeaderboardOptedIn`, `setGlobalLeaderboardOptIn`. 22 tests, service.ts coverage 97.91%. |
+| i18n | `packages/i18n/locales/en/friends.json` with `friend:*` namespace. Registered in `packages/i18n/locales/en/index.json`. Command description added to `packages/i18n/src/commandDescriptions.ts`. |
+| Settings | Added "Friends" category with `friends.enabled` override; `friends` module added to `CATEGORY_MODULES`; `friends` added to `ModuleName` type. |
+| ModuleName | Added "friends" to `ModuleName` type in `packages/shared/src/types.ts`. |
+
 ## ECO-01 (Wallets & ledger with row locking, §25.3) — DONE
 
 | Topic | Decision |
