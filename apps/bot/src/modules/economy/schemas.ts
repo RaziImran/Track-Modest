@@ -23,6 +23,7 @@ export const CoinsDeltaSchema = z.object({
     "birthday_gift",
     "level_reward",
     "voice_xp",
+    "chat",
   ]),
   ref: z.string().optional(),
 });
