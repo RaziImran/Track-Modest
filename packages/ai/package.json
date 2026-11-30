@@ -11,8 +11,13 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --pass-with-no-tests"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@google/genai": "0.7.0",
+    "zod": "3.24.0"
+  },
   "devDependencies": {
+    "@types/node": "22.10.0",
+    "@vitest/coverage-v8": "2.1.4",
     "vitest": "2.1.4"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "ai": {
+    "consentRequired": "AI features require your consent. Accept the privacy notice with /privacy, then try again.",
+    "cooldown": "I'm on a short cooldown — try again in a few seconds.",
+    "rateLimited": "The AI provider is rate-limiting us. Try again in a minute.",
+    "budgetExceeded": "I'm out of energy for today 😴 — I'll be back tomorrow!",
+    "error": "I had trouble thinking just now. Please try again.",
+    "invalidJson": "I couldn't produce a valid structured response. Try again.",
+    "safeFallback": "I'd rather not say that 😅"
+  }
+}

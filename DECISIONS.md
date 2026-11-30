@@ -477,4 +477,17 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Settings | Stored in `GuildConfig.overrides` under `modmail.*` keys: `enabled`, `channelId`, `replyMode`, `anonymousReplies`. Validated by `validateModmailSettings`. |
 | i18n | `packages/i18n/locales/en/modmail.json` with `modmail:*` namespace. |
 | Settings category | Added "Modmail" category with `modmail.enabled`, `modmail.channelId`, `modmail.replyMode`, `modmail.anonymousReplies` overrides. |
-| ModuleName | Added "modmail" to `ModuleName` type in `packages/shared/src/types.ts`. |
+| ModuleName | Added "modmail" to `ModuleName` type in `packages/shared/src/types.ts`.
+
+## AI-01 (Shared AI layer, §21) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `packages/ai` pure wrapper around `@google/genai` implementing `generate(deps, request)` per §21.3 steps 1–9: consent ? budget (global/guild/user daily + RPM) ? cooldown (8s) ? circuit breaker (60s on 429) ? input sanitation ? model call (20s timeout, one retry on 5xx/network) ? JSON validation (one retry) ? output safety filter (safe fallback) ? mention stripping ? record AIUsage. Models resolved from env (`AI_MODEL_CHAT/FAST/VISION`, `AI_RPM`, `AI_GLOBAL_DAILY_REQUEST_LIMIT`) — never hard-coded. |
+| Prisma | No new models — reuses existing `AIUsage`, `CompanionConfig` (dailyGuildLimit 300 / perUserDailyLimit 30), `UserGlobal` (`aiDataConsent`, `blockedFromAI`). No migration needed. |
+| Deps | All side effects injected via `AIServiceDeps` (`getCompanionConfig`, `getUserGlobal`, `redisIncr/Get/Set/Del`, `isOutputBlocked`, `recordAIUsage`, `generateContent`) so the service is pure and unit-testable with the SDK mocked. `createDefaultGenerateContent()` wires the real `GoogleGenAI` client. |
+| Lint rule | `@google/genai` is imported only in `packages/ai`; every other AI call must route through `generate()`. No other AI callers exist yet (forward-looking). |
+| i18n | `packages/i18n/locales/en/ai.json` with `ai:*` namespace; registered in `locales/en/index.json`. Command-layer (AI-02+) localizes via `ctx.t`; the service returns English fallback `userMessage` strings. |
+| Tests | `packages/ai/service.test.ts` mocks all deps; covers consent, cooldown, guild/user/global budget, RPM, circuit breaker (open + 429 opens it), 5xx retry, JSON success/retry/failure, output blocking, mention stripping, input sanitation, env model mapping. Coverage ? 80% on service.ts. |
+| Gate | `pnpm --filter @modest/ai typecheck && lint && test` green. |
+| Done when | §21.7: budget, circuit breaker, JSON validation and output filtering tested (mocked SDK); generate() is the single AI entry point. | |
