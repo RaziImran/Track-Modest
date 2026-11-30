@@ -1,7 +1,9 @@
-import { SlashCommandBuilder } from "discord.js";
+import { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, ButtonInteraction } from "discord.js";
 import { localizationsFor } from "@modest/i18n";
 import type { BotCommand, CommandContext } from "@modest/shared";
 import { prisma } from "@modest/db";
+import { novaRepository } from "../deps.js";
+import { type MemoryFact } from "../service.js";
 
 export const novaCommand: BotCommand = {
   data: (() => {
@@ -17,7 +19,9 @@ export const novaCommand: BotCommand = {
         { name: "Pirate", value: "pirate" },
         { name: "Custom", value: "custom" },
       )))
-      .addSubcommand((s: any) => s.setName("channels").setDescription("Set Nova channels").addStringOption((o: any) => o.setName("channels").setDescription("Channel IDs, comma-separated").setRequired(true)));
+      .addSubcommand((s: any) => s.setName("channels").setDescription("Set Nova channels").addStringOption((o: any) => o.setName("channels").setDescription("Channel IDs, comma-separated").setRequired(true)))
+      .addSubcommand((s: any) => s.setName("memory").setDescription("View and manage your Nova memories"))
+      .addSubcommand((s: any) => s.setName("forget").setDescription("Clear all your Nova memories"));
     return b;
   })(),
   module: "nova",
@@ -57,6 +61,81 @@ export const novaCommand: BotCommand = {
         update: { channels },
       });
       await interaction.editReply({ content: t("nova:channels.set", { count: channels.length }) });
+      return;
+    }
+
+    // Memory and forget subcommands use staffLevel "none" — handled by checking subcommand
+    const userId = interaction.user.id;
+
+    if (subcommand === "memory") {
+      const memories = await novaRepository.getMemories(guild.id, userId);
+      if (memories.length === 0) {
+        await interaction.editReply({ content: t("nova:memory.empty") });
+        return;
+      }
+
+      // Build embed with facts and delete buttons
+      const lines = memories.map((m: MemoryFact, i: number) => `${i + 1}. ${m.fact} (ID: ${m.id})`);
+
+      const rows: ActionRowBuilder<ButtonBuilder>[] = [];
+      for (let i = 0; i < memories.length; i += 5) {
+        const row = new ActionRowBuilder<ButtonBuilder>();
+        const chunk = memories.slice(i, i + 5);
+        for (const mem of chunk) {
+          row.addComponents(
+            new ButtonBuilder()
+              .setCustomId(`nova:memory:delete:${mem.id}`)
+              .setLabel(t("nova:memory.deleteBtn", { fact: mem.fact.slice(0, 80) }))
+              .setStyle(ButtonStyle.Danger),
+          );
+        }
+        rows.push(row);
+      }
+
+      const msg = await interaction.editReply({
+        content: t("nova:memory.list", { memoryText: lines.join("\n") }),
+        components: rows,
+      });
+
+      // Wait for button interactions
+      const collector = msg.createMessageComponentCollector({
+        componentType: ComponentType.Button,
+        filter: (i: ButtonInteraction) => i.user.id === userId && i.customId.startsWith("nova:memory:delete:"),
+        time: 60_000,
+      });
+
+      collector.on("collect", async (i: ButtonInteraction) => {
+        const parts = i.customId.split(":");
+        const memoryId = parts[3] ? parseInt(parts[3], 10) : NaN;
+        if (Number.isNaN(memoryId)) {
+          await i.update({ content: t("nova:memory.notFound"), components: [] });
+          collector.stop();
+          return;
+        }
+        const deleted = await novaRepository.deleteMemory(guild.id, userId, memoryId);
+        if (deleted) {
+          await i.update({ content: t("nova:memory.deleted", { factId: memoryId }), components: [] });
+        } else {
+          await i.update({ content: t("nova:memory.notFound"), components: [] });
+        }
+        collector.stop();
+      });
+
+      collector.on("end", async (_collected: unknown, reason: string) => {
+        if (reason === "time") {
+          try {
+            await msg.edit({ components: [] });
+          } catch {
+            // Message may have been deleted
+          }
+        }
+      });
+      return;
+    }
+
+    if (subcommand === "forget") {
+      const count = await novaRepository.clearMemories(guild.id, userId);
+      await interaction.editReply({ content: t("nova:forget.cleared", { count }) });
       return;
     }
 

@@ -81,10 +81,12 @@ export interface GeminiCallInput {
   maxOutputTokens?: number;
   temperature?: number;
   responseMimeType?: "application/json" | undefined;
+  tools?: ReadOnlyTool[];
 }
 
 export interface GeminiCallOutput {
   text: string;
+  functionCalls?: Array<{ name: string; args: unknown }>;
   usageMetadata?: { inputTokens?: number; outputTokens?: number };
 }
 
@@ -108,6 +110,8 @@ export interface AIServiceDeps {
     outputTokens: number;
   }) => Promise<void>;
   generateContent: (input: GeminiCallInput) => Promise<GeminiCallOutput>;
+  /** Execute a read-only tool function call from the model. */
+  callTool: (input: { name: string; args: unknown; guildId: string; userId: string }) => Promise<unknown>;
 }
 
 // ───────────────────────────── constants ─────────────────────────────
@@ -337,6 +341,30 @@ export async function generate(deps: AIServiceDeps, req: AIRequest): Promise<AIR
     };
   }
 
+  // 7b. Execute tool calls and feed results back (§22.6)
+  if (output.functionCalls && output.functionCalls.length > 0) {
+    const toolResults: Array<{ name: string; result: unknown }> = [];
+    for (const fc of output.functionCalls) {
+      try {
+        const result = await deps.callTool({ name: fc.name, args: fc.args, guildId: req.guildId ?? "", userId: req.userId ?? "" });
+        toolResults.push({ name: fc.name, result });
+      } catch (err) {
+        toolResults.push({
+          name: fc.name,
+          result: { error: err instanceof Error ? err.message : String(err) },
+        });
+      }
+    }
+    const toolResultText = toolResults
+      .map((tr) => `Tool ${tr.name} returned: ${JSON.stringify(tr.result)}`)
+      .join("\n");
+    const followedUp = await callWithRetry(deps, {
+      ...req,
+      system: req.system + "\n\nYou received tool results. Use them to answer the user's request naturally.",
+    }, [...safeContents, { type: "text", text: toolResultText }]);
+    output = followedUp;
+  }
+
   // 8. JSON validation with one retry (§21.3 step 6)
   let json: unknown;
   if (req.jsonSchema) {
@@ -412,11 +440,17 @@ export async function createDefaultGenerateContent(): Promise<AIServiceDeps["gen
         maxOutputTokens: input.maxOutputTokens,
         temperature: input.temperature,
         responseMimeType: input.responseMimeType,
+        tools: input.tools as unknown as any,
       },
     });
-    const r = res as { text?: string; usageMetadata?: { inputTokens?: number; outputTokens?: number } };
+    const r = res as {
+      text?: string;
+      functionCalls?: Array<{ name: string; args: unknown }>;
+      usageMetadata?: { inputTokens?: number; outputTokens?: number };
+    };
     return {
       text: r.text ?? "",
+      functionCalls: r.functionCalls,
       usageMetadata: r.usageMetadata
         ? {
             inputTokens: Number(r.usageMetadata.inputTokens ?? 0),

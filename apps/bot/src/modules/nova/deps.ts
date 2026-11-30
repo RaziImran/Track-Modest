@@ -8,6 +8,7 @@ import {
   type AIServiceDeps,
 } from "@modest/ai";
 import { NovaRepository } from "./repository.js";
+import { callTool } from "./tools.js";
 
 export const redisUrl = process.env["REDIS_URL"] ?? "redis://localhost:6379";
 export const novaRepository = new NovaRepository(redisUrl);
@@ -71,6 +72,7 @@ export const aiDeps: AIServiceDeps = {
     const gc = await getGenerateContent();
     return gc(input);
   },
+  callTool: async (input) => callTool(input.name, input.args, { guildId: input.guildId, userId: input.userId }),
 };
 
 export { generate };

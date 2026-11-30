@@ -9,5 +9,25 @@
   "channels": {
     "set": "Nova channels set: {count} channel(s)."
   },
-  "unknownSubcommand": "Unknown Nova subcommand."
+  "memory": {
+    "empty": "You don't have any Nova memories yet. Chat with Nova to build some!",
+    "list": "Your Nova memories:\n{memoryText}",
+    "deleteBtn": "Delete: {fact}",
+    "deleted": "Deleted memory #{factId}.",
+    "notFound": "Memory not found or already deleted."
+  },
+  "forget": {
+    "cleared": "Cleared {count} Nova memory(s)."
+  },
+  "unknownSubcommand": "Unknown Nova subcommand.",
+  "tools": {
+    "permissionDenied": "You don't have permission to use this tool.",
+    "notFound": "The requested resource was not found.",
+    "serverNotFound": "Server not found.",
+    "profileNotFound": "Profile not found.",
+    "caseNotFound": "Case not found.",
+    "channelDataRequired": "Channel data not available in this context.",
+    "invalidArguments": "Invalid arguments provided.",
+    "toolNotFound": "Tool not found."
+  }
 }

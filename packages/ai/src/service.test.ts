@@ -23,6 +23,7 @@ function makeDeps(overrides: Partial<AIServiceDeps> = {}): AIServiceDeps {
       text: "hello world",
       usageMetadata: { inputTokens: 10, outputTokens: 5 },
     }),
+    callTool: vi.fn().mockResolvedValue({ result: "ok" }),
     ...overrides,
   } as AIServiceDeps;
 }
@@ -280,6 +281,34 @@ describe("generate()", () => {
     await generate(deps, baseReq);
     const call = (deps.generateContent as any).mock.calls[0][0];
     expect(call.model).toBe("gemini-2.5-flash");
+  });
+
+  it("tool calls are executed and results fed back", async () => {
+    const deps = makeDeps({
+      generateContent: vi
+        .fn()
+        .mockResolvedValueOnce({
+          text: "Let me check that for you.",
+          functionCalls: [{ name: "getServerInfo", args: {} }],
+          usageMetadata: { inputTokens: 10, outputTokens: 5 },
+        })
+        .mockResolvedValueOnce({
+          text: "The server is called Test Guild.",
+          usageMetadata: { inputTokens: 5, outputTokens: 8 },
+        }),
+      callTool: vi.fn().mockResolvedValue({ name: "Test Guild", memberCount: 100 }),
+    });
+    const res = await generate(deps, { ...baseReq, tools: [{ name: "getServerInfo", description: "d", parameters: z.object({}) }] });
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.text).toBe("The server is called Test Guild.");
+    expect(deps.callTool).toHaveBeenCalledWith({
+      name: "getServerInfo",
+      args: {},
+      guildId: "g1",
+      userId: "u1",
+    });
+    // generateContent called twice: once for tool call, once for follow-up
+    expect(deps.generateContent).toHaveBeenCalledTimes(2);
   });
 
   it("default generateContent is exported", async () => {

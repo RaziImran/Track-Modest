@@ -517,3 +517,27 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green. |
 | Done when | §24.3: /why fetches cases + automod hits, AI phrases explanation, templated fallback works without AI. | |
 
+## AI-03 (Nova Memory, §22.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Nova opt-in memory: every 5th conversation turn per user, extract up to 2 harmless long-term facts via `generate()` with `AI_MODEL_FAST` and JSON schema `{ facts: string[] }`. Sensitive-data exclusion (health, religion, politics, sexuality, address, contact, age, school name) via keyword filter on extracted facts. Store as `CompanionMemory` (max 20 per user per guild, oldest dropped). Included in system prompt as "Things you remember about {name}: …". Commands `/nova memory` (view with Delete buttons) and `/nova forget` (clear all). |
+| Prisma | Reuses existing `CompanionMemory` (id, guildId, userId, fact, createdAt, @@index([guildId, userId])). No new models, no migration. |
+| Deps | Memory extraction calls `generate(aiDeps, request)` with model "chat" (budget-conscious: only every 5th turn). `saveMemory`/`getMemories`/`deleteMemory`/`clearMemories` in nova/repository.ts via Prisma. Pure helpers in nova/service.ts: `shouldExtractMemory`, `buildMemoryExtractionPrompt`, `extractFacts`, `isSensitive`, `getMemoryForPrompt`. |
+| i18n | `nova:memory:*` and `nova:forget:*` in `packages/i18n/locales/en/nova.json`. |
+| Tests | nova/service.test.ts covers memory pure functions (shouldExtractMemory, extractFacts, isSensitive, storeMemory, getMemoryForPrompt). Coverage ?80% on service.ts. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green. |
+| Done when | §22.5: every-5th-turn extraction, sensitive-data exclusion, max-20/drop-oldest, memory in prompt, /nova memory & /nova forget commands. |
+
+## AI-04 (Nova read-only tools, §22.6) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Read-only function-calling tools for Nova: `getServerInfo`, `getMyProfile`, `getLeaderboard`, `findChannel`, `getUpcomingEvents`, `getMyCase`. Each has Zod parameter schema, permission check (asker-only for getMyProfile/getMyCase), returns minimal data, no writes ever. Tool results inserted as trusted context; model never calls tools for another user's private data. |
+| Prisma | Reads from existing `Guild`, `GuildConfig`, `Member`, `Wallet`, `MemberBadge`, `Case`, `ScheduledMessage`. No new models, no migration. |
+| Deps | `nova/tools.ts`: pure tool registry (`registerTool`, `getTools`, `callTool`) with no discord.js imports — takes data as parameters. `nova/deps.ts` wires `callTool` to `aiDeps`. `@modest/ai` `generate()` extended: `callTool` in `AIServiceDeps`, `tools` in `GeminiCallInput`, `functionCalls` in `GeminiCallOutput`, tool-call execution loop in `generate()` (execute ? feed back ? final answer). SDK tools passed via cast (SDK `ToolListUnion` type mismatch). |
+| i18n | `nova:tools:*` error strings in `packages/i18n/locales/en/nova.json`. |
+| Tests | nova/tools.test.ts (27 tests) covers all 6 tools with permission checks. @modest/ai service.test.ts (21 tests) covers tool-call execution loop. Coverage ?80% on service.ts/tools.ts. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
+| Done when | §22.6: 6 read-only tools with permission checks, tool calling wired through generate(), no write tools. |
+

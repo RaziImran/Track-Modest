@@ -19,6 +19,16 @@ export interface NovaConfig {
   perUserDailyLimit: number;
 }
 
+export interface MemoryFact {
+  id: number;
+  fact: string;
+  createdAt: Date;
+}
+
+export interface MemoryExtractionResult {
+  facts: string[];
+}
+
 export interface ConversationTurn {
   name: string;
   userId: string;
@@ -123,4 +133,118 @@ export function capReply(text: string, max = 1500): string[] {
     if (space > 0) chunks[1] = second + " " + remaining.slice(0, space);
   }
   return chunks;
+}
+
+// ───────────────────────────── Memory (§22.5) ─────────────────────────────
+
+const SENSITIVE_KEYWORDS = [
+  "health",
+  "medical",
+  "religion",
+  "faith",
+  "politics",
+  "political",
+  "sexuality",
+  "sexual",
+  "address",
+  "phone",
+  "email",
+  "contact",
+  "age",
+  "years old",
+  "year old",
+  "school",
+  "university",
+  "college",
+  "harvard",
+  "yale",
+  "mit",
+  "stanford",
+  "ssn",
+  "social security",
+  "credit card",
+  "password",
+  "passport",
+  "driver's license",
+  "license",
+  "gmail",
+  "outlook",
+  "yahoo",
+  "hotmail",
+];
+
+export function shouldExtractMemory(turnCount: number): boolean {
+  return turnCount > 0 && turnCount % 5 === 0;
+}
+
+export function buildMemoryExtractionPrompt(): string {
+  return (
+    "Extract up to 2 short, harmless, long-term facts the user shared about themselves (interests, goals). " +
+    "Never extract sensitive data (health, religion, politics, sexuality, address, contact info, age, school name). " +
+    "Return JSON { facts: string[] }."
+  );
+}
+
+export function isSensitive(fact: string): boolean {
+  const lower = fact.toLowerCase();
+  for (const keyword of SENSITIVE_KEYWORDS) {
+    if (lower.includes(keyword)) return true;
+  }
+  return false;
+}
+
+export function extractFacts(text: string): string[] {
+  try {
+    const parsed = JSON.parse(text);
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.facts)) {
+      return [];
+    }
+    const facts: string[] = [];
+    for (const fact of parsed.facts) {
+      if (typeof fact !== "string") continue;
+      const trimmed = fact.trim();
+      if (trimmed.length === 0 || trimmed.length > 200) continue;
+      if (isSensitive(trimmed)) continue;
+      facts.push(trimmed);
+    }
+    return facts.slice(0, 2);
+  } catch {
+    return [];
+  }
+}
+
+export function storeMemory(
+  existing: MemoryFact[],
+  newFacts: string[],
+  maxMemories = 20,
+): MemoryFact[] {
+  const combined = [...existing];
+  let nextId = combined.length > 0 ? Math.max(...combined.map((m) => m.id)) + 1 : 1;
+  for (const fact of newFacts) {
+    combined.push({ id: nextId++, fact, createdAt: new Date() });
+  }
+  // Sort by createdAt ascending (oldest first), then drop oldest if over max
+  combined.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  while (combined.length > maxMemories) {
+    combined.shift();
+  }
+  // Re-assign sequential IDs for consistency
+  combined.forEach((m, i) => {
+    m.id = i + 1;
+  });
+  return combined;
+}
+
+export function getMemoryForPrompt(name: string, memories: MemoryFact[]): string {
+  if (memories.length === 0) return "";
+  const facts = memories.map((m) => m.fact).join("; ");
+  return `Things you remember about ${name}: ${facts}`;
+}
+
+export function deleteMemory(memories: MemoryFact[], factId: number): MemoryFact[] {
+  return memories.filter((m) => m.id !== factId);
+}
+
+export function clearMemory(): MemoryFact[] {
+  return [];
 }
