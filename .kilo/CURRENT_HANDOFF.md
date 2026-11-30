@@ -20,8 +20,8 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 
 ## Verified workspace snapshot (2026-11-29, ECO-09 complete)
 
-- Latest commit: `614fb14 feat(ai): AI-02 Nova chat + feat(sup): SUP-09 /why command` (AI-03/AI-04 staged, uncommitted)
-- ECO-01 committed as `23e7ef1` + spec fix `886fb65`; COM-14 as `41b94d3`; COM-13 as `a281b58`; COM-12 as `2e0ce61`; COM-11/SUP-08 as `7f8d899`; SUP-06 as `47ddf2d`; ECO-03 as `30194b1`; ECO-04 as `004e584`; ECO-04 docs as `130802b`; COM-15 as `39c7efa`; ECO-05 as `bcd3d9c`; ECO-06 as `96d4d51`; ECO-07 as `b0d82c8`; ECO-08 as `3968526`; ECO-09 as `4840379`; ECO-10 as `74da021`; AI-01 as `61e3b8b`; AI-02 as `614fb14`; SUP-09 as `614fb14`; AI-03 & AI-04 staged.
+- Latest commit: `9355f2f feat(ai): AI-03 Nova memory + AI-04 read-only tools (§22.5–22.6)`
+- ECO-01 committed as `23e7ef1` + spec fix `886fb65`; COM-14 as `41b94d3`; COM-13 as `a281b58`; COM-12 as `2e0ce61`; COM-11/SUP-08 as `7f8d899`; SUP-06 as `47ddf2d`; ECO-03 as `30194b1`; ECO-04 as `004e584`; ECO-04 docs as `130802b`; COM-15 as `39c7efa`; ECO-05 as `bcd3d9c`; ECO-06 as `96d4d51`; ECO-07 as `b0d82c8`; ECO-08 as `3968526`; ECO-09 as `4840379`; ECO-10 as `74da021`; AI-01 as `61e3b8b`; AI-02 as `614fb14`; SUP-09 as `614fb14`; AI-03 as `9355f2f`; AI-04 as `9355f2f`.
 - ECO-01: economy module with /eco balance|daily|weekly|work, wallet/ledger per (guild,user), daily/weekly/work cooldowns, daily streak bonus, service.ts 92.06% coverage (22 tests), typecheck clean, lint 0 errors. Values aligned to spec §25.4 (daily 20h, weekly 1000, work 50-150, 1h work cooldown, streak cap 200).
 - ECO-02: chat earnings MessageCreate event awards 1-3 coins per eligible XP message, sharing XP cooldown via xpRepository cooldown methods. Reuses addCoins from ECO-01 service layer.
 - ECO-03: server shop (/eco shop|buy), /pay with tax, /inventory. purchaseItem validates coins/level/role, deducts coins, appends ledger, adds inventory item, optional role grant. service.ts 95.68% coverage (37 tests), typecheck clean, lint 0 errors. eslint config updated with `argsIgnorePattern: "^_"`.

@@ -126,8 +126,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 ### AI & Nova (AI)
 - [x] AI-01 Shared AI layer: consent, budgets, circuit breaker, output filter, usage records (21) — 61e3b8b
 - [x] AI-02 Nova chat triggers, personas, context, server knowledge (22.1–22.4) — 614fb14
-- [x] AI-03 Memory with sensitive-data exclusion & user controls (22.5) — cf2349e
-- [x] AI-04 Read-only tools (22.6) — cf2349e
+- [x] AI-03 Memory with sensitive-data exclusion & user controls (22.5) — 9355f2f
+- [x] AI-04 Read-only tools (22.6) — 9355f2f
 - [ ] AI-05 Proactive behaviour (22.7)
 - [ ] AI-06 Bond levels, streaks, daily quests (22.8)
 - [ ] AI-07 File & attachment understanding (23)
