@@ -541,3 +541,18 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
 | Done when | §22.6: 6 read-only tools with permission checks, tool calling wired through generate(), no write tools. |
 
+## AI-05 (Proactive behaviour, §22.7) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Dead-chat revival, member-count milestones, and heated-conversation de-escalation decisions in pure `proactive.ts` (no discord.js imports). Discord/Redis/AI glue in `index.ts` + `repository.ts`. `startProactive()` ticks every 60s over guilds with `companionConfig.proactive === true`, gated by `proactiveMaxPerDay`. Returns `{ stop, tick }` handle; timer unref'd so it never blocks process exit. |
+| Pure decisions | `shouldPostRevival` (idle > threshold AND active hours), `shouldPostMilestone` (memberCount >= next unposted milestone), `shouldDeescalate` (>=3 AutoMod hits in 5min AND cooldown elapsed). Revival flavour chosen by deterministic `revivalSeed(persona) % 3`. |
+| AI integration | `generate()` called with revival/de-escalation system prompts; falls back to `formatRevivalMessage`/`formatDeescalationMessage` when `generate()` returns `ok: false`. |
+| Return type | `startProactive` returns `{ stop: () => void; tick: () => Promise<void> }` so tests can `await handle.tick()` directly. |
+| ESLint no-undef | `globalThis.setInterval` / `globalThis.clearInterval` used (not bare globals) to satisfy `no-undef` with `noUncheckedIndexedAccess`. |
+| Build dependency | `proactive.ts` imports `{ generate } from "@modest/ai"` which resolves to `packages/ai/dist/index.js`. `dist/` is gitignored and `turbo run test` has no `dependsOn: ["^build"]`, so `pnpm --filter @modest/ai build` must run before bot tests that exercise `generate()`. This is pre-existing (index.ts/talk.ts/why.ts already import `generate` from `@modest/ai`); AI-05's tests are the first to actually call it at runtime. |
+| i18n | No new keys — user-facing text is AI-generated via `generate()`; fallback messages are internal dev fallbacks. |
+| Tests | `proactive.test.ts` (28 tests): pure decision functions + 8 orchestration tests (revival, max-per-day, unknown guild, milestone, de-escalation, generate-fail fallback, findMany throw). `proactive.ts` coverage: 97.64% stmts, 82.6% branch. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
+| Done when | §22.7: revival, milestone, de-escalation decisions wired to Discord+Redis+AI; per-day cap; stop/tick handle. |
+

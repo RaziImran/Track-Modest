@@ -3,6 +3,12 @@ import { localizationsFor } from "@modest/i18n";
 import type { BotCommand, CommandContext } from "@modest/shared";
 import { prisma } from "@modest/db";
 import { novaRepository } from "../deps.js";
+import { gamificationRepository } from "../gamificationRepository.js";
+import {
+  formatQuestProgress,
+  getBondUnlocks,
+  QUEST_TEMPLATES,
+} from "../gamification.js";
 import { type MemoryFact } from "../service.js";
 
 export const novaCommand: BotCommand = {
@@ -21,7 +27,9 @@ export const novaCommand: BotCommand = {
       )))
       .addSubcommand((s: any) => s.setName("channels").setDescription("Set Nova channels").addStringOption((o: any) => o.setName("channels").setDescription("Channel IDs, comma-separated").setRequired(true)))
       .addSubcommand((s: any) => s.setName("memory").setDescription("View and manage your Nova memories"))
-      .addSubcommand((s: any) => s.setName("forget").setDescription("Clear all your Nova memories"));
+      .addSubcommand((s: any) => s.setName("forget").setDescription("Clear all your Nova memories"))
+      .addSubcommand((s: any) => s.setName("bond").setDescription("View your Nova bond level, XP, and streak"))
+      .addSubcommand((s: any) => s.setName("quests").setDescription("View your daily Nova quests and progress"));
     return b;
   })(),
   module: "nova",
@@ -136,6 +144,48 @@ export const novaCommand: BotCommand = {
     if (subcommand === "forget") {
       const count = await novaRepository.clearMemories(guild.id, userId);
       await interaction.editReply({ content: t("nova:forget.cleared", { count }) });
+      return;
+    }
+
+    if (subcommand === "bond") {
+      const bond = await gamificationRepository.getBond(guild.id, userId);
+      const level = bond?.bondLevel ?? 0;
+      const xp = bond?.bondXp ?? 0;
+      const streak = bond?.streakDays ?? 0;
+      const unlocks = getBondUnlocks(level);
+      await interaction.editReply({
+        content: t("nova:bond.view", {
+          level,
+          xp,
+          streak,
+          unlocks: unlocks.length > 0 ? unlocks.join(", ") : t("nova:bond.noUnlocks"),
+        }),
+      });
+      return;
+    }
+
+    if (subcommand === "quests") {
+      const today = new Date().toISOString().slice(0, 10);
+      const quests = await gamificationRepository.getQuests(guild.id, userId, today);
+      if (quests.length === 0) {
+        await interaction.editReply({ content: t("nova:quest.none") });
+        return;
+      }
+      const lines = quests.map((q) => {
+        const template = QUEST_TEMPLATES.find((tpl) => tpl.key === q.key);
+        const description = template?.description ?? q.key;
+        const bar = formatQuestProgress(q.progress, q.target);
+        const status = q.completed ? t("nova:quest.done") : "";
+        const parts = [`${description} — ${bar}`];
+        if (template) {
+          const rewards: string[] = [];
+          if (template.rewardRep > 0) rewards.push(t("nova:quest.rewardRep", { rep: template.rewardRep }));
+          if (template.rewardCoins > 0n) rewards.push(t("nova:quest.rewardCoins", { coins: template.rewardCoins.toString() }));
+          if (rewards.length > 0) parts.push(`(${rewards.join(", ")})`);
+        }
+        return `${parts.join(" ")} ${status}`.trimEnd();
+      });
+      await interaction.editReply({ content: `${t("nova:quest.title")}\n${lines.join("\n")}` });
       return;
     }
 

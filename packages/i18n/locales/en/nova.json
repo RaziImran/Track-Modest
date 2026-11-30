@@ -20,6 +20,11 @@
     "cleared": "Cleared {count} Nova memory(s)."
   },
   "unknownSubcommand": "Unknown Nova subcommand.",
+  "proactive": {
+    "revival": "Hey everyone — {message}",
+    "milestone": "We just hit {count} members! 🎉",
+    "deescalation": "Things are heating up in here — {message}"
+  },
   "tools": {
     "permissionDenied": "You don't have permission to use this tool.",
     "notFound": "The requested resource was not found.",
@@ -29,5 +34,23 @@
     "channelDataRequired": "Channel data not available in this context.",
     "invalidArguments": "Invalid arguments provided.",
     "toolNotFound": "Tool not found."
+  },
+  "bond": {
+    "view": "Nova bond — level {level}/9: {xp} XP, {streak} day streak.\nUnlocks: {unlocks}",
+    "noUnlocks": "None yet",
+    "xpDay": "+10 bond XP on the first interaction of the day",
+    "xpMessage": "+2 bond XP per message to Nova (max 20/day)",
+    "xpQuest": "+15 bond XP per completed quest"
+  },
+  "streak": {
+    "frozen": "Streak freeze used — streak preserved.",
+    "reset": "Streak reset. Chat with Nova again to start a new streak!"
+  },
+  "quest": {
+    "title": "Daily Quests",
+    "none": "You don't have any active quests today. Chat with Nova to generate them!",
+    "done": "✅ Completed",
+    "rewardRep": "+{rep} rep",
+    "rewardCoins": "{coins} coins"
   }
 }

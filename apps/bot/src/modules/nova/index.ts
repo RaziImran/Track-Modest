@@ -19,11 +19,16 @@ import {
   type NovaConfig,
 } from "./service.js";
 import { getTools } from "./tools.js";
+import { startProactive } from "./proactive.js";
+import { aiRedis } from "./deps.js";
 
 registerCommand(talkCommand, import.meta.url);
 registerCommand(novaCommand, import.meta.url);
 
 export { talkCommand, novaCommand };
+
+// §22.7 Nova proactive loop (dead-chat revival, milestones, de-escalation).
+startProactive(client, prisma, aiRedis, aiDeps, novaRepository);
 
 // Turn counter per (guild, channel, user) — every 5th turn triggers memory extraction.
 const turnCounts = new Map<string, number>();
@@ -38,6 +43,9 @@ client.on(Events.MessageCreate, async (message) => {
   const guildId = message.guildId!;
   const channelId = message.channelId;
   const userId = message.author.id;
+
+  // §22.7 Track last-message timestamp per channel for dead-chat revival.
+  void novaRepository.setLastMessageAt(guildId, channelId, Date.now());
 
   const row = await prisma.companionConfig.findUnique({ where: { guildId } });
   if (!row?.enabled) return;
