@@ -128,8 +128,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] AI-02 Nova chat triggers, personas, context, server knowledge (22.1–22.4) — 614fb14
 - [x] AI-03 Memory with sensitive-data exclusion & user controls (22.5) — 9355f2f
 - [x] AI-04 Read-only tools (22.6) — 9355f2f
-- [ ] AI-05 Proactive behaviour (22.7)
-- [ ] AI-06 Bond levels, streaks, daily quests (22.8)
+- [x] AI-05 Proactive behaviour (22.7) — 454077a
+- [x] AI-06 Bond levels, streaks, daily quests (22.8) — 454077a
 - [ ] AI-07 File & attachment understanding (23)
 - [ ] AI-08 Config assistant with diff preview (24.1)
 - [ ] AI-09 Mod copilot (24.2)

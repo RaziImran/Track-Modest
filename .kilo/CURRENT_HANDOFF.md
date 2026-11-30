@@ -18,24 +18,22 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-11-29, ECO-09 complete)
+## Verified workspace snapshot (2026-11-30, AI-05 + AI-06 committed)
 
-- Latest commit: `9355f2f feat(ai): AI-03 Nova memory + AI-04 read-only tools (§22.5–22.6)`
-- ECO-01 committed as `23e7ef1` + spec fix `886fb65`; COM-14 as `41b94d3`; COM-13 as `a281b58`; COM-12 as `2e0ce61`; COM-11/SUP-08 as `7f8d899`; SUP-06 as `47ddf2d`; ECO-03 as `30194b1`; ECO-04 as `004e584`; ECO-04 docs as `130802b`; COM-15 as `39c7efa`; ECO-05 as `bcd3d9c`; ECO-06 as `96d4d51`; ECO-07 as `b0d82c8`; ECO-08 as `3968526`; ECO-09 as `4840379`; ECO-10 as `74da021`; AI-01 as `61e3b8b`; AI-02 as `614fb14`; SUP-09 as `614fb14`; AI-03 as `9355f2f`; AI-04 as `9355f2f`.
-- ECO-01: economy module with /eco balance|daily|weekly|work, wallet/ledger per (guild,user), daily/weekly/work cooldowns, daily streak bonus, service.ts 92.06% coverage (22 tests), typecheck clean, lint 0 errors. Values aligned to spec §25.4 (daily 20h, weekly 1000, work 50-150, 1h work cooldown, streak cap 200).
-- ECO-02: chat earnings MessageCreate event awards 1-3 coins per eligible XP message, sharing XP cooldown via xpRepository cooldown methods. Reuses addCoins from ECO-01 service layer.
-- ECO-03: server shop (/eco shop|buy), /pay with tax, /inventory. purchaseItem validates coins/level/role, deducts coins, appends ledger, adds inventory item, optional role grant. service.ts 95.68% coverage (37 tests), typecheck clean, lint 0 errors. eslint config updated with `argsIgnorePattern: "^_"`.
-- ECO-04: /pay blocked for accounts < 7 days old or rep < 0. Alt funneling: recipient from ≥3 senders each with <20 messages → mod-log case. Button press rate limit: max 5/s per user per panel (Redis sorted set), automation ≥10/s for 30s → 10-min cooldown + mod-log note. `getTotalCoinsInCirculation` for dashboard inflation monitoring. service.ts 93.68% coverage (49 tests), typecheck clean, lint 0 errors.
-- COM-15: /friend add|list|remove|gift commands. Friend/Gift Prisma models + migration. Daily gift limit 3 per giver via Redis. computeRival returns closest competitor above user on XP leaderboard. Cross-server global game leaderboards opt-in. friends/service.ts 97.91% coverage (22 tests), typecheck clean, lint 0 errors.
-- ECO-05: /seasonpass command to view progress and claim tier rewards. Season/SeasonProgress Prisma models + migration. 50 tiers per 6-week season. Season XP from quests/challenges/wins/helping/voice. seasonpass/service.ts 85.93% coverage (4 tests), typecheck clean, lint 0 errors.
-- ECO-06: /collections badges|items commands. Badge collection with completion %. Item collections per game (fishing, cards, hollowdeep) with completion % and rewards at 25/50/75/100%. Badge grant API `badges.grant(g,u,idempotent)`. 20 badges in game-data/badges.json. collections/service.ts 97.22% coverage (21 tests), typecheck clean, lint 0 errors.
-- ECO-07: /streaks view|claim commands. Daily/Nova/Quest streaks per (guild,user,type). Streak freeze: 1 auto per 7 days, cap 3 stored. Streak repair within 24h via 3 quests. Streak Prisma model + migration. streaks/service.ts 100% stmts/97.61% branch coverage (25 tests), typecheck clean, lint 0 errors.
-- ECO-08: /reminders command. Opt-in DM reminders for daily reward ready, streak ending in 3h, crops ready. Max 1 reminder DM per day per user. Quiet hours default 22:00–08:00, configurable. Reminder Prisma model + migration. reminders/service.ts 100% stmts/branch/funcs/lines coverage (14 tests), typecheck clean, lint 0 errors.
-- ECO-09: /guardrails command with subcommands view/dropodds/breakreminder/leaderboards/privacy. Drop odds shown on mystery crates (earned only), no fake scarcity, break reminder after 2 continuous hours of game interactions (user-disableable), leaderboard opt-out, all engagement DMs opt-in. GuardrailSettings Prisma model + migration. guardrails/service.ts 100% stmts/branch/funcs/lines coverage (21 tests), typecheck clean, lint 0 errors.
-- Completed feature cards: COM-01–15, ECO-01–10, SUP-01–09, AI-01–04.
-- Remaining: MOD-17 (blocked: @modest/dashboard exports {}), AI-05–16, all VOX/GAME/HD/PLAT cards.
-- Fix-owned paths: apps/bot/src/modules/nova/ (service.ts, repository.ts, deps.ts, tools.ts, index.ts, commands/nova.ts, service.test.ts, tools.test.ts), packages/ai/src/service.ts, packages/ai/src/service.test.ts, packages/i18n/locales/en/nova.json, packages/shared/src/types.ts, apps/bot/src/index.ts.
+- Latest commit: `454077a feat(ai): AI-05 Nova proactive behaviour + AI-06 bond/quests gamification (§22.7–22.8)`
+- AI-05 complete: proactive.ts, proactive.test.ts committed. startProactive() ticks every 60s over proactive guilds, handling revival/milestone/de-escalation, gated by proactiveMaxPerDay. Returns { stop, tick }. Requires `pnpm --filter @modest/ai build` before bot tests that exercise generate() (dist/ is gitignored; turbo test has no build dependOn).
+- AI-06 complete: gamification.ts, gamificationRepository.ts, gamification.test.ts committed; /bond, /quests in commands/nova.ts; i18n in nova.json.
+- Checks: typecheck clean (bot + ai), lint 0 errors on nova, full suite 1053 tests pass, proactive.ts 97.64% stmts / 82.6% branch, gamification.ts 100% coverage.
+- PROGRESS.md: AI-05 and AI-06 ticked with commit 454077a.
+- DECISIONS.md: AI-05 entry added (build dependency, return type, globalThis.clearInterval, no new i18n).
+- Uncommitted: none (CURRENT_HANDOFF.md and PROGRESS.md updated below).
+- Fix-owned paths: apps/bot/src/modules/nova/ (all files), packages/ai/src/service.ts, packages/i18n/locales/en/nova.json, packages/shared/src/types.ts, apps/bot/src/index.ts.
 - Do not push to origin without user approval.
+
+## Next ready cards
+
+- AI-07 (file & attachment understanding, §23), AI-08 (config assistant, §24.1) — independent of dashboard.
+- MOD-17 (dashboard appeals) remains BLOCKED: @modest/dashboard exports {}.
 
 ## New-chat resume checklist
 
