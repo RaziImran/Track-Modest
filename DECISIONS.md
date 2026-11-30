@@ -491,3 +491,29 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Tests | `packages/ai/service.test.ts` mocks all deps; covers consent, cooldown, guild/user/global budget, RPM, circuit breaker (open + 429 opens it), 5xx retry, JSON success/retry/failure, output blocking, mention stripping, input sanitation, env model mapping. Coverage ? 80% on service.ts. |
 | Gate | `pnpm --filter @modest/ai typecheck && lint && test` green. |
 | Done when | §21.7: budget, circuit breaker, JSON validation and output filtering tested (mocked SDK); generate() is the single AI entry point. | |
+
+## AI-02 (Nova chat triggers, personas, context, server knowledge, §22.1–22.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | New `apps/bot/src/modules/nova/` package implementing spec §22.1–22.4: MessageCreate listener (mentions, replies, Nova channels), personas, 12-turn Redis conversation context (ai:convo, 30-min TTL), server knowledge in system prompt, /talk command, /nova persona & /nova channels admin commands. Memory (§22.5), tools (§22.6), proactive (§22.7), bond/streaks/quests (§22.8) are deferred to AI-03–06. |
+| Prisma | Reuses existing `CompanionConfig` (enabled, name, persona, customPersona, channels, serverKnowledge, dailyGuildLimit, perUserDailyLimit) and `UserGlobal` (aiDataConsent, blockedFromAI). No new models, no migration. |
+| Deps | Wires `generate()` from @modest/ai with `aiDeps` in `nova/deps.ts` (shared by index.ts MessageCreate listener and commands/talk.ts). `getCompanionConfig` queries Prisma directly for full NovaConfig; `aiDeps.getCompanionConfig` returns budget-only `CompanionConfigLike` for generate() rate limiting. Consent, budgets, circuit breaker, output filter all handled by generate(). |
+| i18n | `packages/i18n/locales/en/nova.json` with `nova:*` namespace; registered in `locales/en/index.json`. Runtime text via `ctx.t("nova:*")`. |
+| Tests | `nova/service.test.ts` (5 tests) covers resolvePersona, shouldRespond, buildSystemPrompt, formatFallback, capReply. Coverage ?80% on service.ts. Command execute paths tested via bot module tests (975 total). |
+| ModuleName | Added "nova" to `ModuleName` type in `packages/shared/src/types.ts`. |
+| Bot registration | `apps/bot/src/modules/nova/index.ts` imported from `apps/bot/src/index.ts`. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green (975 tests). |
+
+## SUP-09 (/why explanations, §24.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/why` moderator command in moderation module: fetches latest cases + automod hits from DB, AI-phrased explanation via generate() with model "fast", templated fallback when AI unavailable or no actions found. |
+| Prisma | Reuses existing `Case` (@@index([guildId, targetId])) and `AutomodHit` (@@index([guildId, createdAt])). Added `getUserAutomodHits` repository function. No new models, no migration. |
+| Deps | Uses `generate(aiDeps, request)` with model "fast". AI phrasing receives cases + hits as JSON context; on budget/rate_limit/error, falls back to `templatedFallback()` in moderation/service.ts. |
+| i18n | `moderation:why:*` namespace in `packages/i18n/locales/en/moderation.json` (error.notInServer, none). |
+| Tests | moderation/service.test.ts (35 tests), repository.test.ts (8 tests) — all pass. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green. |
+| Done when | §24.3: /why fetches cases + automod hits, AI phrases explanation, templated fallback works without AI. | |
+

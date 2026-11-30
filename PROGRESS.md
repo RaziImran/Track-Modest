@@ -96,7 +96,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] SUP-06 Sticky messages (18.6) — 47ddf2d
 - [x] SUP-07 Help channels with ✅ Solved flow (20.2) — e256b08
 - [x] SUP-08 New member onboarding tour (39.7) — 7f8d899
-- [ ] SUP-09 `/why` explanations & Nova server knowledge answers (24.3, 22.4)
+- [x] SUP-09 `/why` explanations & Nova server knowledge answers (24.3, 22.4) — 614fb14
 
 ### Community (COM)
 - [x] COM-01 Welcome/goodbye with image cards (16.1) — 23d3d7c
@@ -125,7 +125,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 
 ### AI & Nova (AI)
 - [x] AI-01 Shared AI layer: consent, budgets, circuit breaker, output filter, usage records (21) — 61e3b8b
-- [ ] AI-02 Nova chat triggers, personas, context, server knowledge (22.1–22.4)
+- [x] AI-02 Nova chat triggers, personas, context, server knowledge (22.1–22.4) — 614fb14
 - [ ] AI-03 Memory with sensitive-data exclusion & user controls (22.5)
 - [ ] AI-04 Read-only tools (22.6)
 - [ ] AI-05 Proactive behaviour (22.7)
