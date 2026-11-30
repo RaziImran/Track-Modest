@@ -5,6 +5,13 @@ import { Events } from "discord.js";
 import { generate, type AIRequest, type AIContent } from "@modest/ai";
 import { talkCommand } from "./commands/talk.js";
 import { novaCommand } from "./commands/nova.js";
+import {
+  askFileCommand,
+  askNovaContextCommand,
+  handleAskFileModalSubmit,
+  processFileAttachment,
+  sendFileReply,
+} from "./commands/ask-file.js";
 import { aiDeps, novaRepository } from "./deps.js";
 import {
   buildSystemPrompt,
@@ -24,8 +31,32 @@ import { aiRedis } from "./deps.js";
 
 registerCommand(talkCommand, import.meta.url);
 registerCommand(novaCommand, import.meta.url);
+registerCommand(askFileCommand, import.meta.url);
+registerCommand(askNovaContextCommand, import.meta.url);
 
-export { talkCommand, novaCommand };
+export { talkCommand, novaCommand, askFileCommand, askNovaContextCommand };
+
+// §23.1 Right-click message → "Ask Nova about this" → modal → file understanding.
+client.on(Events.InteractionCreate, async (interaction) => {
+  if (!interaction.isModalSubmit()) return;
+  const customId = (interaction as { customId?: string }).customId ?? "";
+  if (!customId.startsWith("nova:file:ask:")) return;
+  try {
+    await handleAskFileModalSubmit(interaction);
+  } catch {
+    try {
+      const ack = interaction as unknown as {
+        deferred?: boolean;
+        editReply: (_o: unknown) => Promise<unknown>;
+      };
+      if (ack.deferred) {
+        await ack.editReply({ content: "Nova couldn't read that file — try again in a bit." });
+      }
+    } catch {
+      // Ignore secondary failures; the interaction may already be acknowledged.
+    }
+  }
+});
 
 // §22.7 Nova proactive loop (dead-chat revival, milestones, de-escalation).
 startProactive(client, prisma, aiRedis, aiDeps, novaRepository);
@@ -85,6 +116,32 @@ client.on(Events.MessageCreate, async (message) => {
   };
 
   if (!shouldRespond(input)) return;
+
+  // §23.1 Mention Nova with an attachment → file/attachment understanding.
+  const firstAttachment = message.attachments.first();
+  if (firstAttachment) {
+    const question =
+      message.content.replace(new RegExp(`<@!?${botId}>`, "g"), "").trim() ||
+      "Summarise this file.";
+    try {
+      await message.channel.sendTyping();
+    } catch {
+      // Typing indicator may fail in some channel types; continue without it.
+    }
+    const outcome = await processFileAttachment({
+      attachment: {
+        url: firstAttachment.url,
+        name: firstAttachment.name,
+        contentType: firstAttachment.contentType,
+        size: firstAttachment.size,
+      },
+      question,
+      guildId,
+      userId,
+    });
+    await sendFileReply(outcome, { mode: "channel", channel: message.channel });
+    return;
+  }
 
   // Increment turn count for this user in this channel
   const key = turnKey(guildId, channelId, userId);

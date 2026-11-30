@@ -52,5 +52,18 @@
     "done": "✅ Completed",
     "rewardRep": "+{rep} rep",
     "rewardCoins": "{coins} coins"
+  },
+  "file": {
+    "unsupported": "I can't read that file type. Try an image, PDF, text/code file, or audio (video and Office docs are premium).",
+    "oversize": "That file is too large for me to read. Try a smaller one.",
+    "dangerous": "⚠️ Files like this can contain malware. Only open it if you trust the sender.",
+    "spoofed": "That file's contents don't match its type, so I can't safely read it.",
+    "downloadFailed": "I couldn't download that file. It may have expired — try uploading it again.",
+    "noAttachment": "That message has no attachment for me to read.",
+    "showMore": "Show more",
+    "truncated": "…(reply shortened)",
+    "modalTitle": "Ask Nova about this file",
+    "questionLabel": "What would you like to ask?",
+    "questionPlaceholder": "e.g. Summarise this, what's wrong with my code?, translate this image"
   }
 }
