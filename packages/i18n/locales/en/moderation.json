@@ -503,6 +503,10 @@
       "error": {
         "notInServer": "This must be used in a server."
       }
+    },
+    "why": {
+      "error": { "notInServer": "This must be used in a server." },
+      "none": "No recent moderation actions found for {user}."
     }
   }
 }

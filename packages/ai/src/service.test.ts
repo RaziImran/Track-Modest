@@ -1,7 +1,7 @@
 // §21 AI service layer — tests for generate(). All deps are mocked.
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { z } from "zod";
-import { generate, type AIRequest, type AIServiceDeps } from "./service.ts";
+import { generate, type AIRequest, type AIServiceDeps } from "./service.js";
 
 function makeDeps(overrides: Partial<AIServiceDeps> = {}): AIServiceDeps {
   return {
@@ -37,12 +37,12 @@ const baseReq: AIRequest = {
 };
 
 afterEach(() => {
-  delete process.env.AI_MODEL_CHAT;
-  delete process.env.AI_MODEL_FAST;
-  delete process.env.AI_MODEL_VISION;
-  delete process.env.AI_RPM;
-  delete process.env.AI_GLOBAL_DAILY_REQUEST_LIMIT;
-  delete process.env.GEMINI_API_KEY;
+  delete process.env["AI_MODEL_CHAT"];
+  delete process.env["AI_MODEL_FAST"];
+  delete process.env["AI_MODEL_VISION"];
+  delete process.env["AI_RPM"];
+  delete process.env["AI_GLOBAL_DAILY_REQUEST_LIMIT"];
+  delete process.env["GEMINI_API_KEY"];
 });
 
 describe("generate()", () => {
@@ -267,18 +267,18 @@ describe("generate()", () => {
       ...baseReq,
       contents: [{ type: "text", text: "hi @everyone @here " + long }],
     });
-    const call = deps.generateContent.mock.calls[0][0];
+    const call = (deps.generateContent as any).mock.calls[0][0];
     const contents = call.contents as { text?: string }[];
-    expect(contents[0].text).not.toContain("@everyone");
-    expect(contents[0].text).not.toContain("@here");
-    expect(contents[0].text!.length).toBeLessThanOrEqual(2000);
+    expect(contents[0]!.text).not.toContain("@everyone");
+    expect(contents[0]!.text).not.toContain("@here");
+    expect(contents[0]!.text!.length).toBeLessThanOrEqual(2000);
   });
 
   it("model id is read from env (not hard-coded)", async () => {
-    process.env.AI_MODEL_CHAT = "gemini-2.5-flash";
+    process.env["AI_MODEL_CHAT"] = "gemini-2.5-flash";
     const deps = makeDeps();
     await generate(deps, baseReq);
-    const call = deps.generateContent.mock.calls[0][0];
+    const call = (deps.generateContent as any).mock.calls[0][0];
     expect(call.model).toBe("gemini-2.5-flash");
   });
 

@@ -17,6 +17,7 @@
     "@modest/config-engine": "workspace:*",
     "@modest/db": "workspace:*",
     "@modest/shared": "workspace:*",
+    "@modest/ai": "workspace:*",
     "bullmq": "5.81.6",
     "discord.js": "14.16.3",
     "prom-client": "15.1.3",

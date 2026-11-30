@@ -13,6 +13,7 @@ import reminders from "./reminders.json" with { type: "json" };
 import guardrails from "./guardrails.json" with { type: "json" };
 import profile from "./profile.json" with { type: "json" };
 import ai from "./ai.json" with { type: "json" };
+import nova from "./nova.json" with { type: "json" };
 
 export default {
   logging,
@@ -30,4 +31,5 @@ export default {
   guardrails,
   profile,
   ai,
+  nova,
 };

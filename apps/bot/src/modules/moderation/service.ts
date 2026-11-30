@@ -412,3 +412,43 @@ export class ModerationService {
     return [];
   }
 }
+
+export interface WhyData {
+  cases: { type: string; reason: string; createdAt: Date }[];
+  hits: { ruleKey: string; action: string; createdAt: Date }[];
+}
+
+export function buildWhyData(cases: any[], hits: any[]): WhyData {
+  const mappedCases = (cases ?? []).map((c: any) => ({
+    type: String(c?.type ?? "UNKNOWN"),
+    reason: String(c?.reason ?? ""),
+    createdAt: c?.createdAt instanceof Date ? c.createdAt : new Date(c?.createdAt),
+  }));
+  const mappedHits = (hits ?? []).map((h: any) => ({
+    ruleKey: String(h?.ruleKey ?? ""),
+    action: String(h?.action ?? ""),
+    createdAt: h?.createdAt instanceof Date ? h.createdAt : new Date(h?.createdAt),
+  }));
+  return { cases: mappedCases, hits: mappedHits };
+}
+
+export function templatedFallback(cases: any[], hits: any[]): string {
+  const data = buildWhyData(cases, hits);
+  const lines: string[] = [];
+  if (data.cases.length === 0 && data.hits.length === 0) {
+    return "No recent moderation actions found.";
+  }
+  if (data.cases.length > 0) {
+    lines.push("Recent cases:");
+    for (const c of data.cases) {
+      lines.push(`- ${c.type}: ${c.reason}`);
+    }
+  }
+  if (data.hits.length > 0) {
+    lines.push("Automod hits:");
+    for (const h of data.hits) {
+      lines.push(`- ${h.ruleKey} (${h.action})`);
+    }
+  }
+  return lines.join("\n");
+}

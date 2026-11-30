@@ -278,3 +278,17 @@ export function validateNickInput(raw: unknown): NickCommandInput | { error: str
   }
   return parsed.data;
 }
+
+export const WhyCommandInputSchema = z.object({
+  user: z.string().min(1, "User is required"),
+});
+
+export type WhyCommandInput = z.infer<typeof WhyCommandInputSchema>;
+
+export function validateWhyInput(raw: unknown): WhyCommandInput | { error: string } {
+  const parsed = WhyCommandInputSchema.safeParse(raw);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+  }
+  return parsed.data;
+}

@@ -1,0 +1,13 @@
+{
+  "error": {
+    "notInServer": "This must be used in a server.",
+    "notEnabled": "Nova isn't enabled in this server yet. An admin can enable Nova with `/nova channels`."
+  },
+  "persona": {
+    "set": "Nova's persona is now {persona}."
+  },
+  "channels": {
+    "set": "Nova channels set: {count} channel(s)."
+  },
+  "unknownSubcommand": "Unknown Nova subcommand."
+}

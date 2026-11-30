@@ -35,6 +35,7 @@ export type ModuleName =
   | "reminders"
   | "guardrails"
   | "profile"
+  | "nova"
   | "core" | "seasonpass";
 
 export interface CommandContext {

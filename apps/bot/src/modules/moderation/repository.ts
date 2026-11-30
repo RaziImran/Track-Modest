@@ -199,3 +199,23 @@ export async function getUserCases(
     createdAt: c.createdAt,
   }));
 }
+
+
+export async function getUserAutomodHits(
+  guildId: string,
+  userId: string,
+  limit: number = 10,
+): Promise<{ ruleKey: string; action: string; createdAt: Date }[]> {
+  const found = await (prisma as any).automodHit.findMany({
+    where: { guildId, userId },
+    orderBy: { createdAt: "desc" },
+    take: limit,
+    select: { ruleKey: true, action: true, createdAt: true },
+  });
+  return found.map((h: any) => ({
+    ruleKey: h.ruleKey,
+    action: h.action,
+    createdAt: h.createdAt,
+  }));
+}
+

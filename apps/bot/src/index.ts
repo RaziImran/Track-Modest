@@ -31,6 +31,7 @@ import "./modules/backups/index.js";
 import "./modules/analytics/index.js";
 import "./modules/economy/index.js";
 import "./modules/friends/index.js";
+import "./modules/nova/index.js";
 import "./modules/seasonpass/index.js";
 import "./modules/collections/index.js";
 import "./modules/streaks/index.js";
