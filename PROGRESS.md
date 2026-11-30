@@ -124,7 +124,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] REP-06 /rep commands, transparency, hidden negatives (20.7–20.8) — 4b9f8fe
 
 ### AI & Nova (AI)
-- [ ] AI-01 Shared AI layer: consent, budgets, circuit breaker, output filter, usage records (21)
+- [x] AI-01 Shared AI layer: consent, budgets, circuit breaker, output filter, usage records (21) — 61e3b8b
 - [ ] AI-02 Nova chat triggers, personas, context, server knowledge (22.1–22.4)
 - [ ] AI-03 Memory with sensitive-data exclusion & user controls (22.5)
 - [ ] AI-04 Read-only tools (22.6)
@@ -164,7 +164,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] ECO-07 Streaks with freezes & repair (40.4) — b0d82c8
 - [x] ECO-08 Opt-in reminders with quiet hours (40.6) — 3968526
 - [x] ECO-09 Guardrails: odds shown, break reminders, leaderboard opt-out (40.7) — 4840379
-- [ ] ECO-10 Profile card, badges (150+), achievements (30)
+- [x] ECO-10 Profile card, badges (150+), achievements (30) — 74da021
 
 ### Games (GAME)
 - [ ] GAME-01 Shopkeeper idle tycoon incl. prestige, orders, server goal, themes (26)
