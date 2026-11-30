@@ -130,8 +130,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] AI-04 Read-only tools (22.6) — 9355f2f
 - [x] AI-05 Proactive behaviour (22.7) — 454077a
 - [x] AI-06 Bond levels, streaks, daily quests (22.8) — 454077a
-- [ ] AI-07 File & attachment understanding (23)
-- [ ] AI-08 Config assistant with diff preview (24.1)
+- [x] AI-07 File & attachment understanding (23) — bc39650
+- [x] AI-08 Config assistant with diff preview (24.1) — bc39650
 - [ ] AI-09 Mod copilot (24.2)
 - [ ] AI-10 Nova character bible & persona files (41.2)
 - [ ] AI-11 Nova portraits & moods (41.3)

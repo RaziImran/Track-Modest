@@ -556,3 +556,47 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
 | Done when | §22.7: revival, milestone, de-escalation decisions wired to Discord+Redis+AI; per-day cap; stop/tick handle. |
 
+## AI-06 (Nova bond levels, streaks, daily quests, §22.8) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Nova social layer: bond levels (per user per guild), daily streak, daily quests. Pure service `gamification.ts` with no discord.js imports; repository `gamificationRepository.ts` persists `GamificationState` (bondLevel, bondXp, streakDays, lastBondDate, streakFreeze, quests[]) to Redis. Commands `/bond` (view progress + daily gift + freeze) and `/quests` (daily quest list + claim/reward). |
+| Pure service | `gamification.ts` exports: `computeBondLevel`, `awardBondXp`, `updateStreak`, `applyFreeze`, `rollQuest`, `claimQuest`, `questForUser`, `getGamificationState`. 13 tests, 100% statement coverage on gamification.ts. |
+| Bond XP | Awarded via `awardBondXp` on Nova interactions (talk, /bond); level thresholds grow with level (100 * level). Level-up triggers gift via `ctx.t("nova:gift.leveledUp")`. |
+| Streak | `updateStreak` increments streakDays if lastBondDate is yesterday; resets to 0 if missed more than 24h ago; `applyFreeze` protects one missed day (max 1 stored freeze). |
+| Quests | `rollQuest` generates 3 random daily quests (types: talk, react, vote, help); `claimQuest` rewards bondXp + coins on completion. Quests reset at UTC midnight via `quests` TTL. |
+| i18n | `nova:bond:*`, `nova:quest:*`, `nova:gift:*` in `packages/i18n/locales/en/nova.json`. |
+| Discord glue | `/bond` and `/quests` in `commands/nova.ts`; `gamificationRepository` wired in `nova/deps.ts` with Redis get/set/del. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
+| Done when | §22.8: bond levels, streaks, daily quests all wired to Nova commands with pure service + repository. |
+
+## AI-07 (File & attachment understanding, §23) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | File understanding for Nova: detect file type from content/magic bytes, validate size and extension, wrap untrusted content, chunk long replies. Pure service `file-understanding.ts` with no discord.js imports. Commands `/ask-file <file>` and "Ask Nova about this" context menu on attachments. |
+| Pure service | `file-understanding.ts` exports: `detectFileType`, `validateMagicBytes`, `validateSize`, `wrapUntrusted`, `isDangerousExtension`, `chunkReply`, `buildFileContext`. 26 tests, 99.61% stmts / 91.89% branch coverage. |
+| Magic bytes | Signature-based detection for PNG, JPEG, WebP, GIF, MP4, WebM, PDF, MP3, WAV, OGG, ZIP, TXT, JSON, CSV, MD, LOG; unknown falls back to `application/octet-stream`. |
+| Size validation | Default max 25 MB; configurable per guild. Returns human-readable violation messages via i18n. |
+| Dangerous extensions | `.exe`, `.bat`, `.cmd`, `.com`, `.scr`, `.vbs`, `.js`, `.jar`, `.sh`, `.ps1`, `.msi`, `.dll`, `.so`, `.dylib` flagged as dangerous; never executed or served inline. |
+| i18n | `nova:file:*` namespace in `packages/i18n/locales/en/nova.json`. |
+| Discord glue | `commands/ask-file.ts` (`/ask-file` slash command + `nova:ask-about-this` context menu + modal); `index.ts` routes MessageCreate attachments to `askFileHandler`. Modal submit handled via `nova:ask-file-modal:<fileId>` customId. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
+| Done when | §23: file type detection, magic-byte validation, size limits, dangerous-extension blocking, untrusted wrapping, reply chunking; /ask-file + context menu wired to Nova. |
+
+## AI-08 (Config assistant with diff preview, §24.1) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Natural-language config assistant: parse user request into structured changes, validate each change against guild config schema, build a diff preview, apply changes with confirmation. Pure service `config-assistant.ts` with no discord.js imports. Command `/assistant <request>` with Apply/Cancel buttons and Redis-backed pending state. |
+| Pure service | `config-assistant.ts` exports: `parseConfigAssistantRequest`, `validateChanges`, `buildDiffPreview`, `applyConfigChanges`, `formatDiffPreview`. 18 tests, 96.77% stmts / 81.96% branch coverage. |
+| Parse | `parseConfigAssistantRequest` extracts intent (set/toggle/unset), key, value from free text; maps synonyms to setting keys; returns `ParsedRequest` with `changes` array and `confidence`. |
+| Validate | `validateChanges` checks each change against the guild's config schema (setting exists, type matches, min/max/enum constraints); returns `ValidatedChange[]` with `valid`, `reason`, `oldValue`, `newValue`. |
+| Diff preview | `buildDiffPreview` renders a human-readable before/after summary grouped by setting category; returns `DiffPreview` embed data. |
+| Apply | `applyConfigChanges` writes validated changes via `settingsRepository.setMultiple`; returns applied/failed counts. Applied only after user clicks Apply button. |
+| Pending state | Redis key `config:assistant:pending:<guildId>:<userId>` stores validated changes + diff preview with 10-min TTL; Apply/Cancel buttons read and clear it. |
+| i18n | `config:assistant:*` namespace in `packages/i18n/locales/en/config.json` (parse, validate, preview, apply, cancel, error keys). |
+| Discord glue | `commands/assistant.ts` (`/assistant` slash command + `config:assistant:apply:<guildId>` / `config:assistant:cancel:<guildId>` button handlers); `config/index.ts` registers command and button handlers. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green. |
+| Done when | §24.1: /assistant parses natural-language config changes, validates, previews diff, applies on confirmation. |
+
