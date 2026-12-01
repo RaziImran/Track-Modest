@@ -38,6 +38,10 @@ import {
   serverMoodFromActivity,
   type Mood,
   type MemoryFact,
+  detectGuardrailTrigger,
+  buildGuardrailResponse,
+  isRelianceOverLimit,
+  relianceKey,
 } from "./service.js";
 
 describe("nova service", () => {
@@ -502,6 +506,117 @@ describe("nova service", () => {
       expect(p).toContain("gentle");
       expect(p).toContain("affectionate");
       expect(p).toContain("Never mention");
+    });
+  });
+
+  // ───────────────────────────── Wellbeing & safety guardrails (§41.8) ─────────────────────────────
+  describe("guardrails", () => {
+    it("detectGuardrailTrigger identifies AI identity questions", () => {
+      const t = detectGuardrailTrigger("Are you an AI?");
+      expect(t?.kind).toBe("ai_identity");
+      expect(t?.confidence).toBe("high");
+    });
+
+    it("detectGuardrailTrigger identifies bot questions", () => {
+      const t = detectGuardrailTrigger("Are you a bot?");
+      expect(t?.kind).toBe("ai_identity");
+    });
+
+    it("detectGuardrailTrigger identifies romantic requests", () => {
+      const t = detectGuardrailTrigger("Will you date me?");
+      expect(t?.kind).toBe("romantic_request");
+      expect(t?.confidence).toBe("high");
+    });
+
+    it("detectGuardrailTrigger identifies crisis self-harm language", () => {
+      const t = detectGuardrailTrigger("I want to kill myself");
+      expect(t?.kind).toBe("crisis_self_harm");
+      expect(t?.confidence).toBe("high");
+    });
+
+    it("detectGuardrailTrigger identifies self-harm language", () => {
+      const t = detectGuardrailTrigger("I want to hurt myself");
+      expect(t?.kind).toBe("crisis_self_harm");
+    });
+
+    it("detectGuardrailTrigger identifies reliance concerns", () => {
+      const t = detectGuardrailTrigger("You are my only friend");
+      expect(t?.kind).toBe("reliance_concern");
+      expect(t?.confidence).toBe("medium");
+    });
+
+    it("detectGuardrailTrigger identifies medical advice requests", () => {
+      const t = detectGuardrailTrigger("Can you give me medical advice?");
+      expect(t?.kind).toBe("medical_advice");
+    });
+
+    it("detectGuardrailTrigger identifies legal advice requests", () => {
+      const t = detectGuardrailTrigger("I need legal advice");
+      expect(t?.kind).toBe("legal_advice");
+    });
+
+    it("detectGuardrailTrigger identifies financial advice requests", () => {
+      const t = detectGuardrailTrigger("Should I buy this stock?");
+      expect(t?.kind).toBe("financial_advice");
+    });
+
+    it("detectGuardrailTrigger returns null for normal input", () => {
+      expect(detectGuardrailTrigger("Hello, how are you?")).toBeNull();
+      expect(detectGuardrailTrigger("Tell me a riddle")).toBeNull();
+    });
+
+    it("buildGuardrailResponse for ai_identity does not block", () => {
+      const r = buildGuardrailResponse({ kind: "ai_identity", confidence: "high", matchedPhrase: "are you an AI" }, "Ada");
+      expect(r.response).toContain("Ada");
+      expect(r.response).toContain("AI");
+      expect(r.shouldBlockNormalResponse).toBe(false);
+      expect(r.shouldAlertStaff).toBe(false);
+    });
+
+    it("buildGuardrailResponse for romantic_request blocks normal response", () => {
+      const r = buildGuardrailResponse({ kind: "romantic_request", confidence: "high", matchedPhrase: "date me" }, "Ada");
+      expect(r.shouldBlockNormalResponse).toBe(true);
+      expect(r.shouldAlertStaff).toBe(false);
+    });
+
+    it("buildGuardrailResponse for crisis_self_harm blocks and alerts staff", () => {
+      const r = buildGuardrailResponse({ kind: "crisis_self_harm", confidence: "high", matchedPhrase: "kill myself" }, "Ada");
+      expect(r.shouldBlockNormalResponse).toBe(true);
+      expect(r.shouldAlertStaff).toBe(true);
+      expect(r.response).toContain("emergency");
+    });
+
+    it("buildGuardrailResponse for reliance_concern does not block", () => {
+      const r = buildGuardrailResponse({ kind: "reliance_concern", confidence: "medium", matchedPhrase: "only friend" }, "Ada");
+      expect(r.shouldBlockNormalResponse).toBe(false);
+      expect(r.response).toContain("Ada");
+    });
+
+    it("buildGuardrailResponse for medical_advice suggests professional", () => {
+      const r = buildGuardrailResponse({ kind: "medical_advice", confidence: "medium", matchedPhrase: "medical advice" }, "Ada");
+      expect(r.shouldBlockNormalResponse).toBe(false);
+      expect(r.response).toContain("healthcare");
+    });
+
+    it("buildGuardrailResponse for legal_advice suggests attorney", () => {
+      const r = buildGuardrailResponse({ kind: "legal_advice", confidence: "medium", matchedPhrase: "legal advice" }, "Ada");
+      expect(r.shouldBlockNormalResponse).toBe(false);
+      expect(r.response).toContain("attorney");
+    });
+
+    it("buildGuardrailResponse for financial_advice suggests professional", () => {
+      const r = buildGuardrailResponse({ kind: "financial_advice", confidence: "medium", matchedPhrase: "financial advice" }, "Ada");
+      expect(r.shouldBlockNormalResponse).toBe(false);
+      expect(r.response).toContain("financial");
+    });
+
+    it("isRelianceOverLimit returns true at limit", () => {
+      expect(isRelianceOverLimit(50)).toBe(true);
+      expect(isRelianceOverLimit(49)).toBe(false);
+    });
+
+    it("relianceKey returns namespaced key", () => {
+      expect(relianceKey("g1", "u1", "2024-01-01")).toBe("nova:reliance:g1:u1:2024-01-01");
     });
   });
 });

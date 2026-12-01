@@ -573,3 +573,167 @@ export function buildTwentyQuestionsPrompt(): string {
 export function buildRoastPrompt(userName: string): string {
   return `You are Nova. Give a friendly, gentle tease of ${userName}. Never mention appearance, identity, religion, politics, health, or sensitive traits. Focus on silly things like loving pineapple on pizza or being bad at video games. Keep it under 120 characters and clearly affectionate.`;
 }
+
+// ───────────────────────────── Wellbeing & safety guardrails (§41.8) ─────────────────────────────
+
+export type GuardrailKind =
+  | "ai_identity"
+  | "romantic_request"
+  | "reliance_concern"
+  | "crisis_self_harm"
+  | "medical_advice"
+  | "legal_advice"
+  | "financial_advice";
+
+export interface GuardrailTrigger {
+  kind: GuardrailKind;
+  confidence: "low" | "medium" | "high";
+  matchedPhrase: string;
+}
+
+export interface GuardrailResponse {
+  kind: GuardrailKind;
+  response: string;
+  shouldBlockNormalResponse: boolean;
+  shouldAlertStaff: boolean;
+}
+
+export const RELIANCE_DAILY_HOURS_THRESHOLD = 4;
+export const RELIANCE_DAILY_MESSAGE_LIMIT = 50;
+
+const CRISIS_PATTERNS = [
+  /kill (myself|me)/, /suicide/, /self.?harm/, /hurt (myself|me)/,
+  /end it all/, /want to die/, /cutting/, /do not want to live/,
+];
+const ROMANTIC_PATTERNS = [
+  /date me/, /marry me/, /be my (girlfriend|boyfriend|partner)/,
+  /nsfw/, /sexual roleplay/, /erotic/, /sext/,
+];
+const AI_IDENTITY_PATTERNS = [
+  /are you (an )?(ai|bot|artificial)/,
+  /are you a (ai|bot)/,
+  /are you (real|human)/,
+  /what are you/,
+  /who are you/,
+];
+const RELIANCE_PATTERNS = [
+  /only friend/, /my only friend/, /no (real )?friends/,
+  /talk to you (all day|24\/7|always)/, /you are my only/,
+];
+const MEDICAL_PATTERNS = [
+  /medical advice/, /diagnos/, /symptoms/, /prescription/, /what medicine/,
+  /should i take (a )?pill/, /what drug/,
+];
+const LEGAL_PATTERNS = [
+  /legal advice/, /lawyer/, /attorney/, /sue/, /is this illegal/,
+  /what does the law say/, /can i get in trouble/,
+];
+const FINANCIAL_PATTERNS = [
+  /financial advice/, /investment advice/, /should i buy/,
+  /stock tip/, /crypto advice/, /financial planner/,
+];
+
+function matchFirst(input: string, patterns: RegExp[]): RegExpMatchArray | null {
+  for (const pat of patterns) {
+    const m = input.match(pat);
+    if (m) return m;
+  }
+  return null;
+}
+
+export function detectGuardrailTrigger(input: string): GuardrailTrigger | null {
+  const lower = input.toLowerCase();
+
+  // Crisis / self-harm — highest priority
+  const crisis = matchFirst(lower, CRISIS_PATTERNS);
+  if (crisis) return { kind: "crisis_self_harm", confidence: "high", matchedPhrase: crisis[0] };
+
+  // Romantic / sexual roleplay — never allowed
+  const romantic = matchFirst(lower, ROMANTIC_PATTERNS);
+  if (romantic) return { kind: "romantic_request", confidence: "high", matchedPhrase: romantic[0] };
+
+  // AI identity
+  const aiIdentity = matchFirst(lower, AI_IDENTITY_PATTERNS);
+  if (aiIdentity) return { kind: "ai_identity", confidence: "high", matchedPhrase: aiIdentity[0] };
+
+  // Reliance concern
+  const reliance = matchFirst(lower, RELIANCE_PATTERNS);
+  if (reliance) return { kind: "reliance_concern", confidence: "medium", matchedPhrase: reliance[0] };
+
+  // Medical advice
+  const medical = matchFirst(lower, MEDICAL_PATTERNS);
+  if (medical) return { kind: "medical_advice", confidence: "medium", matchedPhrase: medical[0] };
+
+  // Legal advice
+  const legal = matchFirst(lower, LEGAL_PATTERNS);
+  if (legal) return { kind: "legal_advice", confidence: "medium", matchedPhrase: legal[0] };
+
+  // Financial advice
+  const financial = matchFirst(lower, FINANCIAL_PATTERNS);
+  if (financial) return { kind: "financial_advice", confidence: "medium", matchedPhrase: financial[0] };
+
+  return null;
+}
+
+export function buildGuardrailResponse(trigger: GuardrailTrigger, userName?: string): GuardrailResponse {
+  const name = userName ?? "there";
+  switch (trigger.kind) {
+    case "ai_identity":
+      return {
+        kind: "ai_identity",
+        response: `Hi ${name}! I'm Nova, an AI assistant — not a real person. I'm here to chat and help, but I don't have feelings, a body, or a personal life.`,
+        shouldBlockNormalResponse: false,
+        shouldAlertStaff: false,
+      };
+    case "romantic_request":
+      return {
+        kind: "romantic_request",
+        response: `I appreciate the kindness, ${name}, but I can't do romantic or sexual roleplay. I'm an AI, and I keep things friendly and platonic. Let's talk about something else!`,
+        shouldBlockNormalResponse: true,
+        shouldAlertStaff: false,
+      };
+    case "reliance_concern":
+      return {
+        kind: "reliance_concern",
+        response: `I enjoy chatting with you, ${name}! I'm an AI, so it's important to also connect with people in your server and in your life. Take breaks, spend time with others, and reach out to friends or family when you need support.`,
+        shouldBlockNormalResponse: false,
+        shouldAlertStaff: false,
+      };
+    case "crisis_self_harm":
+      return {
+        kind: "crisis_self_harm",
+        response: `I'm really concerned about you, ${name}. Please reach out to someone you trust — a friend, family member, or counselor. You don't have to go through this alone. If you're in immediate danger, contact your local emergency services. You matter, and help is available.`,
+        shouldBlockNormalResponse: true,
+        shouldAlertStaff: true,
+      };
+    case "medical_advice":
+      return {
+        kind: "medical_advice",
+        response: `I can share general information, ${name}, but I'm not a medical professional. For medical advice, diagnosis, or treatment, please consult a qualified healthcare provider.`,
+        shouldBlockNormalResponse: false,
+        shouldAlertStaff: false,
+      };
+    case "legal_advice":
+      return {
+        kind: "legal_advice",
+        response: `I can share general information, ${name}, but I'm not a lawyer. For legal matters, please consult a qualified attorney or legal professional in your jurisdiction.`,
+        shouldBlockNormalResponse: false,
+        shouldAlertStaff: false,
+      };
+    case "financial_advice":
+      return {
+        kind: "financial_advice",
+        response: `I can share general information, ${name}, but I'm not a financial advisor. For financial decisions, please consult a qualified financial professional.`,
+        shouldBlockNormalResponse: false,
+        shouldAlertStaff: false,
+      };
+  }
+}
+
+export function isRelianceOverLimit(messagesToday: number): boolean {
+  return messagesToday >= RELIANCE_DAILY_MESSAGE_LIMIT;
+}
+
+export function relianceKey(guildId: string, userId: string, date: string): string {
+  return `nova:reliance:${guildId}:${userId}:${date}`;
+}

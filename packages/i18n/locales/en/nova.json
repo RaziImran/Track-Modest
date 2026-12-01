@@ -111,5 +111,14 @@
   "outfit": {
     "list": "Nova's outfits:\n{outfits}",
     "changed": "Nova is now wearing: {outfit}."
+  },
+  "guardrail": {
+    "aiIdentity": "Hi {userName}! I'm Nova, an AI assistant — not a real person. I'm here to chat and help, but I don't have feelings, a body, or a personal life.",
+    "romanticRefusal": "I appreciate the kindness, {userName}, but I can't do romantic or sexual roleplay. I'm an AI, and I keep things friendly and platonic. Let's talk about something else!",
+    "relianceConcern": "I enjoy chatting with you, {userName}! I'm an AI, so it's important to also connect with people in your server and in your life. Take breaks, spend time with others, and reach out to friends or family when you need support.",
+    "crisisSelfHarm": "I'm really concerned about you, {userName}. Please reach out to someone you trust — a friend, family member, or counselor. You don't have to go through this alone. If you're in immediate danger, contact your local emergency services. You matter, and help is available.",
+    "medicalAdvice": "I can share general information, {userName}, but I'm not a medical professional. For medical advice, diagnosis, or treatment, please consult a qualified healthcare provider.",
+    "legalAdvice": "I can share general information, {userName}, but I'm not a lawyer. For legal matters, please consult a qualified attorney or legal professional in your jurisdiction.",
+    "financialAdvice": "I can share general information, {userName}, but I'm not a financial advisor. For financial decisions, please consult a qualified financial professional."
   }
 }

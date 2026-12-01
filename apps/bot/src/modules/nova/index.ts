@@ -14,6 +14,7 @@ import {
 } from "./commands/ask-file.js";
 import { aiDeps, novaRepository, aiRedis } from "./deps.js";
 import { gamificationRepository } from "./gamificationRepository.js";
+import { postToReviewQueue } from "../reviewqueue/index.js";
 import {
   buildSystemPrompt,
   resolvePersona,
@@ -29,6 +30,10 @@ import {
   feedbackKey,
   portraitFor,
   buildDailyCheckIn,
+  detectGuardrailTrigger,
+  buildGuardrailResponse,
+  relianceKey,
+  RELIANCE_DAILY_MESSAGE_LIMIT,
   NOVA_RESPONSE_SCHEMA,
   type Mood,
   type NovaConfig,
@@ -199,6 +204,61 @@ client.on(Events.MessageCreate, async (message) => {
   };
 
   if (!shouldRespond(input)) return;
+
+  // §41.8 Wellbeing & safety guardrails — track daily message count for reliance.
+  const relianceDate = new Date().toISOString().slice(0, 10);
+  const rKey = relianceKey(guildId, userId, relianceDate);
+  const msgCount = (await aiRedis.incr(rKey)) ?? 1;
+  if (msgCount === 1) await aiRedis.expire(rKey, 24 * 60 * 60);
+
+  // §41.8 Check for guardrail triggers before any AI response.
+  const guardrail = detectGuardrailTrigger(message.content);
+  if (guardrail) {
+    const guardResponse = buildGuardrailResponse(guardrail, message.author.displayName ?? message.author.username);
+    try {
+      await message.channel.send(guardResponse.response);
+    } catch {
+      // Ignore send failures.
+    }
+    if (guardrail.kind === "crisis_self_harm") {
+      try {
+        await postToReviewQueue({
+          guildId,
+          channelId,
+          type: "automod_ai",
+          targetUserId: userId,
+          targetUserTag: message.author.tag,
+          evidence: { message: message.content, matchedPhrase: guardrail.matchedPhrase },
+          aiExplanation: "Nova detected self-harm/crisis language in user message. Guardrail response sent; staff alerted.",
+        });
+      } catch {
+        // Ignore review queue failures.
+      }
+      return; // Block normal AI response for crisis
+    }
+    if (guardrail.kind === "romantic_request") {
+      return; // Block normal AI response for romantic requests
+    }
+    if (guardResponse.shouldBlockNormalResponse) {
+      return;
+    }
+    // For non-blocking triggers (ai_identity, reliance_concern, medical_advice, legal_advice, financial_advice),
+    // continue to normal AI response after sending the guardrail notice.
+  }
+
+  // §41.8 Daily soft limit: if user has sent too many messages today, send reliance notice.
+  if (msgCount >= RELIANCE_DAILY_MESSAGE_LIMIT) {
+    const relianceResp = buildGuardrailResponse(
+      { kind: "reliance_concern", confidence: "medium", matchedPhrase: "daily limit" },
+      message.author.displayName ?? message.author.username,
+    );
+    try {
+      await message.channel.send(relianceResp.response);
+    } catch {
+      // Ignore send failures.
+    }
+    return;
+  }
 
   // §41.6 Daily check-in: first message of the day → memory-aware greeting + quests.
   const today = new Date().toISOString().slice(0, 10);
