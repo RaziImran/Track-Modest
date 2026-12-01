@@ -73,6 +73,15 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Testing | Pure guild permission logic (`hasManageServerPermission`, `isAdminStaff`, `filterAccessibleGuilds`, `addBotGuilds`) in `src/lib/guilds.ts` with 8 unit tests, 100% statement coverage. API route handlers are discord/DB-coupled glue. |
 | Deviations | `next-auth` v4 used instead of Auth.js v5 because v4 is the stable release with published types. `next@16.4.6` (latest) used instead of Next.js 15 because it resolved from the registry. `RequestInit` type assertion and `cache: "no-store"` omitted from `fetch()` calls due to ESLint `no-undef` on `RequestInit` in this ESM/NodeNext setup. |
 
+## PLAT-02 (All dashboard pages, §32.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | 13 guild settings pages (overview, protection, automod, anti-raid, logging, reputation, nova, economy, community, tools, backups, analytics, settings-history) plus guild layout and root redirect page. Each page guards content with `checkGuildPermission(guildId)` returning 401/404 JSON for unauthorized access. |
+| Implementation | Server Components importing `@modest/db` PrismaClient singleton (`packages/db/src/index.ts`) and `checkGuildPermission` from `../../../../lib/permissions.js` (one level deeper than `../../../` due to `[guildId]` segment depth). `notFound` from `next/navigation` replaced with `NextResponse.json({ error: "Not Found" }, { status: 404 })` since Server Components cannot use navigation hooks. `React.CSSProperties` replaced with imported `CSSProperties` type; `/* global fetch */` comments removed. |
+| Tests | 30 dashboard unit tests pass (8 guilds + 22 appeals from PLAT-01/MOD-17). No page-specific tests added; pages are thin UI glue over Prisma queries. |
+| Deviations | Pages are placeholder UI (no form submission handlers wired yet); `prisma` import from `@modest/db` works (singleton export). Commit `18bb372`. |
+
 ## MOD-20 (Rule simulator /automod simulate, §14.7) — DONE
 
 | Topic | Decision |

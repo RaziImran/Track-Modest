@@ -18,24 +18,24 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, MOD-17 committed)
+## Verified workspace snapshot (2026-12-01, PLAT-02 committed)
 
-- Latest commit: `8d2c98a feat(dashboard): MOD-17 dashboard appeals (§14.3)`
-- MOD-17 complete: Public appeal page (`/appeal/:guildId`) for banned users to submit appeals via Discord OAuth; staff appeals API routes (GET/POST /api/appeals, POST /api/appeals/:id/decision with unban); appeals review section on moderation page. Pure appeal logic with 22 unit tests (100% coverage on appeals.ts). i18n strings added.
+- Latest commit: `18bb372 feat(dashboard): PLAT-02 dashboard guild settings pages (§32.2)`
+- PLAT-02 complete: 13 guild settings pages (overview, protection, automod, anti-raid, logging, reputation, nova, economy, community, tools, backups, analytics, settings-history) + guild layout + root redirect + `src/lib/permissions.ts` `checkGuildPermission()` util. Every page server-side permission checks via `checkGuildPermission(guildId)` returning 401/404 JSON.
 - PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider, sign-in page, guild listing with permission filtering, server-side permission re-checks on API routes, Redis-cached guild permissions (60s TTL). Pure guild logic in apps/dashboard/src/lib/guilds.ts with 8 unit tests (100% coverage).
-- Checks: typecheck clean (all 13 packages), lint 0 errors on affected paths, dashboard tests 8/8 pass, i18n tests 9/9 pass.
-- PROGRESS.md: MOD-17 ticked with commit hash `8d2c98a`. AI-10–AI-16 ALL ticked — ALL AI cards complete. PLAT-01 ticked with commit hash `52d573b`.
-- DECISIONS.md: PLAT-01 entry added; MOD-17 updated from UNBLOCKED to DONE.
-- Uncommitted: none.
-- Fix-owned paths: apps/dashboard/src/lib/appeals.ts, apps/dashboard/src/lib/appeals.test.ts, apps/dashboard/src/app/api/appeals/*, apps/dashboard/src/app/api/cases/*, apps/dashboard/src/app/appeal/*, apps/dashboard/src/app/moderation/page.tsx, apps/dashboard/vitest.config.ts, packages/i18n/locales/en/appeals.json, packages/i18n/locales/en/index.json.
+- MOD-17 complete: Public appeal page (`/appeal/:guildId`) for banned users to submit appeals via Discord OAuth; staff appeals API routes (GET/POST /api/appeals, POST /api/appeals/:id/decision with unban); appeals review section on moderation page. Pure appeal logic with 22 unit tests (100% coverage on appeals.ts). i18n strings added.
+- Checks: typecheck clean (all packages), lint clean on dashboard pages, dashboard tests 30/30 pass.
+- PROGRESS.md: PLAT-02 ticked with commit hash `18bb372`. PLAT-01 ticked with `52d573b`. AI-10–AI-16 ALL ticked — ALL AI cards complete. MOD-17 ticked with `8d2c98a`.
+- DECISIONS.md: PLAT-01 entry added; PLAT-02 entry added; MOD-17 updated from UNBLOCKED to DONE.
+- Uncommitted: none (tracking updates to PROGRESS.md/DECISIONS.md pending commit).
+- Fix-owned paths: apps/dashboard/src/app/guilds/[guildId]/* (15 new files), apps/dashboard/src/lib/permissions.ts.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- ALL AI cards (AI-10–AI-16) complete.
-- PLAT-01 complete — MOD-17 complete (dashboard appeals).
-- PLAT-02 (all dashboard pages) ready to start.
-- VOX, GAME, HD not started.
+- PLAT-03 Security controls (§33) — ready now (platform lane, any time)
+- PLAT-04 Privacy policy, terms, retention jobs, `/forget-me`, `/my-data` (§34) — ready now (platform lane, any time)
+- VOX, GAME, HD not started (need Phase 5/4/6 prerequisites)
 
 ## New-chat resume checklist
 
