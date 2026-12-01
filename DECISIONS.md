@@ -676,3 +676,14 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck` clean; lint 0 errors on affected paths; 154 nova module tests pass; service.ts coverage 96.81% stmts / 85.84% branches / 100% funcs (?80%). |
 | Done when | §41.6: fun commands/gifts/milestones/outfits/daily check-in work end-to-end; pure service unit-tested; coverage ?80%. |
 
+## AI-15 (Wellbeing & safety guardrails, §41.8) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Mandatory safety guardrails for Nova chat: AI self-identification, no romantic/sexual roleplay, heavy reliance detection with daily soft limit, crisis/self-harm response + staff alert, medical/legal/financial advice disclaimer. Pure service functions in `apps/bot/src/modules/nova/service.ts`; discord.js glue in `index.ts`. |
+| Pure service | Added `GuardrailKind` type (ai_identity, romantic_request, reliance_concern, crisis_self_harm, medical_advice, legal_advice, financial_advice), `GuardrailTrigger`, `GuardrailResponse`, `detectGuardrailTrigger(input)`, `buildGuardrailResponse(trigger, userName)`, `isRelianceOverLimit(messagesToday)`, `relianceKey(guildId, userId, date)`, `RELIANCE_DAILY_MESSAGE_LIMIT=50`, `RELIANCE_DAILY_HOURS_THRESHOLD=4`. Detection uses regex patterns for crisis (highest priority), romantic, AI identity, reliance, and advice requests. No discord.js imports. |
+| Wiring | `index.ts` MessageCreate handler: increments daily reliance counter per (guild,user,date) with 24h TTL Redis key `nova:reliance:*`; calls `detectGuardrailTrigger()` before any AI response; blocking triggers (romantic_request, crisis_self_harm) send guardrail response and return without calling generate(); crisis also posts to review queue (`postToReviewQueue` with type `automod_ai`); non-blocking triggers (ai_identity, reliance_concern, medical_advice, legal_advice, financial_advice) send guardrail notice then continue to normal AI response. Daily soft limit: if msgCount ? 50, sends reliance notice and blocks AI response. |
+| i18n | `nova:guardrail.*` keys (aiIdentity, romanticRefusal, relianceConcern, crisisSelfHarm, medicalAdvice, legalAdvice, financialAdvice) in `packages/i18n/locales/en/nova.json`. |
+| Gate | `pnpm --filter @modest/bot typecheck` clean; lint 0 errors on affected paths; 173 nova module tests pass; service.ts coverage 97.52% stmts / 88.23% branches / 100% funcs (?80%). |
+| Done when | §41.8: Nova identifies as AI when asked; no romantic/sexual RP; reliance concern detected with daily soft limit; crisis/self-harm ? supportive reply + staff alert via review queue; medical/legal/financial ? disclaimer + professional suggestion. |
+

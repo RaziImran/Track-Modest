@@ -18,22 +18,22 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, AI-14 committed)
+## Verified workspace snapshot (2026-12-01, AI-15 committed)
 
-- Latest commit: `56025b6 feat(ai): AI-14 Nova interaction features (§41.6)`
-- AI-14 complete: pure service functions for gifts (max 3/day via Redis), milestones (levels 3/5/7/9 with badges), outfits (default/winter/gold star), daily check-in (memory-aware + quests), fun commands (riddle/fortune/rate/story/would-you-rather/20q/roast via generate()); discord.js glue in nova.ts (/nova subcommands) and index.ts (MessageCreate daily check-in); i18n keys nova:fun.*, nova:gift.*, nova:daily.*, nova:milestone.*, nova:outfit.*.
-- Checks: typecheck clean (bot), lint 0 errors on affected paths, 154 nova module tests pass, service.ts coverage 96.81% stmts / 85.84% branches / 100% funcs (≥80%).
-- PROGRESS.md: AI-10–AI-14 ticked with commit hashes.
-- DECISIONS.md: AI-10–AI-14 entries added.
+- Latest commit: `44de464 feat(ai): AI-15 Nova wellbeing & safety guardrails (§41.8)`
+- AI-15 complete: pure service guardrail functions (detectGuardrailTrigger, buildGuardrailResponse, isRelianceOverLimit, relianceKey) for AI identity, romantic refusal, reliance concern (daily soft limit 50 msgs/day), crisis self-harm (staff alert via review queue), medical/legal/financial disclaimers. Wired in index.ts MessageCreate handler with Redis 24h TTL tracking. i18n keys nova:guardrail.*.
+- Checks: typecheck clean (bot), lint 0 errors on affected paths, 173 nova module tests pass, service.ts coverage 97.52% stmts / 88.23% branches / 100% funcs (≥80%).
+- PROGRESS.md: AI-10–AI-15 ticked with commit hashes.
+- DECISIONS.md: AI-10–AI-15 entries added.
 - Uncommitted: none.
 - Fix-owned paths: apps/bot/src/modules/nova/service.ts, apps/bot/src/modules/nova/service.test.ts, apps/bot/src/modules/nova/commands/nova.ts, apps/bot/src/modules/nova/index.ts, packages/i18n/locales/en/nova.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- AI-14 committed — now ready: AI-15 (Wellbeing & safety guardrails, §41.8), AI-16 (Prompt-injection test suite, §22.11).
+- AI-15 committed — now ready: AI-16 (Prompt-injection test suite, §22.11).
 - MOD-17 (dashboard appeals) remains BLOCKED: @modest/dashboard exports {}.
-- All other AI cards (AI-15+), VOX, GAME, HD, PLAT not started.
+- All other AI cards (AI-16+), VOX, GAME, HD, PLAT not started.
 
 ## New-chat resume checklist
 
