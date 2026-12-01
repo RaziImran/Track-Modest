@@ -1,0 +1,27 @@
+{
+  "ui": {
+    "accessibility": {
+      "reducedMotion": "Reduced motion",
+      "reducedMotionDescription": "Disable edit animations and GIFs.",
+      "imageAlt": "Image description",
+      "fallbackButtonLabel": "Action"
+    },
+    "error": {
+      "details": "Details",
+      "code": "Error Code",
+      "contact_support": "Contact support if this persists."
+    },
+    "common": {
+      "dismiss": "Dismiss",
+      "please_wait": "Please wait..."
+    },
+    "navigation": {
+      "back": "Back",
+      "home": "Home"
+    },
+    "panel": {
+      "expired_title": "Panel Expired",
+      "expired_description": "The panel \"{{title}}\" has expired after 15 minutes of inactivity."
+    }
+  }
+}

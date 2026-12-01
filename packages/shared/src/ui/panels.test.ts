@@ -40,7 +40,8 @@ describe("buildPanel", () => {
     const result = buildPanel({ title: "Test Title" }, t);
     expect(result.embed).toBeDefined();
     expect(result.rows).toHaveLength(0);
-    expect(result.embed.data.title).toBe("Test Title");
+    // Title is prefixed with a tone icon so meaning is never colour-only (§39.9).
+    expect(result.embed.data.title).toContain("Test Title");
   });
 
   it("includes description when provided", () => {
@@ -109,8 +110,41 @@ describe("buildPanel", () => {
   it("applies i18n translation function", () => {
     const customT = (key: string) => `translated:${key}`;
     const result = buildPanel({ title: "title.key", description: "desc.key" }, customT);
-    expect(result.embed.data.title).toBe("translated:title.key");
+    expect(result.embed.data.title).toContain("translated:title.key");
     expect(result.embed.data.description).toBe("translated:desc.key");
+  });
+
+  it("prefixes the title with a tone icon matching the colour (§39.9)", () => {
+    const success = buildPanel({ title: "Done", color: "success" }, t);
+    const danger = buildPanel({ title: "Nope", color: "danger" }, t);
+    expect(success.embed.data.title).toBe(`✅ Done`);
+    expect(danger.embed.data.title).toBe(`⛔ Nope`);
+  });
+
+  it("renders alt text as a text field under an image card (§39.9)", () => {
+    const result = buildPanel(
+      { title: "Card", imageUrl: "https://example.com/x.png", altText: "A blue chart" },
+      t,
+    );
+    expect(result.embed.data.image?.url).toBe("https://example.com/x.png");
+    const altField = result.embed.data.fields?.find(
+      (f) => f.name === "ui.accessibility.imageAlt",
+    );
+    expect(altField?.value).toBe("A blue chart");
+  });
+
+  it("gives an emoji-only action a non-empty text label (§39.9)", () => {
+    const result = buildPanel(
+      {
+        title: "Buttons",
+        actions: [{ label: "", customId: "test:emoji", emoji: "🎉" }],
+      },
+      t,
+    );
+    const button = result.rows[0].components[0];
+    expect(button.label).toBeTruthy();
+    expect(button.label.length).toBeGreaterThan(0);
+    expect(button.emoji).toBeTruthy();
   });
 });
 
@@ -120,7 +154,7 @@ describe("buildErrorPanel", () => {
   it("builds error panel with title, description, and error code", () => {
     const result = buildErrorPanel("Error", "Something went wrong", "ERR_001", undefined, t);
     expect(result.embed.data.color).toBe(PANEL_COLORS.danger);
-    expect(result.embed.data.title).toBe("Error");
+    expect(result.embed.data.title).toContain("Error");
     expect(result.embed.data.description).toBe("Something went wrong");
   });
 

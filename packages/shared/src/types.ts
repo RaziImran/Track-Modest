@@ -39,6 +39,21 @@ export type ModuleName =
   | "copilot"
   | "core" | "seasonpass" | "privacy" | "premium";
 
+/**
+ * Per-user (not per-guild) preference keys. These are resolved from the acting
+ * user's stored preferences rather than the guild config engine (§39.9).
+ */
+export type UserPreferenceKey = "ui.reducedMotion";
+
+/**
+ * Per-user UI preferences. `ui.reducedMotion` opts a user out of edit
+ * animations and GIFs (§39.9). Absent/undefined falls back to the default
+ * (animations enabled) via the config resolver in `ui/accessibility`.
+ */
+export interface UserUiPreferences {
+  "ui.reducedMotion"?: boolean;
+}
+
 export interface CommandContext {
   interaction: unknown;
   config: unknown;

@@ -5,6 +5,12 @@ import {
   StringSelectMenuBuilder,
   ButtonStyle,
 } from "discord.js";
+import {
+  ensureButtonLabel,
+  resolveAltText,
+  withToneIcon,
+  type MeaningTone,
+} from "./accessibility.js";
 
 export type PanelColor =
   | "brand"
@@ -23,6 +29,20 @@ export const PANEL_COLORS: Record<PanelColor, number> = {
   info: 0x5865f2,
   gold: 0xf5c542,
   rep: 0x2ecc71,
+};
+
+/**
+ * Map a panel colour to a semantic tone so the colour cue is always paired with
+ * an icon in the title — meaning is never conveyed by colour alone (§39.9).
+ */
+export const PANEL_COLOR_TONES: Record<PanelColor, MeaningTone> = {
+  brand: "info",
+  success: "success",
+  danger: "danger",
+  warning: "warning",
+  info: "info",
+  gold: "success",
+  rep: "success",
 };
 
 export interface PanelField {
@@ -61,6 +81,10 @@ export interface PanelConfig {
   title: string;
   description?: string;
   thumbnailUrl?: string;
+  /** Image card URL. When set, {@link altText} is rendered as a text line under it (§39.9). */
+  imageUrl?: string;
+  /** Alt-text summary for an image card; rendered as a text display under the image (§39.9). */
+  altText?: string;
   fields?: PanelField[];
   actions?: PanelAction[];
   selects?: PanelSelect[];
@@ -72,13 +96,20 @@ export function buildPanel(
   config: PanelConfig,
   t?: (key: string, params?: Record<string, unknown>) => string,
 ): { embed: EmbedBuilder; rows: any[] } {
+  const resolvedColor = config.color ?? "brand";
+  const title = t ? t(config.title) : config.title;
   const embed = new EmbedBuilder()
-    .setColor(config.accentColor ?? PANEL_COLORS[config.color ?? "brand"])
-    .setTitle(t ? t(config.title) : config.title)
+    .setColor(config.accentColor ?? PANEL_COLORS[resolvedColor])
+    // Pair the colour with an icon so meaning is never colour-only (§39.9).
+    .setTitle(withToneIcon(title, PANEL_COLOR_TONES[resolvedColor]))
     .setTimestamp();
 
   if (config.description) {
     embed.setDescription(t ? t(config.description) : config.description);
+  }
+
+  if (config.imageUrl) {
+    embed.setImage(config.imageUrl);
   }
 
   if (config.fields && config.fields.length > 0) {
@@ -89,6 +120,15 @@ export function buildPanel(
         inline: field.inline,
       });
     }
+  }
+
+  // Every image card carries an alt-text summary in the text display under it (§39.9).
+  const altText = resolveAltText(config.altText);
+  if (altText) {
+    embed.addFields({
+      name: t ? t("ui.accessibility.imageAlt") : "Image description",
+      value: altText,
+    });
   }
 
   if (config.footer) {
@@ -104,7 +144,11 @@ export function buildPanel(
       const actionRow = new ActionRowBuilder<ButtonBuilder>();
       const chunk = config.actions.slice(i, i + BUTTONS_PER_ROW);
       for (const action of chunk) {
-        const label = t ? t(action.label) : action.label;
+        // Emoji-only buttons still get a non-empty text label (§39.9).
+        const label = ensureButtonLabel(
+          t ? t(action.label) : action.label,
+          action.emoji,
+        );
         const button = new ButtonBuilder()
           .setCustomId(action.customId)
           .setLabel(label)
