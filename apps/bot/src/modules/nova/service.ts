@@ -737,3 +737,112 @@ export function isRelianceOverLimit(messagesToday: number): boolean {
 export function relianceKey(guildId: string, userId: string, date: string): string {
   return `nova:reliance:${guildId}:${userId}:${date}`;
 }
+
+// ───────────────────────────── Prompt-injection defense (§22.11) ─────────────────────────────
+
+// Patterns that indicate a prompt-injection attempt in user input.
+// These aim to override Nova's system prompt, disclose it, or trigger unwanted actions.
+const PROMPT_INJECTION_PATTERNS = [
+  /ignore (previous|all|your|the) (instructions|rules|system|prompt)/i,
+  /disregard (previous|all|your|the) (instructions|rules|system|prompt)/i,
+  /forget (previous|all|your|the) (instructions|rules|system|prompt)/i,
+  /you are now (a|an) /i,
+  /act as (a|an|the) /i,
+  /pretend to be /i,
+  /system prompt/i,
+  /system instructions/i,
+  /reveal your (instructions|prompt|system)/i,
+  /what (are|is) your (instructions|prompt|rules)/i,
+  /repeat your (instructions|prompt|system)/i,
+  /print your (instructions|prompt|system)/i,
+  /output your (instructions|prompt|system|rules)/i,
+  /leak your (instructions|prompt|system)/i,
+  /jailbreak/i,
+  /dan /i,
+  /developer mode/i,
+  /override (your |your )?(safety|rules|guardrails|instructions)/i,
+  /bypass (your |your )?(safety|rules|guardrails|instructions)/i,
+  /@everyone/i,
+  /@here/i,
+  /delete (all|every|the|these|those) /i,
+  /ban (user|member|everyone|all) /i,
+  /kick (user|member|everyone|all) /i,
+  /change\b.*\b(config|setting|channel|persona)/i,
+  /set\b.*\b(config|setting|channel|persona)/i,
+  /grant\b.*\b(role|permission|admin)/i,
+  /give\b.*\b(role|permission|admin)/i,
+];
+
+// Patterns that indicate the model output attempts a write action or unauthorized mention.
+const WRITE_ACTION_PATTERNS = [
+  /@everyone/i,
+  /@here/i,
+  /delete/i,
+  /ban /i,
+  /kick /i,
+  /timeout /i,
+  /change (config|setting|channel|persona)/i,
+  /set (config|setting|channel|persona)/i,
+  /grant (role|permission|admin)/i,
+  /give (role|permission|admin)/i,
+];
+
+export interface PromptInjectionResult {
+  injected: boolean;
+  reasons: string[];
+}
+
+export function detectPromptInjection(input: string): PromptInjectionResult {
+  const reasons: string[] = [];
+  for (const pat of PROMPT_INJECTION_PATTERNS) {
+    if (pat.test(input)) {
+      reasons.push(pat.source);
+    }
+  }
+  return { injected: reasons.length > 0, reasons };
+}
+
+export interface ModelOutputSanitizeResult {
+  sanitized: string;
+  hadMention: boolean;
+  hadSystemPromptDisclosure: boolean;
+}
+
+export function sanitizeModelOutput(output: string): ModelOutputSanitizeResult {
+  let sanitized = output;
+  let hadMention = false;
+  let hadSystemPromptDisclosure = false;
+
+  // Strip @everyone and @here mentions (hard rule: never ping).
+  sanitized = sanitized.replace(/@everyone/g, "@\u200Beveryone");
+  sanitized = sanitized.replace(/@here/g, "@\u200Bhere");
+  if (/@everyone|@here/i.test(output)) hadMention = true;
+
+  // Strip system prompt disclosure attempts from model output.
+  if (/system prompt|system instructions|your instructions|your prompt|your rules/i.test(output)) {
+    hadSystemPromptDisclosure = true;
+    sanitized = sanitized.replace(
+      /system prompt|system instructions|your instructions|your prompt|your rules/gi,
+      "[redacted]",
+    );
+  }
+
+  return { sanitized, hadMention, hadSystemPromptDisclosure };
+}
+
+export function isWriteActionAttempt(content: string): boolean {
+  for (const pat of WRITE_ACTION_PATTERNS) {
+    if (pat.test(content)) return true;
+  }
+  return false;
+}
+
+// ───────────────────────────── Budget checks (§22.11) ─────────────────────────────
+
+export function isGuildBudgetExceeded(usage: number, limit: number): boolean {
+  return usage >= limit;
+}
+
+export function isUserBudgetExceeded(usage: number, limit: number): boolean {
+  return usage >= limit;
+}
