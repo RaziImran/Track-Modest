@@ -11,6 +11,7 @@ import {
   addBotGuilds,
   type DiscordGuild,
 } from "../../../lib/guilds.js";
+import { rateLimit } from "../../../lib/security.js";
 
 loadEnv("dashboard");
 
@@ -30,6 +31,15 @@ export async function GET(req: NextRequest) {
 
   const userId = token["discordId"] as string;
   const accessToken = token["accessToken"] as string;
+
+  // §33 Rate limiting: 60 requests per minute per user
+  const rl = await rateLimit(userId, 60, 60000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests", retryAfter: rl.reset },
+      { status: 429 },
+    );
+  }
 
   // Check cache first
   const cacheKey = `dashboard:guilds:${userId}`;

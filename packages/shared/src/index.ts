@@ -6,3 +6,6 @@ export type { Redis } from "./redis.js";
 export { StaffLevel, STAFF_LEVEL_ORDER, staffLevelIndex, levelName, checkHierarchy, levelSatisfies } from "./staff.js";
 export * from "./ui/index.js";
 export type { ModuleName, CommandContext, BotCommand } from "./types.js";
+export { z } from "zod";
+export { validateUrl, isPrivateIp, SSRF_TIMEOUT_MS, SSRF_MAX_RESPONSE_BYTES } from "./lib/ssrf.js";
+export { isDiscordCdnUrl } from "./lib/cdn.js";

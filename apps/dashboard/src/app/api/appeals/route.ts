@@ -3,9 +3,18 @@ import { getToken } from "next-auth/jwt";
 import { NextRequest } from "next/dist/server/web/spec-extension/request.js";
 import { NextResponse } from "next/dist/server/web/spec-extension/response.js";
 import { prisma } from "@modest/db";
+import { z } from "@modest/shared";
 import { loadEnv } from "@modest/shared";
+import { rateLimit } from "../../../lib/security.js";
 
 loadEnv("dashboard");
+
+/** Zod schema for POST /api/appeals request body (§33 input validation). */
+const AppealCreateBody = z.object({
+  guildId: z.string().min(1),
+  caseId: z.number(),
+  answers: z.record(z.string(), z.string()),
+});
 
 /**
  * GET /api/appeals?guildId=...
@@ -25,6 +34,16 @@ export async function GET(
 
   const userId = token["discordId"] as string;
   const accessToken = token["accessToken"] as string;
+
+  // §33 Rate limiting: 60 requests per minute per user
+  const rl = await rateLimit(userId, 60, 60000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests", retryAfter: rl.reset },
+      { status: 429 },
+    );
+  }
+
   const { searchParams } = new URL(req.url);
   const guildId = searchParams.get("guildId");
 
@@ -114,18 +133,15 @@ export async function POST(
   const userId = token["discordId"] as string;
   const body = await req.json();
 
-  const { guildId, caseId, answers } = body as {
-    guildId?: string;
-    caseId?: number;
-    answers?: Record<string, string>;
-  };
-
-  if (!guildId || typeof caseId !== "number" || !answers) {
+  const parsed = AppealCreateBody.safeParse(body);
+  if (!parsed.success) {
     return NextResponse.json(
-      { error: "guildId, caseId, and answers are required" },
+      { error: "Invalid request body" },
       { status: 400 },
     );
   }
+
+  const { guildId, caseId, answers } = parsed.data;
 
   // Verify the case exists and is a ban-related case for this user
   const caseRecord = await prisma.case.findUnique({

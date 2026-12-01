@@ -3,6 +3,7 @@ import { getToken } from "next-auth/jwt";
 import { NextRequest } from "next/dist/server/web/spec-extension/request.js";
 import { NextResponse } from "next/dist/server/web/spec-extension/response.js";
 import { prisma } from "@modest/db";
+import { rateLimit } from "../../../../../lib/security.js";
 
 /**
  * Re-checks permission server-side for the guildId in the request (§32.1).
@@ -25,6 +26,15 @@ export async function GET(
   const userId = token["discordId"] as string;
   const guildId = params.guildId;
   const accessToken = token["accessToken"] as string;
+
+  // §33 Rate limiting: 60 requests per minute per user
+  const rl = await rateLimit(userId, 60, 60000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests", retryAfter: rl.reset },
+      { status: 429 },
+    );
+  }
 
   // Check guild config for staff roles
   const config = await prisma.guildConfig.findUnique({

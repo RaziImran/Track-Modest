@@ -4,6 +4,7 @@ import { NextRequest } from "next/dist/server/web/spec-extension/request.js";
 import { NextResponse } from "next/dist/server/web/spec-extension/response.js";
 import { prisma } from "@modest/db";
 import { loadEnv } from "@modest/shared";
+import { rateLimit } from "../../../lib/security.js";
 
 loadEnv("dashboard");
 
@@ -26,6 +27,16 @@ export async function GET(
 
   const userId = token["discordId"] as string;
   const accessToken = token["accessToken"] as string;
+
+  // §33 Rate limiting: 60 requests per minute per user
+  const rl = await rateLimit(userId, 60, 60000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests", retryAfter: rl.reset },
+      { status: 429 },
+    );
+  }
+
   const { searchParams } = new URL(req.url);
   const guildId = searchParams.get("guildId");
   const targetId = searchParams.get("targetId");

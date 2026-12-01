@@ -4,9 +4,24 @@ import { NextRequest } from "next/dist/server/web/spec-extension/request.js";
 import { NextResponse } from "next/dist/server/web/spec-extension/response.js";
 import { prisma } from "@modest/db";
 import type { AppealStatus } from "@prisma/client";
+import { z } from "@modest/shared";
 import { loadEnv } from "@modest/shared";
+import { rateLimit } from "../../../../../lib/security.js";
 
 loadEnv("dashboard");
+
+/** Zod schema for POST /api/appeals/[appealId]/decision request body (§33). */
+const AppealDecisionBody = z.object({
+  decision: z
+    .string()
+    .min(1)
+    .transform((val) => val.trim().toLowerCase())
+    .refine(
+      (val) => val === "approve" || val === "deny" || val === "discuss",
+      { message: "Decision must be approve, deny, or discuss" },
+    ),
+  note: z.string().optional(),
+});
 
 /**
  * POST /api/appeals/[appealId]/decision
@@ -33,11 +48,23 @@ export async function POST(
     return NextResponse.json({ error: "Invalid appeal ID" }, { status: 400 });
   }
 
+  // §33 Rate limiting: 60 requests per minute per user
+  const rl = await rateLimit(userId, 60, 60000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests", retryAfter: rl.reset },
+      { status: 429 },
+    );
+  }
+
   const body = await req.json();
-  const { decision, note } = body as {
-    decision?: string;
-    note?: string;
-  };
+
+  const parsed = AppealDecisionBody.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
+
+  const { decision, note } = parsed.data;
 
   // Fetch the appeal
   const appeal = await prisma.appeal.findUnique({
@@ -107,15 +134,8 @@ export async function POST(
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  // Parse decision
-  const d = decision?.toLowerCase().trim();
-  if (d !== "approve" && d !== "deny" && d !== "discuss") {
-    return NextResponse.json(
-      { error: "Decision must be approve, deny, or discuss" },
-      { status: 400 },
-    );
-  }
-
+  // Decision was validated and normalized by the Zod schema above.
+  const d = decision;
   const status = d.toUpperCase() as AppealStatus;
 
   const updated = await prisma.appeal.update({
