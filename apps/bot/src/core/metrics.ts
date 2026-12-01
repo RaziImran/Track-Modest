@@ -34,15 +34,23 @@ export const aiErrorsTotal = new client.Counter({
   registers: [registry],
 });
 
+export const aiBudgetRemaining = new client.Gauge({
+  name: "ai_budget_remaining",
+  help: "Remaining AI request budget for the day",
+  registers: [registry],
+});
+
 export const commandLatencySeconds = new client.Histogram({
   name: "command_latency_seconds",
   help: "Command latency in seconds",
+  buckets: [0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10],
   registers: [registry],
 });
 
 export const automodCheckSeconds = new client.Histogram({
   name: "automod_check_seconds",
   help: "Automod check time in seconds",
+  buckets: [0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1],
   registers: [registry],
 });
 
@@ -58,6 +66,12 @@ export const gameRooms = new client.Gauge({
   registers: [registry],
 });
 
+export const gamePlayers = new client.Gauge({
+  name: "game_players",
+  help: "Number of players in game rooms",
+  registers: [registry],
+});
+
 export const queueLength = new client.Gauge({
   name: "queue_length",
   help: "Queue length",
@@ -66,7 +80,7 @@ export const queueLength = new client.Gauge({
 
 export const dbPoolUsage = new client.Gauge({
   name: "db_pool_usage",
-  help: "DB pool usage",
+  help: "DB pool usage percentage",
   registers: [registry],
 });
 

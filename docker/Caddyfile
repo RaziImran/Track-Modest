@@ -1,0 +1,42 @@
+{
+    admin 0.0.0.0:2019
+    email admin@${DOMAIN}
+}
+
+# Dashboard
+dashboard.${DOMAIN} {
+    reverse_proxy modest-dashboard:3002
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+# Game Server WebSocket
+game.${DOMAIN} {
+    reverse_proxy modest-game-server:3004
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+# Activity static files
+activity.${DOMAIN} {
+    reverse_proxy modest-bot:3000
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+# Health check endpoints (internal)
+:2019 {
+    respond "OK" 200
+}

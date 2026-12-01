@@ -1,4 +1,5 @@
 import http from "node:http";
+/* global setTimeout */
 import { initSentry } from "@modest/shared";
 import { registerCommand } from "./core/commandRegistry.js";
 import { pingCommand } from "./commands/ping.js";

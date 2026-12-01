@@ -1,9 +1,12 @@
+import http from "node:http";
 import { loadEnv, createLogger } from "@modest/shared";
 import { prisma } from "@modest/db";
 import { REST, Routes } from "discord.js";
+import { createRedis } from "@modest/shared";
 import { createModerationQueue, createBoostEndQueue } from "./queue.js";
 import { createCaseExpireWorker, createBoostEndWorker } from "./worker.js";
 import { buildRecoveryDeps, runRecoverySweep } from "./recovery.js";
+import { checkHealth, setHealthClients } from "./core/health.js";
 
 const logger = createLogger("worker");
 
@@ -34,6 +37,9 @@ async function main(): Promise<void> {
 
   const deps = buildRecoveryDeps(prisma, { performExpiry }, logger);
 
+  const redisClient = createRedis(redisUrl);
+  await redisClient.connect();
+
   const queue = createModerationQueue(redisUrl);
   const worker = createCaseExpireWorker(redisUrl, deps);
 
@@ -45,6 +51,8 @@ async function main(): Promise<void> {
     logger,
     redisUrl,
   });
+
+  setHealthClients(redisClient, true);
 
   logger.info({ service: "worker", event: "starting" }, "Worker starting");
 
@@ -73,13 +81,29 @@ async function main(): Promise<void> {
     );
   });
 
+  const server = http.createServer(async (req, res) => {
+    if (req.url === "/healthz") {
+      const report = await checkHealth();
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify(report));
+      return;
+    }
+    res.statusCode = 404;
+    res.end("not found");
+  });
+
+  server.listen(Number(process.env["PORT"] ?? 3001));
+
   const shutdown = async (): Promise<void> => {
     logger.info({ service: "worker", event: "shutdown" }, "Shutting down");
+    setHealthClients(redisClient, false);
     await worker.close();
     await boostEndWorker.close();
     await queue.close();
     await boostEndQueue.close();
+    await redisClient.quit();
     await prisma.$disconnect();
+    server.close();
     process.exit(0);
   };
 

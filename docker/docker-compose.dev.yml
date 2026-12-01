@@ -30,6 +30,95 @@ services:
       timeout: 5s
       retries: 5
 
+  bot:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.bot
+    container_name: modest-bot
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://modest:modest@postgres:5432/modest
+      - REDIS_URL=redis://redis:6379
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+      - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET}
+      - DEV_GUILD_ID=${DEV_GUILD_ID}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - AI_MODEL_CHAT=${AI_MODEL_CHAT}
+      - AI_MODEL_FAST=${AI_MODEL_FAST}
+      - AI_MODEL_VISION=${AI_MODEL_VISION}
+      - AI_MODEL_LIVE=${AI_MODEL_LIVE}
+      - AI_GLOBAL_DAILY_REQUEST_LIMIT=${AI_GLOBAL_DAILY_REQUEST_LIMIT}
+      - NEXTAUTH_URL=${NEXTAUTH_URL}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - SENTRY_DSN=${SENTRY_DSN}
+      - LOG_LEVEL=debug
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+    container_name: modest-worker
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://modest:modest@postgres:5432/modest
+      - REDIS_URL=redis://redis:6379
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - LOG_LEVEL=debug
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dashboard
+    container_name: modest-dashboard
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://modest:modest@postgres:5432/modest
+      - REDIS_URL=redis://redis:6379
+      - NEXTAUTH_URL=http://localhost:3002
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - LOG_LEVEL=debug
+    ports:
+      - "3002:3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3002/api/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
 volumes:
   modest-postgres-data:
   modest-redis-data:
