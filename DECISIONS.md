@@ -82,6 +82,25 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Tests | 30 dashboard unit tests pass (8 guilds + 22 appeals from PLAT-01/MOD-17). No page-specific tests added; pages are thin UI glue over Prisma queries. |
 | Deviations | Pages are placeholder UI (no form submission handlers wired yet); `prisma` import from `@modest/db` works (singleton export). Commit `18bb372`. |
 
+## PLAT-03 (Security controls, §33) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | SSRF protection, Discord CDN-only validation, rate limiting on dashboard API routes, Zod input validation, security headers (CSP, X-Content-Type-Options, X-Frame-Options, HSTS, Referrer-Policy), secure cookie rewrites. |
+| Implementation | `packages/shared/src/lib/ssrf.ts` (`validateUrl`, `fetchSecure`, `isPrivateIp`), `packages/shared/src/lib/cdn.ts` (`isDiscordCdnUrl`), `apps/dashboard/src/lib/security.ts` (`rateLimit`, `rateLimitApi`, `blockPrivateIp`, `cspHeaders`). Middleware applies CSP + secure cookies; all 6 API routes get rate limiting + Zod schemas on POST bodies. |
+| Tests | 14 ssrf tests + 4 cdn tests in shared (212 total), 7 security tests in dashboard (37 total). All pass. |
+| Deviations | `/* global URL, RequestInit, Response, AbortController, setTimeout, fetch, clearTimeout */` added to ssrf.ts because ESLint config doesn't declare Node.js fetch/URL globals. Commit `65a6954`. |
+
+## PLAT-04 (Privacy policy, terms, retention, /forget-me, /my-data, §34) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/forget-me` (confirm ? delete user data across guilds, keep Cases/BanListEntries), `/my-data` (rate-limited 1/7d JSON export via DM), nightly retention worker jobs, public privacy policy and terms pages. |
+| Implementation | `apps/bot/src/modules/privacy/` (pure service + repository + commands + schemas + index), `apps/worker/src/jobs/retention.ts` (retention cutoffs per §34.2 table), dashboard `/privacy` and `/terms` pages, `packages/i18n/locales/en/privacy.json`. |
+| Wiring | `ctx.confirm` stub in `interactionRouter.ts` replaced with real `createConfirm()` dialog; `"privacy"` added to `ModuleName`; privacy module registered in bot `index.ts`; dashboard middleware matcher excludes `/privacy` and `/terms` (public pages). |
+| Tests | 10 privacy service tests (100% coverage on service.ts). All bot/dashboard/shared tests pass. |
+| Deviations | Cases and BanListEntries are kept during /forget-me (legitimate interest for server safety) per §34.3 exception. Commit `eb020a8`. |
+
 ## MOD-20 (Rule simulator /automod simulate, §14.7) — DONE
 
 | Topic | Decision |

@@ -219,8 +219,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 ### Dashboard & platform (PLAT)
 - [x] PLAT-01 Dashboard auth & permission checks (32.1) — 52d573b
 - [x] PLAT-02 All dashboard pages (32.2) — 18bb372
-- [ ] PLAT-03 Security controls (33)
-- [ ] PLAT-04 Privacy policy, terms, retention jobs, `/forget-me`, `/my-data` (34)
+- [x] PLAT-03 Security controls (33) — 65a6954
+- [x] PLAT-04 Privacy policy, terms, retention jobs, `/forget-me`, `/my-data` (34) — eb020a8
 - [ ] PLAT-05 Deployment, backups, monitoring, alerts (36)
 - [ ] PLAT-06 Sharding readiness (36.5)
 - [ ] PLAT-07 Premium tier (37)

@@ -18,23 +18,27 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, PLAT-02 committed)
+## Verified workspace snapshot (2026-12-01, PLAT-04 committed)
 
-- Latest commit: `18bb372 feat(dashboard): PLAT-02 dashboard guild settings pages (§32.2)`
-- PLAT-02 complete: 13 guild settings pages (overview, protection, automod, anti-raid, logging, reputation, nova, economy, community, tools, backups, analytics, settings-history) + guild layout + root redirect + `src/lib/permissions.ts` `checkGuildPermission()` util. Every page server-side permission checks via `checkGuildPermission(guildId)` returning 401/404 JSON.
-- PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider, sign-in page, guild listing with permission filtering, server-side permission re-checks on API routes, Redis-cached guild permissions (60s TTL). Pure guild logic in apps/dashboard/src/lib/guilds.ts with 8 unit tests (100% coverage).
-- MOD-17 complete: Public appeal page (`/appeal/:guildId`) for banned users to submit appeals via Discord OAuth; staff appeals API routes (GET/POST /api/appeals, POST /api/appeals/:id/decision with unban); appeals review section on moderation page. Pure appeal logic with 22 unit tests (100% coverage on appeals.ts). i18n strings added.
-- Checks: typecheck clean (all packages), lint clean on dashboard pages, dashboard tests 30/30 pass.
-- PROGRESS.md: PLAT-02 ticked with commit hash `18bb372`. PLAT-01 ticked with `52d573b`. AI-10–AI-16 ALL ticked — ALL AI cards complete. MOD-17 ticked with `8d2c98a`.
-- DECISIONS.md: PLAT-01 entry added; PLAT-02 entry added; MOD-17 updated from UNBLOCKED to DONE.
-- Uncommitted: none (tracking updates to PROGRESS.md/DECISIONS.md pending commit).
-- Fix-owned paths: apps/dashboard/src/app/guilds/[guildId]/* (15 new files), apps/dashboard/src/lib/permissions.ts.
+- Latest commit: `eb020a8 feat(privacy): PLAT-04 privacy controls (§34)`
+- PLAT-04 complete: `/forget-me` (confirm → delete user data across guilds, keep Cases/BanListEntries), `/my-data` (rate-limited 1/7d JSON export via DM), nightly retention worker jobs per §34.2 table, public privacy policy (`/privacy`) and terms (`/terms`) pages. `ctx.confirm` wired via `createConfirm()` in interactionRouter. `"privacy"` added to ModuleName. Commit `eb020a8`.
+- PLAT-03 complete: SSRF protection (validateUrl, fetchSecure with 5s timeout + 2MB cap), Discord CDN-only validation, rate limiting (60 req/min/user) on all dashboard API routes, Zod input validation on POST bodies, security headers (CSP, X-Content-Type-Options, X-Frame-Options, HSTS, Referrer-Policy) + secure cookie rewrites in middleware. Commit `65a6954`.
+- PLAT-02 complete: 13 guild settings pages + layout + permissions util. Commit `18bb372`.
+- PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider. Commit `52d573b`.
+- MOD-17 complete: Dashboard appeals. Commit `8d2c98a`.
+- Checks: typecheck clean (bot, dashboard, shared), lint clean (warnings only), all tests pass (bot 10/10 privacy, dashboard 37/37, shared 212/212).
+- PROGRESS.md: PLAT-02 (`18bb372`), PLAT-03 (`65a6954`), PLAT-04 (`eb020a8`) ticked. PLAT-01 (`52d573b`), MOD-17 (`8d2c98a`), AI-10–AI-16 ALL ticked.
+- DECISIONS.md: PLAT-01, PLAT-02, PLAT-03, PLAT-04 entries added.
+- Uncommitted: tracking updates (PROGRESS.md, DECISIONS.md, CURRENT_HANDOFF.md) pending commit.
+- Fix-owned paths: apps/dashboard/src/middleware.ts, apps/dashboard/src/app/api/*/route.ts, packages/shared/src/lib/{ssrf,cdn}.ts, apps/dashboard/src/lib/security.ts, apps/bot/src/modules/privacy/*, apps/worker/src/jobs/retention.ts, apps/dashboard/src/app/{privacy,terms}/page.tsx, packages/i18n/locales/en/privacy.json, packages/shared/src/types.ts, apps/bot/src/index.ts, apps/bot/src/core/interactionRouter.ts.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- PLAT-03 Security controls (§33) — ready now (platform lane, any time)
-- PLAT-04 Privacy policy, terms, retention jobs, `/forget-me`, `/my-data` (§34) — ready now (platform lane, any time)
+- PLAT-05 Deployment, backups, monitoring, alerts (§36) — ready now (platform lane, any time)
+- PLAT-06 Sharding readiness (§36.5) — ready now
+- PLAT-07 Premium tier (§37) — ready now
+- PLAT-08 Accessibility & reduced motion (§39.9) — ready now
 - VOX, GAME, HD not started (need Phase 5/4/6 prerequisites)
 
 ## New-chat resume checklist
