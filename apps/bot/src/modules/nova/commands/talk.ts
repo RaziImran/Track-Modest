@@ -9,6 +9,8 @@ import {
   resolvePersona,
   formatFallback,
   capReply,
+  parseNovaResponse,
+  NOVA_RESPONSE_SCHEMA,
   type NovaConfig,
 } from "../service.js";
 
@@ -72,12 +74,21 @@ export const talkCommand: BotCommand = {
       model: "chat",
       system: systemPrompt,
       contents: [{ type: "text", text: message }],
+      jsonSchema: NOVA_RESPONSE_SCHEMA,
     };
 
     const result = await generate(aiDeps, request);
 
+    let replyText = formatFallback();
     if (result.ok) {
-      const chunks = capReply(result.text);
+      const parsed = result.json ? parseNovaResponse(result.json) : null;
+      if (parsed) {
+        replyText = parsed.reply;
+      } else {
+        replyText = capReply(result.text)[0] ?? result.text;
+      }
+
+      const chunks = capReply(replyText);
       for (const chunk of chunks) {
         await interaction.editReply({ content: chunk, ephemeral });
       }

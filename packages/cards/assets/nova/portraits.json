@@ -1,0 +1,29 @@
+{
+  "nova": {
+    "description": "Original Nova portrait assets by mood and outfit.",
+    "moods": [
+      "happy",
+      "excited",
+      "thinking",
+      "sleepy",
+      "proud",
+      "surprised",
+      "sad",
+      "playful",
+      "cool"
+    ],
+    "outfits": ["default"],
+    "assets": {
+      "happy": { "default": "assets/nova/happy_default.svg" },
+      "excited": { "default": "assets/nova/excited_default.svg" },
+      "thinking": { "default": "assets/nova/thinking_default.svg" },
+      "sleepy": { "default": "assets/nova/sleepy_default.svg" },
+      "proud": { "default": "assets/nova/proud_default.svg" },
+      "surprised": { "default": "assets/nova/surprised_default.svg" },
+      "sad": { "default": "assets/nova/sad_default.svg" },
+      "playful": { "default": "assets/nova/playful_default.svg" },
+      "cool": { "default": "assets/nova/cool_default.svg" }
+    },
+    "fallback": "assets/nova/happy_default.svg"
+  }
+}

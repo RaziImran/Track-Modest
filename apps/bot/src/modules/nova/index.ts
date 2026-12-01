@@ -23,6 +23,8 @@ import {
   buildMemoryExtractionPrompt,
   extractFacts,
   getMemoryForPrompt,
+  parseNovaResponse,
+  NOVA_RESPONSE_SCHEMA,
   type NovaConfig,
 } from "./service.js";
 import { getTools } from "./tools.js";
@@ -174,15 +176,21 @@ client.on(Events.MessageCreate, async (message) => {
     system: systemPrompt,
     contents,
     tools: getTools(),
+    jsonSchema: NOVA_RESPONSE_SCHEMA,
   };
 
   const result = await generate(aiDeps, request);
 
+  let replyText = formatFallback();
   if (result.ok) {
-    const chunks = capReply(result.text);
-    for (const chunk of chunks) {
-      await message.channel.send(chunk);
+    const parsed = result.json ? parseNovaResponse(result.json) : null;
+    if (parsed) {
+      replyText = parsed.reply;
+    } else {
+      replyText = capReply(result.text)[0] ?? result.text;
     }
+
+    await message.channel.send(replyText);
 
     // Append conversation turns
     const authorName = message.author.displayName ?? message.author.username;
@@ -195,7 +203,7 @@ client.on(Events.MessageCreate, async (message) => {
     await novaRepository.appendTurn(guildId, channelId, {
       name: config.name,
       userId: botId,
-      text: result.text,
+      text: replyText,
       ts: Date.now(),
     });
 

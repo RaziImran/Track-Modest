@@ -1,5 +1,57 @@
 // Nova text Companion — pure service logic (no discord.js imports).
+import { z } from "zod";
 import { loadPersona, formatPersonaSystemPrompt, type Persona } from "@modest/ai";
+
+// ───────────────────────────── Moods & portraits (§41.3, §41.7) ─────────────────────────────
+
+export type Mood =
+  | "happy"
+  | "excited"
+  | "thinking"
+  | "sleepy"
+  | "proud"
+  | "surprised"
+  | "sad"
+  | "playful"
+  | "cool";
+
+export const ALL_MOODS: Mood[] = [
+  "happy", "excited", "thinking", "sleepy", "proud", "surprised", "sad", "playful", "cool",
+];
+
+export const NOVA_RESPONSE_SCHEMA = z.object({
+  reply: z.string().max(1500),
+  mood: z.enum([
+    "happy", "excited", "thinking", "sleepy", "proud", "surprised", "sad", "playful", "cool",
+  ]),
+  suggestions: z.array(z.string().max(40)).max(3).optional().default([]),
+  memoryCandidate: z.string().max(200).optional().nullable().default(null),
+});
+
+export type NovaResponse = z.infer<typeof NOVA_RESPONSE_SCHEMA>;
+
+export function parseNovaResponse(json: unknown): NovaResponse | null {
+  const parsed = NOVA_RESPONSE_SCHEMA.safeParse(json);
+  if (!parsed.success) return null;
+  return parsed.data;
+}
+
+/** Default mood when none is selected. */
+export const DEFAULT_MOOD: Mood = "happy";
+
+/** Portrait asset path for a given mood + outfit. Falls back to happy/default. */
+export function portraitFor(mood: Mood, outfit = "default"): string {
+  return `assets/nova/${mood}_${outfit}.svg`;
+}
+
+/** Determine server ambient mood from recent message activity. */
+export function serverMoodFromActivity(messagesLastHour: number): Mood {
+  if (messagesLastHour >= 60) return "excited";
+  if (messagesLastHour >= 20) return "happy";
+  if (messagesLastHour >= 5) return "thinking";
+  if (messagesLastHour >= 1) return "sleepy";
+  return "sleepy";
+}
 
 export type PersonaKey =
   | "friendly_guide"

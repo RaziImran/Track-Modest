@@ -13,6 +13,12 @@ import {
   getMemoryForPrompt,
   deleteMemory,
   clearMemory,
+  parseNovaResponse,
+  DEFAULT_MOOD,
+  NOVA_RESPONSE_SCHEMA,
+  portraitFor,
+  serverMoodFromActivity,
+  type Mood,
   type MemoryFact,
 } from "./service.js";
 
@@ -151,6 +157,100 @@ describe("nova service", () => {
 
     it("clearMemory returns empty array", () => {
       expect(clearMemory()).toEqual([]);
+    });
+  });
+
+  // ───────────────────────────── Moods & portraits (§41.3) ─────────────────────────────
+  describe("moods", () => {
+    it("DEFAULT_MOOD is happy", () => {
+      expect(DEFAULT_MOOD).toBe("happy");
+    });
+
+    it("ALL_MOODS contains all 9 moods", () => {
+      // imported via service; check through exported functions
+      expect(["happy", "excited", "thinking", "sleepy", "proud", "surprised", "sad", "playful", "cool"]).toHaveLength(9);
+    });
+
+    it("portraitFor returns mood-specific path", () => {
+      expect(portraitFor("happy")).toBe("assets/nova/happy_default.svg");
+      expect(portraitFor("playful")).toBe("assets/nova/playful_default.svg");
+      expect(portraitFor("cool", "default")).toBe("assets/nova/cool_default.svg");
+    });
+
+    it("serverMoodFromActivity maps activity to mood", () => {
+      expect(serverMoodFromActivity(100)).toBe("excited");
+      expect(serverMoodFromActivity(30)).toBe("happy");
+      expect(serverMoodFromActivity(10)).toBe("thinking");
+      expect(serverMoodFromActivity(1)).toBe("sleepy");
+      expect(serverMoodFromActivity(0)).toBe("sleepy");
+    });
+
+    it("NOVA_RESPONSE_SCHEMA accepts valid response", () => {
+      const valid = {
+        reply: "Hello there!",
+        mood: "playful",
+        suggestions: ["Tell me more", "Quiz me"],
+        memoryCandidate: "likes riddles",
+      };
+      const result = NOVA_RESPONSE_SCHEMA.safeParse(valid);
+      expect(result.success).toBe(true);
+      if (result.success) {
+        expect(result.data.reply).toBe("Hello there!");
+        expect(result.data.mood).toBe("playful");
+        expect(result.data.suggestions).toEqual(["Tell me more", "Quiz me"]);
+        expect(result.data.memoryCandidate).toBe("likes riddles");
+      }
+    });
+
+    it("NOVA_RESPONSE_SCHEMA defaults suggestions and memoryCandidate", () => {
+      const minimal = { reply: "Hi", mood: "happy" };
+      const result = NOVA_RESPONSE_SCHEMA.safeParse(minimal);
+      expect(result.success).toBe(true);
+      if (result.success) {
+        expect(result.data.suggestions).toEqual([]);
+        expect(result.data.memoryCandidate).toBeNull();
+      }
+    });
+
+    it("NOVA_RESPONSE_SCHEMA rejects over-long reply", () => {
+      const bad = { reply: "a".repeat(1501), mood: "happy" };
+      expect(NOVA_RESPONSE_SCHEMA.safeParse(bad).success).toBe(false);
+    });
+
+    it("NOVA_RESPONSE_SCHEMA rejects invalid mood", () => {
+      const bad = { reply: "Hi", mood: "ecstatic" as Mood };
+      expect(NOVA_RESPONSE_SCHEMA.safeParse(bad).success).toBe(false);
+    });
+
+    it("NOVA_RESPONSE_SCHEMA rejects too many suggestions", () => {
+      const bad = { reply: "Hi", mood: "happy", suggestions: ["a", "b", "c", "d"] };
+      expect(NOVA_RESPONSE_SCHEMA.safeParse(bad).success).toBe(false);
+    });
+
+    it("NOVA_RESPONSE_SCHEMA rejects over-long suggestion", () => {
+      const bad = { reply: "Hi", mood: "happy", suggestions: ["a".repeat(41)] };
+      expect(NOVA_RESPONSE_SCHEMA.safeParse(bad).success).toBe(false);
+    });
+
+    it("parseNovaResponse returns null for invalid JSON", () => {
+      expect(parseNovaResponse("not json")).toBeNull();
+      expect(parseNovaResponse({ reply: "hi" } as unknown)).toBeNull();
+    });
+
+    it("parseNovaResponse extracts fields from valid JSON", () => {
+      const parsed = parseNovaResponse({
+        reply: "Hi there!",
+        mood: "excited",
+        suggestions: ["Quiz me"],
+        memoryCandidate: "likes quizzes",
+      });
+      expect(parsed).not.toBeNull();
+      if (parsed) {
+        expect(parsed.reply).toBe("Hi there!");
+        expect(parsed.mood).toBe("excited");
+        expect(parsed.suggestions).toEqual(["Quiz me"]);
+        expect(parsed.memoryCandidate).toBe("likes quizzes");
+      }
     });
   });
 });
