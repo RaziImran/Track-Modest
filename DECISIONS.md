@@ -101,6 +101,16 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Tests | 10 privacy service tests (100% coverage on service.ts). All bot/dashboard/shared tests pass. |
 | Deviations | Cases and BanListEntries are kept during /forget-me (legitimate interest for server safety) per §34.3 exception. Commit `eb020a8`. |
 
+## PLAT-05 (Deployment, backups, monitoring, alerts, §36) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Docker Compose (Postgres 16 + Redis 7) with Caddy reverse proxy; Dockerfiles for bot/dashboard/game-server/voice/worker; GitHub Actions CI workflow; health endpoints (bot /healthz, dashboard /api/healthz, worker /healthz); prom-client metrics on bot index; worker health uses @modest/db prisma singleton (no @prisma/client direct dep) |
+| Implementation | `docker/docker-compose.yml`, `docker/Caddyfile`, 5 Dockerfiles, `.github/workflows/ci.yml`; `apps/dashboard/src/app/api/healthz/route.ts`; `apps/worker/src/core/health.ts`; `apps/bot/src/core/health.ts`, `apps/bot/src/core/metrics.ts`; modified `docker/docker-compose.dev.yml`, `apps/bot/src/index.ts`, `apps/worker/src/index.ts` |
+| Tests | Bot 1206 tests, dashboard 37, worker 18, shared all pass; typecheck clean (bot/dashboard/worker/shared); lint clean (warnings only) |
+| Deviations | `next/server` import replaced with `next/dist/server/web/spec-extension/response.js` in dashboard healthz route (Next.js App Router RouteHandler constraint); `process.env.REDIS_URL` ? `process.env["REDIS_URL"]` due to `noUncheckedIndexedAccess`; Worker `setHealthClients` signature dropped prisma param (uses `@modest/db` singleton directly) |
+| Commit | `7fc96d7` |
+
 ## MOD-20 (Rule simulator /automod simulate, §14.7) — DONE
 
 | Topic | Decision |

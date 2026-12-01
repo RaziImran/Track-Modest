@@ -18,27 +18,27 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, PLAT-04 committed)
+## Verified workspace snapshot (2026-12-01, PLAT-05 committed)
 
-- Latest commit: `eb020a8 feat(privacy): PLAT-04 privacy controls (§34)`
-- PLAT-04 complete: `/forget-me` (confirm → delete user data across guilds, keep Cases/BanListEntries), `/my-data` (rate-limited 1/7d JSON export via DM), nightly retention worker jobs per §34.2 table, public privacy policy (`/privacy`) and terms (`/terms`) pages. `ctx.confirm` wired via `createConfirm()` in interactionRouter. `"privacy"` added to ModuleName. Commit `eb020a8`.
-- PLAT-03 complete: SSRF protection (validateUrl, fetchSecure with 5s timeout + 2MB cap), Discord CDN-only validation, rate limiting (60 req/min/user) on all dashboard API routes, Zod input validation on POST bodies, security headers (CSP, X-Content-Type-Options, X-Frame-Options, HSTS, Referrer-Policy) + secure cookie rewrites in middleware. Commit `65a6954`.
+- Latest commit: `7fc96d7 feat(platform): PLAT-05 deployment, monitoring, backups (§36)`
+- PLAT-05 complete: Docker Compose (Postgres 16 + Redis 7) with Caddy reverse proxy; Dockerfiles for bot/dashboard/game-server/voice/worker; GitHub Actions CI workflow; health endpoints (bot /healthz, dashboard /api/healthz, worker /healthz); prom-client metrics on bot index. Commit `7fc96d7`.
+- PLAT-07 complete: premium tier foundation committed `791f3cc` + `1ddee73` (PROGRESS.md now ticked).
+- PLAT-04 complete: `/forget-me`, `/my-data`, retention jobs, privacy/terms pages. Commit `eb020a8`.
+- PLAT-03 complete: SSRF protection, Discord CDN-only validation, rate limiting, Zod validation, security headers. Commit `65a6954`.
 - PLAT-02 complete: 13 guild settings pages + layout + permissions util. Commit `18bb372`.
 - PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider. Commit `52d573b`.
 - MOD-17 complete: Dashboard appeals. Commit `8d2c98a`.
-- Checks: typecheck clean (bot, dashboard, shared), lint clean (warnings only), all tests pass (bot 10/10 privacy, dashboard 37/37, shared 212/212).
-- PROGRESS.md: PLAT-02 (`18bb372`), PLAT-03 (`65a6954`), PLAT-04 (`eb020a8`) ticked. PLAT-01 (`52d573b`), MOD-17 (`8d2c98a`), AI-10–AI-16 ALL ticked.
-- DECISIONS.md: PLAT-01, PLAT-02, PLAT-03, PLAT-04 entries added.
-- Uncommitted: tracking updates (PROGRESS.md, DECISIONS.md, CURRENT_HANDOFF.md) pending commit.
-- Fix-owned paths: apps/dashboard/src/middleware.ts, apps/dashboard/src/app/api/*/route.ts, packages/shared/src/lib/{ssrf,cdn}.ts, apps/dashboard/src/lib/security.ts, apps/bot/src/modules/privacy/*, apps/worker/src/jobs/retention.ts, apps/dashboard/src/app/{privacy,terms}/page.tsx, packages/i18n/locales/en/privacy.json, packages/shared/src/types.ts, apps/bot/src/index.ts, apps/bot/src/core/interactionRouter.ts.
+- Checks: typecheck clean (bot, dashboard, worker, shared), lint clean (warnings only), all tests pass (bot 1206/1206, dashboard 37/37, worker 18/18, shared all pass).
+- PROGRESS.md: PLAT-01–PLAT-05, PLAT-07 ticked; PLAT-06, PLAT-08 unticked.
+- DECISIONS.md: PLAT-01–PLAT-05 entries added; PLAT-05 entry added.
+- Uncommitted: none — PROGRESS.md, DECISIONS.md updated but not yet committed.
+- Fix-owned paths: apps/dashboard/src/app/api/healthz/route.ts, apps/worker/src/core/health.ts, apps/bot/src/core/health.ts, apps/bot/src/core/metrics.ts, apps/bot/src/index.ts, apps/worker/src/index.ts, docker/docker-compose.dev.yml, docker/docker-compose.yml, docker/Caddyfile, 5 Dockerfiles, .github/workflows/ci.yml.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- PLAT-05 Deployment, backups, monitoring, alerts (§36) — ready now (platform lane, any time)
-- PLAT-06 Sharding readiness (§36.5) — ready now
-- PLAT-07 Premium tier (§37) — ready now
-- PLAT-08 Accessibility & reduced motion (§39.9) — ready now
+- PLAT-06 Sharding readiness (§36.5) — ready now (platform lane, any time)
+- PLAT-08 Accessibility & reduced motion (§39.9) — ready now (platform lane, any time)
 - VOX, GAME, HD not started (need Phase 5/4/6 prerequisites)
 
 ## New-chat resume checklist
