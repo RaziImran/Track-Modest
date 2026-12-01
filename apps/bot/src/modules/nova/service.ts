@@ -1,4 +1,6 @@
 // Nova text Companion — pure service logic (no discord.js imports).
+import { loadPersona, formatPersonaSystemPrompt, type Persona } from "@modest/ai";
+
 export type PersonaKey =
   | "friendly_guide"
   | "sarcastic_gamer"
@@ -44,23 +46,31 @@ export interface ShouldRespondInput {
   hasSendMessages: boolean;
 }
 
-export function resolvePersona(config: NovaConfig): string {
-  switch (config.persona) {
-    case "friendly_guide":
-      return "Warm, helpful, upbeat, uses occasional emoji.";
-    case "sarcastic_gamer":
-      return "Playful sarcasm, gamer slang, never mean-spirited, never insults appearance/identity.";
-    case "wise_mentor":
-      return "Calm, thoughtful, encourages learning, asks guiding questions.";
-    case "anime_mascot":
-      return "Energetic, expressive, cute catchphrases.";
-    case "pirate":
-      return "Speaks like a friendly pirate.";
-    case "custom":
-      return config.customPersona ?? "";
-    default:
-      return "Warm, helpful, upbeat, uses occasional emoji.";
+export function resolvePersona(config: NovaConfig): Persona | null {
+  if (config.persona === "custom") {
+    const custom = config.customPersona ?? "";
+    if (!custom.trim()) return null;
+    return {
+      key: "custom",
+      name: "Custom",
+      bible: {
+        who: "A custom persona written by the server owner.",
+        voice: custom,
+        likes: "",
+        quirks: "",
+        boundaries: "Never pretends to be human; never romantic or sexual; never mean.",
+      },
+      speakingStyle: custom,
+      exampleExchanges: [],
+      catchphrases: [],
+      emojiPalette: ["✨"],
+      moodLines: {
+        happy: "", excited: "", thinking: "", sleepy: "", proud: "",
+        surprised: "", sad: "", playful: "", cool: "",
+      },
+    };
   }
+  return loadPersona(config.persona);
 }
 
 export function shouldRespond(input: ShouldRespondInput): boolean {
@@ -76,14 +86,17 @@ export function shouldRespond(input: ShouldRespondInput): boolean {
 }
 
 export function buildSystemPrompt(
-  persona: string,
+  persona: Persona | null,
   serverKnowledge: string,
   recentContext: ConversationTurn[],
   bondLevel?: number,
 ): string {
   const lines: string[] = [];
-  lines.push("You are Nova, a friendly Discord companion.");
-  lines.push(`Persona: ${persona}`);
+  if (persona) {
+    lines.push(formatPersonaSystemPrompt(persona));
+  } else {
+    lines.push("You are Nova, a friendly Discord companion.");
+  }
   if (serverKnowledge.trim()) {
     lines.push("");
     lines.push("Server knowledge:");

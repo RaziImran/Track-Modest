@@ -19,8 +19,16 @@ import {
 describe("nova service", () => {
   it("resolvePersona", () => {
     const cfg = (p: any) => ({ enabled: true, name: "Nova", persona: p, customPersona: "x", channels: [], serverKnowledge: "", proactive: false, dailyGuildLimit: 1, perUserDailyLimit: 1 });
-    expect(resolvePersona(cfg("friendly_guide"))).toContain("Warm");
-    expect(resolvePersona(cfg("custom"))).toBe("x");
+    const fg = resolvePersona(cfg("friendly_guide"));
+    expect(fg).not.toBeNull();
+    expect(fg!.key).toBe("friendly_guide");
+    expect(fg!.name).toBe("Friendly Guide");
+    const custom = resolvePersona(cfg("custom"));
+    expect(custom).not.toBeNull();
+    expect(custom!.key).toBe("custom");
+    expect(custom!.speakingStyle).toBe("x");
+    const unknown = resolvePersona(cfg("nonexistent"));
+    expect(unknown).toBeNull();
   });
   it("shouldRespond", () => {
     const cfg = { enabled: true, name: "Nova", persona: "friendly_guide" as const, customPersona: null, channels: ["c1"], serverKnowledge: "", proactive: false, dailyGuildLimit: 1, perUserDailyLimit: 1 };
@@ -28,8 +36,19 @@ describe("nova service", () => {
     expect(shouldRespond({ message: { authorId: "u", authorIsBot: true, channelId: "c1", content: "hi" }, botId: "b", config: cfg, repliedToBot: false, hasSendMessages: true })).toBe(false);
   });
   it("buildSystemPrompt", () => {
-    const p = buildSystemPrompt("Warm", "rules", [{ name: "A", userId: "1", text: "hi", ts: 1 }], 3);
-    expect(p).toContain("Warm");
+    const persona = {
+      key: "friendly_guide",
+      name: "Test Nova",
+      bible: { who: "test who", voice: "test voice", likes: "", quirks: "", boundaries: "" },
+      speakingStyle: "test style",
+      exampleExchanges: [],
+      catchphrases: ["test catchphrase"],
+      emojiPalette: ["✨"],
+      moodLines: { happy: "", excited: "", thinking: "", sleepy: "", proud: "", surprised: "", sad: "", playful: "", cool: "" },
+    };
+    const p = buildSystemPrompt(persona, "rules", [{ name: "A", userId: "1", text: "hi", ts: 1 }], 3);
+    expect(p).toContain("test voice");
+    expect(p).toContain("test catchphrase");
     expect(p).toContain("rules");
     expect(p).toContain("bond level 3");
   });

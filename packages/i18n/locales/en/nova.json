@@ -4,7 +4,15 @@
     "notEnabled": "Nova isn't enabled in this server yet. An admin can enable Nova with `/nova channels`."
   },
   "persona": {
-    "set": "Nova's persona is now {persona}."
+    "set": "Nova's persona is now {persona}.",
+    "names": {
+      "friendly_guide": "Friendly Guide",
+      "sarcastic_gamer": "Sarcastic Gamer",
+      "wise_mentor": "Wise Mentor",
+      "anime_mascot": "Anime Mascot",
+      "pirate": "Pirate",
+      "custom": "Custom"
+    }
   },
   "channels": {
     "set": "Nova channels set: {count} channel(s)."
