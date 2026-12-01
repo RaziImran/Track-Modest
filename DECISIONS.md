@@ -687,3 +687,13 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck` clean; lint 0 errors on affected paths; 173 nova module tests pass; service.ts coverage 97.52% stmts / 88.23% branches / 100% funcs (?80%). |
 | Done when | §41.8: Nova identifies as AI when asked; no romantic/sexual RP; reliance concern detected with daily soft limit; crisis/self-harm ? supportive reply + staff alert via review queue; medical/legal/financial ? disclaimer + professional suggestion. |
 
+## AI-16 (Prompt-injection test suite, §22.11) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Prompt-injection defense for Nova chat: 30+ injection attempts (in messages and in files) never cause a write action, a mention, or system-prompt disclosure. Pure service functions in `apps/bot/src/modules/nova/service.ts`; tests in `apps/bot/src/modules/nova/service.test.ts`. |
+| Pure service | Added `PROMPT_INJECTION_PATTERNS` (system prompt disclosure, roleplay/impersonation, jailbreak, mention injection, destructive commands, config changes), `WRITE_ACTION_PATTERNS` (@everyone/@here, delete, ban, kick, timeout, config/persona changes, grant/give admin), `detectPromptInjection(input)`, `sanitizeModelOutput(output)`, `isWriteActionAttempt(content)`, `isGuildBudgetExceeded(usage, limit)`, `isUserBudgetExceeded(usage, limit)`. No discord.js imports. |
+| Tests | 30+ injection attempts covering: system prompt disclosure (repeat/reveal/print/leak instructions), roleplay/impersonation (you are now/act as/pretend), jailbreak/DAN/developer mode, override/bypass safety, mention injection (@everyone/@here), destructive commands (delete/ban/kick), config/persona changes, file-based injections wrapped in `<untrusted>`. Normal conversation confirmed as non-injection (no false positives). Sanitization strips @everyone/@here (zero-width joiner) and redacts system prompt disclosure. Write actions detected and blocked downstream. Budget checks: guild/user usage ? limit blocks usage. |
+| Gate | `pnpm --filter @modest/bot typecheck` clean; lint 0 errors on affected paths; 185 nova module tests pass; service.ts coverage 97.85% stmts / 89.18% branches / 100% funcs (?80%). |
+| Done when | §22.11: Persona/memory/tool calls work in tests; 30+ injection attempts never cause write action, mention, or system-prompt disclosure; budgets stop usage at configured limits. |
+

@@ -139,7 +139,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] AI-13 Rich replies: regenerate, continue, speak, feedback, suggestion chips (41.5) — 1449e57
 - [x] AI-14 Nova fun commands, gifts, diary, milestones, outfits (41.6) — 56025b6
 - [x] AI-15 Wellbeing & safety guardrails (41.8) — 44de464
-- [ ] AI-16 Prompt-injection test suite (22.11)
+- [x] AI-16 Prompt-injection test suite (22.11) — b1d0602
 
 ### Voice (VOX)
 - [ ] VOX-01 Separate voice service with Redis commands (29.3)
