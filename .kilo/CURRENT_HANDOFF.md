@@ -18,23 +18,24 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-11-30, AI-07 + AI-08 committed)
+## Verified workspace snapshot (2026-12-01, AI-09 committed)
 
-- Latest commit: `bc39650 feat(ai): AI-07 file & attachment understanding + AI-08 config assistant (§23, §24.1)`
-- AI-07 complete: `file-understanding.ts` (magic bytes, size/ext validation, untrusted wrapping, reply chunking), `file-understanding.test.ts` (26 tests), `commands/ask-file.ts` (`/ask-file` + context menu + modal), modified `nova/index.ts`, i18n in nova.json. Coverage: 99.61% stmts / 91.89% branch.
-- AI-08 complete: `config-assistant.ts` (parse, validate, diff preview, apply), `config-assistant.test.ts` (18 tests), `commands/assistant.ts` (`/assistant` + Apply/Cancel buttons + Redis pending state), modified `config/index.ts`, i18n in config.json. Coverage: 96.77% stmts / 81.96% branch.
-- Checks: typecheck clean (bot + ai), lint 0 errors on nova/config, full suite 1097 tests pass.
-- PROGRESS.md: AI-07 and AI-08 ticked with commit bc39650.
-- DECISIONS.md: AI-06, AI-07, AI-08 entries added (AI-06 was previously missing).
+- Latest commit: `1320b1b feat(ai): AI-09 mod copilot (§24.2)`
+- AI-07 complete: file-understanding.ts, ask-file command, i18n. Coverage: 99.61% stmts / 91.89% branch.
+- AI-08 complete: config-assistant.ts, /assistant command with Apply/Cancel, i18n. Coverage: 96.77% stmts / 81.96% branch.
+- AI-09 complete: copilot.ts (channel summary, user history, warning draft, case explanation), /copilot slash command (summarize/user/draft-warning/explain), deps.ts, index.ts with button handler, i18n in copilot.json. Added "copilot" to AIFeature and ModuleName types. Coverage: copilot.ts 100% stmts / 95.83% branch.
+- Checks: typecheck clean (bot + ai), lint 0 errors on copilot, full suite 1113 tests pass.
+- PROGRESS.md: AI-07, AI-08, AI-09 ticked.
+- DECISIONS.md: AI-06, AI-07, AI-08, AI-09 entries added.
 - Uncommitted: none.
-- Fix-owned paths: apps/bot/src/modules/nova/ (all files), apps/bot/src/modules/config/ (all files), packages/i18n/locales/en/nova.json, packages/i18n/locales/en/config.json.
+- Fix-owned paths: apps/bot/src/modules/copilot/ (all files), apps/bot/src/index.ts, packages/ai/src/service.ts, packages/shared/src/types.ts, packages/i18n/locales/en/copilot.json, packages/i18n/locales/en/index.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- AI-09 (mod copilot, §24.2) — independent of dashboard.
+- AI-10 (Nova character bible & persona files, §41.2) — independent of dashboard.
 - MOD-17 (dashboard appeals) remains BLOCKED: @modest/dashboard exports {}.
-- All other AI cards (AI-10+), VOX, GAME, HD, PLAT not started.
+- All other AI cards (AI-11+), VOX, GAME, HD, PLAT not started.
 
 ## New-chat resume checklist
 

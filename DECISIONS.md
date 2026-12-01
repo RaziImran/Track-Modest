@@ -600,3 +600,19 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green. |
 | Done when | §24.1: /assistant parses natural-language config changes, validates, previews diff, applies on confirmation. |
 
+## AI-09 (Mod copilot, §24.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Mod copilot AI assistant: `/copilot summarize channel period` (summarise last N messages, max 300, within 24h), `/copilot user user` (moderation history: cases, notes, reports, automod hits), `/copilot draft-warning user reason` (polite warning DM draft), `/copilot explain case` (plain-language case explanation for appeals). Pure service `copilot.ts` with no discord.js imports. Output ephemeral to the moderator. |
+| Pure service | `copilot.ts` exports: `buildChannelSummaryPrompt`, `buildUserSummaryPrompt`, `buildWarningDraftPrompt`, `buildCaseExplainPrompt`, `formatChannelSummary`, `formatUserSummary`, `formatWarningDraft`, `formatCaseExplanation`, plus constants `MAX_SUMMARY_MESSAGES` (300) and `SUMMARY_WINDOW_MS` (24h). 16 tests, copilot.ts coverage: 100% stmts / 95.83% branch. |
+| Channel summary gate | §24.2: channel summaries send message content to AI ? only available if guild owner enabled `copilot.channelSummaries` (GuildConfig.overrides boolean). Checked via `prisma.guildConfig.overrides["copilot.channelSummaries"] === true` before fetching messages. |
+| Message fetching | Discord.js `channel.messages.fetch({ limit: MAX_SUMMARY_MESSAGES })`, filtered to messages within `SUMMARY_WINDOW_MS` (24h) and non-bot authors. |
+| User summary data | Queries `prisma.case`, `prisma.modNote`, `prisma.report`, and `prisma.automodHit` for the target user in the guild, limited to 50/20/20/20 respectively. |
+| AIFeature | Added `"copilot"` to `AIFeature` union in `packages/ai/src/service.ts` so `generate()` accepts it as a feature. Used feature `"copilot"` with model `"fast"`. |
+| ModuleName | Added `"copilot"` to `ModuleName` type in `packages/shared/src/types.ts`. |
+| i18n | `copilot:*` namespace in `packages/i18n/locales/en/copilot.json` (error.notInServer, error.channelSummariesDisabled, error.notTextChannel, error.fetchFailed, error.aiFailed, summarize.noMessages, draft-warning.copyButton, explain.caseNotFound). Registered in `packages/i18n/locales/en/index.json`. |
+| Discord glue | `commands/copilot.ts` (`/copilot` slash command with 4 subcommands, ModerateMembers default permission, moderator staff level, ephemeral defer); `index.ts` registers command + `copilot:draft-warning:copy:<userId>` button handler; `apps/bot/src/index.ts` imports `./modules/copilot/index.js`. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
+| Done when | §24.2: /copilot summarize/user/draft-warning/explain all wired; channel summaries gated by copilot.channelSummaries; output ephemeral; pure service unit-tested at ?80% coverage. |
+
