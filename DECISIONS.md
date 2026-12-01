@@ -653,3 +653,15 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/shared typecheck && lint && test` green. 1128 bot tests + 194 shared tests pass. |
 | Done when | §41.4: /nova hub panel shows portrait, bond level, streak, and action buttons; panel built with shared UI helpers; pure service unit-tested. |
 
+## AI-13 (Nova rich replies, §41.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Nova chat replies rendered as Components V2 containers with portrait thumbnail, regenerate/continue/speak/feedback buttons, and suggestion chips (up to 3 from response schema). |
+| Pure service | `apps/bot/src/modules/nova/service.ts`: `buildRichReply(reply, portraitUrl, suggestions, sourceMessageId): RichReply` builds raw Components V2 JSON (container type 17, section with text display + thumbnail accessory, separator, action rows with buttons). `feedbackKey(messageId)` namespaced Redis key. No discord.js imports. |
+| Components V2 | Raw type constants used (17=CONTAINER, 9=SECTION, 10=TEXT_DISPLAY, 11=THUMBNAIL, 14=SEPARATOR, 1=ACTION_ROW, 2=BUTTON). Message sent with ComponentsV2 flag (32768). Button limit: 5 per action row respected. |
+| Wiring | `index.ts` MessageCreate handler sends `buildRichReply()` output instead of plain text. Interaction handler for `nova:rich:*` customIds handles regenerate (re-generates via generate()), continue, speak (placeholder), feedback (stored in Redis with 24h TTL), and chip selection. |
+| i18n | No new keys needed for AI-13 (button labels use emojis directly). |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green. 1135 bot tests pass. |
+| Done when | §41.5: Nova replies use Components V2 container with portrait; regenerate/continue/speak/feedback buttons present; suggestion chips from response schema work; pure service unit-tested. |
+
