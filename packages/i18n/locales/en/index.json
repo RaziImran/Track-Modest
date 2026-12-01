@@ -15,6 +15,7 @@ import profile from "./profile.json" with { type: "json" };
 import ai from "./ai.json" with { type: "json" };
 import nova from "./nova.json" with { type: "json" };
 import copilot from "./copilot.json" with { type: "json" };
+import appeals from "./appeals.json" with { type: "json" };
 
 export default {
   logging,
@@ -34,4 +35,5 @@ export default {
   ai,
   nova,
   copilot,
+  appeals,
 };

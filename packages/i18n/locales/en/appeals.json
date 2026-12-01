@@ -1,0 +1,44 @@
+{
+  "appeals": {
+    "form": {
+      "title": "Appeal a Ban",
+      "subtitle": "Server: {guildId}",
+      "noBans": "No ban cases found for your account in this server.",
+      "banCases": "Your ban cases",
+      "formLabel": "Appeal form",
+      "help": "Answer the questions below. Your responses will be reviewed by server staff.",
+      "submit": "Submit Appeal",
+      "submitting": "Submitting…",
+      "error": "Failed to submit appeal: {message}",
+      "success": "Appeal submitted successfully."
+    },
+    "decision": {
+      "approved": "Appeal #{id} approved.",
+      "denied": "Appeal #{id} denied.",
+      "discussed": "Appeal #{id} marked for discussion.",
+      "failed": "Failed to process decision: {message}"
+    },
+    "rules": {
+      "onePerCase": "An appeal already exists for this case.",
+      "maxAppeals": "Maximum {max} appeals per user per guild reached.",
+      "cooldown": "You must wait {days} day(s) after the ban before appealing."
+    },
+    "dm": {
+      "approved": {
+        "title": "Your appeal has been approved",
+        "body": "Your appeal for case #{case} in {guild} has been approved. You have been unbanned."
+      },
+      "denied": {
+        "title": "Your appeal has been denied",
+        "body": "Your appeal for case #{case} in {guild} has been denied. {note}"
+      }
+    },
+    "moderation": {
+      "appeals": "Appeals Review",
+      "pending": "No pending appeals.",
+      "approve": "Approve (unban)",
+      "deny": "Deny",
+      "discuss": "Discuss"
+    }
+  }
+}
