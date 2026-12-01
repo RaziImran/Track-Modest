@@ -137,7 +137,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] AI-11 Nova portraits & moods (41.3) — 6ce7d99
 - [x] AI-12 Nova Hub (41.4) — a944e80
 - [x] AI-13 Rich replies: regenerate, continue, speak, feedback, suggestion chips (41.5) — 1449e57
-- [ ] AI-14 Nova fun commands, gifts, diary, milestones, outfits (41.6)
+- [x] AI-14 Nova fun commands, gifts, diary, milestones, outfits (41.6) — 56025b6
 - [ ] AI-15 Wellbeing & safety guardrails (41.8)
 - [ ] AI-16 Prompt-injection test suite (22.11)
 

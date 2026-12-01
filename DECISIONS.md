@@ -665,3 +665,14 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green. 1135 bot tests pass. |
 | Done when | §41.5: Nova replies use Components V2 container with portrait; regenerate/continue/speak/feedback buttons present; suggestion chips from response schema work; pure service unit-tested. |
 
+## AI-14 (Nova interaction features, §41.6) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Nova fun commands, gifts, diary button, milestones, outfits, daily check-in. Pure service functions in `apps/bot/src/modules/nova/service.ts`; discord.js glue in `apps/bot/src/modules/nova/commands/nova.ts` and `index.ts`. |
+| Pure service | Added `canGiveGift(giftsToday)`, `processGift(item)`, `isMilestoneLevel(level)`, `getMilestoneReward(level)`, `getOutfitOptions()`, `getOutfitById(id)`, `buildDailyCheckIn(userName, memories, quests)`, and fun-command prompt builders (`buildRiddlePrompt`, `buildFortunePrompt`, `buildRatePrompt`, `buildStoryPrompt`, `buildWouldYouRatherPrompt`, `buildTwentyQuestionsPrompt`, `buildRoastPrompt`). Milestone levels 3/5/7/9 with badge rewards. Outfits: default, winter wrap, gold star. Roast prompt explicitly forbids appearance/identity/religion/politics/health references. No discord.js imports. |
+| Wiring | `/nova riddle|fortune|rate|story|would-you-rather|20q|roast` call `generate()` with the respective prompt builder and render via `t("nova:fun.*")`. `/nova gift <item>` checks Redis daily key `nova:gifts:<guild>:<user>:<date>` (max 3/day), calls `processGift`, awards bond XP via `gamificationRepository.addBondXp`. `/nova outfits` lists available outfits. MessageCreate handler sends daily check-in greeting once per user per day (Redis 24h TTL key `nova:daily:<guild>:<user>:<date>`), memory-aware and quest-aware. |
+| i18n | `nova:fun.*`, `nova:gift.*`, `nova:daily.*`, `nova:milestone.*`, `nova:outfit.*` keys added to `packages/i18n/locales/en/nova.json`. |
+| Gate | `pnpm --filter @modest/bot typecheck` clean; lint 0 errors on affected paths; 154 nova module tests pass; service.ts coverage 96.81% stmts / 85.84% branches / 100% funcs (?80%). |
+| Done when | §41.6: fun commands/gifts/milestones/outfits/daily check-in work end-to-end; pure service unit-tested; coverage ?80%. |
+
