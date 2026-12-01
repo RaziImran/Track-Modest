@@ -18,22 +18,23 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, AI-16 committed)
+## Verified workspace snapshot (2026-12-01, PLAT-01 committed)
 
-- Latest commit: `b1d0602 feat(ai): AI-16 Nova prompt-injection test suite (§22.11)`
-- AI-16 complete: pure service prompt-injection defense (detectPromptInjection, sanitizeModelOutput, isWriteActionAttempt) + budget checks (isGuildBudgetExceeded, isUserBudgetExceeded). 30+ injection attempts tested (system prompt disclosure, roleplay/jailbreak, mention injection, destructive commands, config changes, file-based <untrusted>). Normal conversation confirmed non-injection. Sanitization strips @everyone/@here and redacts system prompt disclosure.
-- Checks: typecheck clean (bot), lint 0 errors on affected paths, 185 nova module tests pass, service.ts coverage 97.85% stmts / 89.18% branches / 100% funcs (≥80%).
-- PROGRESS.md: AI-10–AI-16 ALL ticked with commit hashes — ALL AI cards complete.
-- DECISIONS.md: AI-10–AI-16 entries added (encoding fixed: `≥` instead of `?`).
-- Uncommitted: none.
-- Fix-owned paths: apps/bot/src/modules/nova/service.ts, apps/bot/src/modules/nova/service.test.ts, apps/bot/src/modules/nova/commands/nova.ts, apps/bot/src/modules/nova/index.ts, packages/i18n/locales/en/nova.json.
+- Latest commit: `52d573b feat(dashboard): PLAT-01 dashboard auth & permission checks (§32.1)`
+- PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider, sign-in page, guild listing with permission filtering, server-side permission re-checks on API routes, Redis-cached guild permissions (60s TTL). Pure guild logic in apps/dashboard/src/lib/guilds.ts with 8 unit tests (100% coverage).
+- Checks: typecheck clean (all 13 packages), lint 0 errors on affected paths, dashboard tests 8/8 pass.
+- PROGRESS.md: PLAT-01 ticked with commit hash `52d573b`. AI-10–AI-16 ALL ticked — ALL AI cards complete.
+- DECISIONS.md: PLAT-01 entry added; MOD-17 updated from BLOCKED to UNBLOCKED by PLAT-01.
+- Uncommitted: none (DECISIONS.md and PROGRESS.md updates pending docs commit).
+- Fix-owned paths: apps/dashboard/package.json, apps/dashboard/tsconfig.json, apps/dashboard/next.config.ts, apps/dashboard/src/app/**/*, apps/dashboard/src/middleware.ts, apps/dashboard/src/lib/auth.ts, apps/dashboard/src/lib/guilds.ts, apps/dashboard/src/lib/guilds.test.ts.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
 - ALL AI cards (AI-10–AI-16) complete.
-- MOD-17 (dashboard appeals) remains BLOCKED: @modest/dashboard exports {}.
-- VOX, GAME, HD, PLAT not started.
+- PLAT-01 complete — unblocks MOD-17 (dashboard appeals) and PLAT-02 (all dashboard pages).
+- PLAT-02 (all dashboard pages), MOD-17 (dashboard appeals) ready to start.
+- VOX, GAME, HD not started.
 
 ## New-chat resume checklist
 

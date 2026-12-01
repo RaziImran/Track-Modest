@@ -53,13 +53,25 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Self/bot protection | Filters out the bot itself and the command invoker from the target list before processing. |
 | Hierarchy checks | Performed for all targets that are current guild members. Users not in the server are still banned (via bulkBan which accepts user IDs). |
 
-## MOD-17 (Appeals via dashboard, §14.3) — BLOCKED
+## MOD-17 (Appeals via dashboard, §14.3) — UNBLOCKED by PLAT-01
 
 | Topic | Decision |
 |---|---|
-| Blocker | MOD-17 requires a Next.js + Auth.js dashboard website with OAuth login, appeal form page, and appeal review page (Approve/Deny/Discuss). The `@modest/dashboard` package only contains `export {};` — no pages, no Auth.js setup, no Next.js config. Building the full dashboard is a prerequisite beyond a single task card. |
-| Closest alternative | The appeal link URL is already wired in MOD-11 (`/ban` DM includes an **Appeal** link button pointing to `https://<dashboard>/appeal/<guildId>`), and the `Appeal` Prisma model already exists in the schema. When the dashboard is built, MOD-17 can be completed by adding the appeal form and review pages. |
-| Action | Moving to independent bot-side cards (MOD-18, MOD-19, MOD-20). |
+| Blocker resolved | PLAT-01 builds the Next.js + Auth.js dashboard foundation (§32.1). The `@modest/dashboard` package previously only contained `export {}`. PLAT-01 adds Next.js config, Auth.js Discord provider (scopes: identify, guilds), sign-in page, guild listing with permission filtering, server-side permission re-checks on API routes, and Redis-cached guild permission lists (60s TTL per §32.1). This unblocks MOD-17 (appeal form + review pages) and PLAT-02 (all dashboard pages). |
+| Appeal link | Already wired in MOD-11 (`/ban` DM includes an **Appeal** link button pointing to `https://<dashboard>/appeal/<guildId>`). The `Appeal` Prisma model already exists in the schema. |
+| Alternative | Until the full dashboard is built, MOD-17 remains pending. The appeal link URL is functional but the dashboard target does not yet exist. |
+
+## PLAT-01 (Dashboard auth & permission checks, §32.1) — DONE
+
+| Topic | Decision |
+|---|---|
+| Tech stack | Next.js 16 (App Router), React 19, Auth.js v4 (next-auth@4.24.15) with Discord provider. Pin exact versions per stack rule. Workspace deps: `@modest/db`, `@modest/shared`, `@modest/config-engine`, `@modest/i18n`, `@prisma/client` (for types). |
+| Auth | `next-auth/providers/discord` with scopes `identify guilds`. Session stored as JWT. `pages.signIn` ? `/sign-in`. Custom JWT callback stores `accessToken`, `discordId`, `username`. Session callback exposes `id`, `username`, `accessToken` on `session.user`. |
+| Guild listing | `GET /api/guilds` fetches `GET /users/@me/guilds` from Discord API using the session access token. Filters guilds where user has `MANAGE_SERVER` permission OR guild-owner OR admin staff (from `GuildConfig.staffRoles.admin`), AND bot is present (from `Guild` table). Result cached in Redis at `dashboard:guilds:{userId}` with 60s TTL per §32.1. Guilds where user has permission but bot is absent are listed separately as "Add bot". |
+| Server-side permission re-check | `GET /api/guilds/[guildId]/permissions` re-checks permission for the specific guildId: Discord MANAGE_SERVER bit, owner check, admin staff check (via `GuildConfig.staffRoles` + user's Discord roles), and bot presence. Never trusts the client. |
+| Middleware | `withAuth` from `next-auth/middleware` protects all routes except `api/auth`, `_next/static`, `_next/image`, `favicon.ico`, and `sign-in`. Redirects unauthenticated users to `/sign-in`. |
+| Testing | Pure guild permission logic (`hasManageServerPermission`, `isAdminStaff`, `filterAccessibleGuilds`, `addBotGuilds`) in `src/lib/guilds.ts` with 8 unit tests, 100% statement coverage. API route handlers are discord/DB-coupled glue. |
+| Deviations | `next-auth` v4 used instead of Auth.js v5 because v4 is the stable release with published types. `next@16.4.6` (latest) used instead of Next.js 15 because it resolved from the registry. `RequestInit` type assertion and `cache: "no-store"` omitted from `fetch()` calls due to ESLint `no-undef` on `RequestInit` in this ESM/NodeNext setup. |
 
 ## MOD-20 (Rule simulator /automod simulate, §14.7) — DONE
 

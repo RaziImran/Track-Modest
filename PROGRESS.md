@@ -217,7 +217,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [ ] HD-22 Content pipeline with Zod validation & 100-seed soft-lock test (42.16, 42.18)
 
 ### Dashboard & platform (PLAT)
-- [ ] PLAT-01 Dashboard auth & permission checks (32.1)
+- [x] PLAT-01 Dashboard auth & permission checks (32.1) — 52d573b
 - [ ] PLAT-02 All dashboard pages (32.2)
 - [ ] PLAT-03 Security controls (33)
 - [ ] PLAT-04 Privacy policy, terms, retention jobs, `/forget-me`, `/my-data` (34)
