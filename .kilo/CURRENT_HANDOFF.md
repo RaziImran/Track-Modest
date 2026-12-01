@@ -18,28 +18,30 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, PLAT-05 committed)
+## Verified workspace snapshot (2026-12-01, PLAT-06 & PLAT-08 committed)
 
-- Latest commit: `7fc96d7 feat(platform): PLAT-05 deployment, monitoring, backups (§36)`
-- PLAT-05 complete: Docker Compose (Postgres 16 + Redis 7) with Caddy reverse proxy; Dockerfiles for bot/dashboard/game-server/voice/worker; GitHub Actions CI workflow; health endpoints (bot /healthz, dashboard /api/healthz, worker /healthz); prom-client metrics on bot index. Commit `7fc96d7`.
-- PLAT-07 complete: premium tier foundation committed `791f3cc` + `1ddee73` (PROGRESS.md now ticked).
-- PLAT-04 complete: `/forget-me`, `/my-data`, retention jobs, privacy/terms pages. Commit `eb020a8`.
+- Latest commit: `da1fac3 feat(ui): PLAT-08 accessibility & reduced motion (§39.9)`
+- PLAT-06 complete: ShardingManager entry point (apps/bot/src/sharding.ts) with resolveShardCount + SHARD_COUNT env; audit confirms no module-level cross-guild in-memory state, cross-guild data via Redis/DB, worker REST-only. Commit `57cfba9`.
+- PLAT-08 complete: Per-user ui.reducedMotion setting + resolver; tone icons on panel titles (colour never alone); image alt-text; emoji-only button fallback labels; i18n in packages/i18n/locales/en/ui.json. Commit `da1fac3`.
+- PLAT-05 complete: Docker, CI, health endpoints, metrics. Commit `7fc96d7`.
+- PLAT-07 complete: premium tier foundation. Commit `791f3cc` + `1ddee73`.
+- PLAT-04 complete: /forget-me, /my-data, retention jobs, privacy/terms pages. Commit `eb020a8`.
 - PLAT-03 complete: SSRF protection, Discord CDN-only validation, rate limiting, Zod validation, security headers. Commit `65a6954`.
 - PLAT-02 complete: 13 guild settings pages + layout + permissions util. Commit `18bb372`.
 - PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider. Commit `52d573b`.
 - MOD-17 complete: Dashboard appeals. Commit `8d2c98a`.
-- Checks: typecheck clean (bot, dashboard, worker, shared), lint clean (warnings only), all tests pass (bot 1206/1206, dashboard 37/37, worker 18/18, shared all pass).
-- PROGRESS.md: PLAT-01–PLAT-05, PLAT-07 ticked; PLAT-06, PLAT-08 unticked.
-- DECISIONS.md: PLAT-01–PLAT-05 entries added; PLAT-05 entry added.
-- Uncommitted: none — PROGRESS.md, DECISIONS.md updated but not yet committed.
-- Fix-owned paths: apps/dashboard/src/app/api/healthz/route.ts, apps/worker/src/core/health.ts, apps/bot/src/core/health.ts, apps/bot/src/core/metrics.ts, apps/bot/src/index.ts, apps/worker/src/index.ts, docker/docker-compose.dev.yml, docker/docker-compose.yml, docker/Caddyfile, 5 Dockerfiles, .github/workflows/ci.yml.
+- Checks: typecheck clean (bot, dashboard, worker, shared), lint clean (warnings only), all tests pass (bot 1209/1209, shared 248/248, dashboard 37/37, worker 18/18).
+- PROGRESS.md: PLAT-01 through PLAT-08 ALL ticked.
+- DECISIONS.md: PLAT-01 through PLAT-08 entries added.
+- Uncommitted: PROGRESS.md, DECISIONS.md, CURRENT_HANDOFF.md tracking updates pending commit.
+- Fix-owned paths: apps/bot/src/sharding.ts, apps/bot/src/sharding.test.ts, apps/bot/package.json, packages/shared/src/types.ts, packages/shared/src/ui/{panels.ts,index.ts,accessibility.ts,accessibility.test.ts,panels.test.ts}, packages/i18n/locales/en/ui.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- PLAT-06 Sharding readiness (§36.5) — ready now (platform lane, any time)
-- PLAT-08 Accessibility & reduced motion (§39.9) — ready now (platform lane, any time)
-- VOX, GAME, HD not started (need Phase 5/4/6 prerequisites)
+- All PLAT cards (PLAT-01 through PLAT-08) are now complete/ticked.
+- Remaining unticked: VOX-01–11, GAME-01–24, HD-01–22, plus PLAT-06/PLAT-08 now ticked.
+- VOX, GAME, HD need Phase 5/4/6 prerequisites (not yet started).
 
 ## New-chat resume checklist
 

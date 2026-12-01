@@ -111,6 +111,26 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Deviations | `next/server` import replaced with `next/dist/server/web/spec-extension/response.js` in dashboard healthz route (Next.js App Router RouteHandler constraint); `process.env.REDIS_URL` ? `process.env["REDIS_URL"]` due to `noUncheckedIndexedAccess`; Worker `setHealthClients` signature dropped prisma param (uses `@modest/db` singleton directly) |
 | Commit | `7fc96d7` |
 
+## PLAT-06 (Sharding readiness, §36.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | discord.js ShardingManager entry point; code already shard-safe (no module-level cross-guild in-memory state; cross-guild data via Redis/DB; worker REST-only) |
+| Implementation | `apps/bot/src/sharding.ts` (resolveShardCount, createShardingManager, SHARD_COUNT env override, default auto); `apps/bot/src/sharding.test.ts` (3 tests); `apps/bot/package.json` ("shard" script) |
+| Audit | No module-level Maps/Sets holding cross-guild state found; tempvoice presence is per-guild on its shard; config cache, staff levels, ban network, global counters all use Redis/DB |
+| Deviations | Shard count defaults to "auto" (discord.js auto-shards based on guild count) rather than a fixed number; SHARD_COUNT env can override |
+| Commit | `57cfba9` |
+
+## PLAT-08 (Accessibility & reduced motion, §39.9) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Per-user ui.reducedMotion setting; colour never the only cue (tone icons); image alt-text; emoji-only button text labels |
+| Implementation | `packages/shared/src/types.ts` (UserPreferenceKey, UserUiPreferences); `packages/shared/src/ui/accessibility.ts` (pure: resolveUserPreference, resolveReducedMotion, toneIcon, withToneIcon, resolveAltText, ensureButtonLabel); `packages/shared/src/ui/panels.ts` (imageUrl/altText, PANEL_COLOR_TONES, tone-prefixed titles, fallback button labels); `packages/shared/src/ui/index.ts` (exports); `packages/i18n/locales/en/ui.json` (new i18n file) |
+| Tests | accessibility.test.ts (21 tests, 100% statements/lines/funcs, 95.65% branch); panels.test.ts (+4 tests); coverage ?80% on all modified pure files |
+| Deviations | `/settings` category registration NOT done — ui.reducedMotion is per-user, not guild-scoped; the existing guild settings schema uses exhaustive Record maps that would break. Resolver is ready; persistence (UserGlobal.reducedMotion) deferred to a future per-user preferences card. |
+| Commit | `da1fac3` |
+
 ## MOD-20 (Rule simulator /automod simulate, §14.7) — DONE
 
 | Topic | Decision |

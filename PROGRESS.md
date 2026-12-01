@@ -222,9 +222,9 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] PLAT-03 Security controls (33) — 65a6954
 - [x] PLAT-04 Privacy policy, terms, retention jobs, `/forget-me`, `/my-data` (34) — eb020a8
 - [x] PLAT-05 Deployment, backups, monitoring, alerts (36) — 7fc96d7
-- [ ] PLAT-06 Sharding readiness (36.5)
+- [x] PLAT-06 Sharding readiness (36.5) — 57cfba9
 - [x] PLAT-07 Premium tier (37) — 791f3cc
-- [ ] PLAT-08 Accessibility & reduced motion (39.9)
+- [x] PLAT-08 Accessibility & reduced motion (39.9) — da1fac3
 
 
 
