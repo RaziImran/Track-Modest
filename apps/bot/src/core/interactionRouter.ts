@@ -3,6 +3,7 @@ import { getCommand, clearCommands } from "./commandRegistry.js";
 import { loadConfig } from "./middleware/loadConfig.js";
 import { isModuleEnabled, moduleDisabledMessage } from "./middleware/moduleEnabled.js";
 import { translate } from "@modest/i18n";
+import { createConfirm } from "./confirm.js";
 
 export interface RouterOptions {
   onError: (err: unknown, interaction: unknown) => void;
@@ -35,7 +36,11 @@ export function createInteractionRouter(options: RouterOptions) {
         t: translate,
         success: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
         error: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
-        confirm: async () => false,
+        confirm: async (message: string) =>
+          createConfirm(interaction as never, message, {
+            onConfirm: () => {},
+            onCancel: () => {},
+          }),
       } as never);
     } catch (err) {
       options.onError(err, interaction);
@@ -68,7 +73,11 @@ export function createInteractionRouter(options: RouterOptions) {
         t: translate,
         success: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
         error: async (msg: string) => await interaction.reply({ content: msg, ephemeral: true }),
-        confirm: async () => false,
+        confirm: async (message: string) =>
+          createConfirm(interaction as never, message, {
+            onConfirm: () => {},
+            onCancel: () => {},
+          }),
       } as never);
     } catch (err) {
       options.onError(err, interaction);

@@ -1,0 +1,24 @@
+{
+  "privacy": {
+    "noGuild": "This command must be run in a server.",
+    "forget": {
+      "prompt": "This will permanently delete your Track Modest data across all servers: reputation, XP, levels, coins, inventory, companion memory, quests, and game saves. Moderation cases and shared ban-list entries are kept for server safety and can be requested separately via support. This cannot be undone. Continue?",
+      "confirmLabel": "Delete my data",
+      "cancelLabel": "Cancel",
+      "cancelled": "No data was deleted.",
+      "deleted": "Your Track Modest data has been deleted. A confirmation was sent to your DMs.",
+      "deletedSummary": "Removed {total} record(s). Moderation cases and ban-list entries were kept for server safety.",
+      "dmSuccess": "Your Track Modest data has been deleted across all servers. Moderation cases and shared ban-list entries are retained for server safety; contact support to request those.",
+      "dmFailed": "Your data was deleted, but I couldn't send you a DM (your DMs may be closed).",
+      "error": "Something went wrong while deleting your data. Please try again later."
+    },
+    "myData": {
+      "noGuild": "This command must be run in a server.",
+      "rateLimited": "You can export your data once every 7 days. Your next export is available on {date}.",
+      "dmSuccess": "Here is your Track Modest data export (JSON).",
+      "dmFailed": "I couldn't send you a DM (your DMs may be closed). Please enable DMs and try again.",
+      "done": "Your data export has been sent to your DMs.",
+      "error": "Something went wrong while building your export. Please try again later."
+    }
+  }
+}
