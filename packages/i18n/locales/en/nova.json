@@ -73,5 +73,19 @@
     "modalTitle": "Ask Nova about this file",
     "questionLabel": "What would you like to ask?",
     "questionPlaceholder": "e.g. Summarise this, what's wrong with my code?, translate this image"
+  },
+  "hub": {
+    "title": "Nova  💜 Bond Lv {level} · 🔥 {streak} days",
+    "greeting": "Welcome to your Nova hub.",
+    "buttons": {
+      "chat": "Chat",
+      "play": "Play with Nova",
+      "quests": "Quests",
+      "gift": "Give a gift",
+      "memories": "What Nova remembers",
+      "outfits": "Outfits",
+      "diary": "Nova's Diary",
+      "persona": "Persona"
+    }
   }
 }

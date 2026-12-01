@@ -1,6 +1,7 @@
 import { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, ButtonInteraction } from "discord.js";
 import { localizationsFor } from "@modest/i18n";
 import type { BotCommand, CommandContext } from "@modest/shared";
+import { buildPanel } from "@modest/shared";
 import { prisma } from "@modest/db";
 import { novaRepository } from "../deps.js";
 import { gamificationRepository } from "../gamificationRepository.js";
@@ -10,6 +11,7 @@ import {
   QUEST_TEMPLATES,
 } from "../gamification.js";
 import { type MemoryFact } from "../service.js";
+import { buildNovaHubData, type Mood } from "../service.js";
 
 export const novaCommand: BotCommand = {
   data: (() => {
@@ -29,7 +31,8 @@ export const novaCommand: BotCommand = {
       .addSubcommand((s: any) => s.setName("memory").setDescription("View and manage your Nova memories"))
       .addSubcommand((s: any) => s.setName("forget").setDescription("Clear all your Nova memories"))
       .addSubcommand((s: any) => s.setName("bond").setDescription("View your Nova bond level, XP, and streak"))
-      .addSubcommand((s: any) => s.setName("quests").setDescription("View your daily Nova quests and progress"));
+      .addSubcommand((s: any) => s.setName("quests").setDescription("View your daily Nova quests and progress"))
+      .addSubcommand((s: any) => s.setName("hub").setDescription("View your Nova hub panel"));
     return b;
   })(),
   module: "nova",
@@ -186,6 +189,38 @@ export const novaCommand: BotCommand = {
         return `${parts.join(" ")} ${status}`.trimEnd();
       });
       await interaction.editReply({ content: `${t("nova:quest.title")}\n${lines.join("\n")}` });
+      return;
+    }
+
+    if (subcommand === "hub") {
+      const userId = interaction.user.id;
+      const bond = await gamificationRepository.getBond(guild.id, userId);
+      const bondLevel = bond?.bondLevel ?? 0;
+      const bondXp = bond?.bondXp ?? 0;
+      const streakDays = bond?.streakDays ?? 0;
+
+      // Pick a mood — default to happy; could be server-activity based in future
+      const mood: Mood = "happy";
+      const hub = buildNovaHubData(mood, bondLevel, bondXp, streakDays);
+      const { embed, rows } = buildPanel(
+        {
+          color: "brand",
+          title: t("nova:hub.title", { level: bondLevel, streak: streakDays }),
+          description: hub.greeting,
+          thumbnailUrl: hub.portraitUrl,
+          actions: [
+            { label: t("nova:hub.buttons.chat"), customId: "nova:hub:chat", emoji: "💬" },
+            { label: t("nova:hub.buttons.play"), customId: "nova:hub:play", emoji: "🎲" },
+            { label: t("nova:hub.buttons.quests"), customId: "nova:hub:quests", emoji: "📋" },
+            { label: t("nova:hub.buttons.gift"), customId: "nova:hub:gift", emoji: "🎁" },
+            { label: t("nova:hub.buttons.memories"), customId: "nova:hub:memories", emoji: "🧠" },
+            { label: t("nova:hub.buttons.outfits"), customId: "nova:hub:outfits", emoji: "👗" },
+            { label: t("nova:hub.buttons.diary"), customId: "nova:hub:diary", emoji: "📔" },
+          ],
+        },
+        ctx.t,
+      );
+      await interaction.editReply({ embeds: [embed], components: rows });
       return;
     }
 

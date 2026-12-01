@@ -313,3 +313,42 @@ export function deleteMemory(memories: MemoryFact[], factId: number): MemoryFact
 export function clearMemory(): MemoryFact[] {
   return [];
 }
+
+// ───────────────────────────── Nova Hub panel data (§41.4) ─────────────────────────────
+
+export interface NovaHubData {
+  portraitUrl: string;
+  mood: Mood;
+  bondLevel: number;
+  bondXp: number;
+  streakDays: number;
+  greeting: string;
+}
+
+const NOVA_GREETINGS: Record<Mood, string> = {
+  happy: "Hi there! Great to see you.",
+  excited: "Welcome back! What shall we do today?",
+  thinking: "Hmm, let me think… what's on your mind?",
+  sleepy: "...zzz… Oh, hi! I was napping.",
+  proud: "Ready for another great day!",
+  surprised: "Oh! You're here! What a surprise!",
+  sad: "Hi… I'm here if you need to talk.",
+  playful: "Heya! Want to play a game?",
+  cool: "Hey. What's up?",
+};
+
+export function buildNovaHubData(
+  mood: Mood,
+  bondLevel: number,
+  bondXp: number,
+  streakDays: number,
+): NovaHubData {
+  return {
+    portraitUrl: portraitFor(mood),
+    mood,
+    bondLevel,
+    bondXp,
+    streakDays,
+    greeting: NOVA_GREETINGS[mood],
+  };
+}

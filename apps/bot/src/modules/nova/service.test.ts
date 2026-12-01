@@ -16,6 +16,7 @@ import {
   parseNovaResponse,
   DEFAULT_MOOD,
   NOVA_RESPONSE_SCHEMA,
+  buildNovaHubData,
   portraitFor,
   serverMoodFromActivity,
   type Mood,
@@ -251,6 +252,43 @@ describe("nova service", () => {
         expect(parsed.suggestions).toEqual(["Quiz me"]);
         expect(parsed.memoryCandidate).toBe("likes quizzes");
       }
+    });
+  });
+
+  // ───────────────────────────── Nova Hub (§41.4) ─────────────────────────────
+  describe("hub", () => {
+    it("buildNovaHubData returns correct data for happy mood", () => {
+      const data = buildNovaHubData("happy", 6, 450, 18);
+      expect(data.portraitUrl).toBe("assets/nova/happy_default.svg");
+      expect(data.mood).toBe("happy");
+      expect(data.bondLevel).toBe(6);
+      expect(data.bondXp).toBe(450);
+      expect(data.streakDays).toBe(18);
+      expect(data.greeting).toBe("Hi there! Great to see you.");
+    });
+
+    it("buildNovaHubData returns correct data for each mood", () => {
+      const greetings: Record<Mood, string> = {
+        happy: "Hi there! Great to see you.",
+        excited: "Welcome back! What shall we do today?",
+        thinking: "Hmm, let me think… what's on your mind?",
+        sleepy: "...zzz… Oh, hi! I was napping.",
+        proud: "Ready for another great day!",
+        surprised: "Oh! You're here! What a surprise!",
+        sad: "Hi… I'm here if you need to talk.",
+        playful: "Heya! Want to play a game?",
+        cool: "Hey. What's up?",
+      };
+      for (const mood of Object.keys(greetings) as Mood[]) {
+        const data = buildNovaHubData(mood, 0, 0, 0);
+        expect(data.portraitUrl).toBe(`assets/nova/${mood}_default.svg`);
+        expect(data.greeting).toBe(greetings[mood]);
+      }
+    });
+
+    it("buildNovaHubData uses default outfit", () => {
+      const data = buildNovaHubData("playful", 3, 100, 5);
+      expect(data.portraitUrl).toBe("assets/nova/playful_default.svg");
     });
   });
 });

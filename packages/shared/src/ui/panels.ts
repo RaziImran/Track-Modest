@@ -98,22 +98,27 @@ export function buildPanel(
   const rows: any[] = [];
 
   if (config.actions && config.actions.length > 0) {
-    const actionRow = new ActionRowBuilder<ButtonBuilder>();
-    for (const action of config.actions) {
-      const label = t ? t(action.label) : action.label;
-      const button = new ButtonBuilder()
-        .setCustomId(action.customId)
-        .setLabel(label)
-        .setStyle(action.style ?? ButtonStyle.Primary);
-      if (action.emoji) {
-        button.setEmoji(action.emoji);
+    // Split actions into rows of 5 (Discord limit: 5 buttons per action row)
+    const BUTTONS_PER_ROW = 5;
+    for (let i = 0; i < config.actions.length; i += BUTTONS_PER_ROW) {
+      const actionRow = new ActionRowBuilder<ButtonBuilder>();
+      const chunk = config.actions.slice(i, i + BUTTONS_PER_ROW);
+      for (const action of chunk) {
+        const label = t ? t(action.label) : action.label;
+        const button = new ButtonBuilder()
+          .setCustomId(action.customId)
+          .setLabel(label)
+          .setStyle(action.style ?? ButtonStyle.Primary);
+        if (action.emoji) {
+          button.setEmoji(action.emoji);
+        }
+        if (action.disabled) {
+          button.setDisabled(true);
+        }
+        actionRow.addComponents(button);
       }
-      if (action.disabled) {
-        button.setDisabled(true);
-      }
-      actionRow.addComponents(button);
+      rows.push(actionRow.toJSON());
     }
-    rows.push(actionRow.toJSON());
   }
 
   if (config.selects && config.selects.length > 0) {
