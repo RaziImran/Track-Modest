@@ -18,20 +18,24 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, AI-10 committed)
+## Verified workspace snapshot (2026-12-01, AI-11 committed)
 
-- Latest commit: `6df96be feat(ai): AI-10 Nova character bible & persona files (§41.2)`
-- AI-10 complete: five persona JSON files (friendly_guide default, sarcastic_gamer, wise_mentor, anime_mascot, pirate), pure service packages/ai/src/personas.ts (loadPersona/formatPersonaSystemPrompt/getRandomCatchphrase), Nova service.ts resolvePersona returns Persona | null, buildSystemPrompt accepts Persona | null, i18n nova:persona.names.*. Coverage: personas.ts 100% stmts / 100% branch.
-- Checks: typecheck clean (bot + ai), lint 0 errors on affected paths, full suite 1113 bot tests + 38 ai tests pass.
-- PROGRESS.md: AI-10 ticked with hash 6df96be.
-- DECISIONS.md: AI-10 entry added.
+- Latest commit: `6ce7d99 feat(ai): AI-11 Nova portrait & moods (§41.3)`
+- AI-11 complete: Mood type (9 moods), NOVA_RESPONSE_SCHEMA Zod schema {reply, mood, suggestions, memoryCandidate}, parseNovaResponse, portraitFor, serverMoodFromActivity. jsonSchema wired into Nova generate() calls in index.ts and talk.ts. Portrait manifest packages/cards/assets/nova/portraits.json.
+- Checks: typecheck clean (bot + ai), lint 0 errors on affected paths, full suite 1125 bot tests + 38 ai tests pass.
+- PROGRESS.md: AI-10, AI-11 ticked with commit hashes.
+- DECISIONS.md: AI-10, AI-11 entries added.
 - Uncommitted: none.
-- Fix-owned paths: apps/bot/src/modules/nova/service.ts, apps/bot/src/modules/nova/service.test.ts, packages/ai/src/index.ts, packages/ai/src/personas.ts, packages/ai/src/personas.test.ts, packages/ai/src/personas/*.json, packages/i18n/locales/en/nova.json.
+- Fix-owned paths: apps/bot/src/modules/nova/service.ts, apps/bot/src/modules/nova/index.ts, apps/bot/src/modules/nova/commands/talk.ts, apps/bot/src/modules/nova/service.test.ts, packages/cards/assets/nova/portraits.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- AI-11 (Nova portraits & moods, §41.3) — independent of dashboard.
+- AI-12 (Nova Hub, §41.4) — /nova command panel with portrait, bond level, streak, buttons. Depends on AI-11 (mood/portrait).
+- AI-13 (Rich replies, §41.5) — Components V2 container with portrait thumbnail, regenerate/continue/speak/feedback buttons, suggestion chips. Depends on AI-11 (response schema).
+- AI-14 (Nova interaction features, §41.6) — daily check-in, gifts, /nova riddle/fortune/etc, diary, milestones, outfits.
+- AI-15 (Wellbeing & safety guardrails, §41.8) — AI identification, no romantic roleplay, heavy reliance detection, crisis response.
+- AI-16 (Prompt-injection test suite, §22.11) — adversarial tests for hidden instructions in messages, files, usernames, memory.
 - MOD-17 (dashboard appeals) remains BLOCKED: @modest/dashboard exports {}.
 - All other AI cards (AI-12+), VOX, GAME, HD, PLAT not started.
 

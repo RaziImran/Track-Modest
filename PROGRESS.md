@@ -134,7 +134,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] AI-08 Config assistant with diff preview (24.1) — bc39650
 - [x] AI-09 Mod copilot (24.2) — 1320b1b
 - [x] AI-10 Nova character bible & persona files (41.2) — 6df96be
-- [ ] AI-11 Nova portraits & moods (41.3)
+- [x] AI-11 Nova portraits & moods (41.3) — 6ce7d99
 - [ ] AI-12 Nova Hub (41.4)
 - [ ] AI-13 Rich replies: regenerate, continue, speak, feedback, suggestion chips (41.5)
 - [ ] AI-14 Nova fun commands, gifts, diary, milestones, outfits (41.6)

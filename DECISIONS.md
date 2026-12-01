@@ -628,3 +628,16 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. 1113 bot tests + 38 ai tests pass. |
 | Done when | §41.2: five persona JSON files loaded by Nova; persona switcher in `/nova persona` persists choice; buildSystemPrompt incorporates bible/speaking style/catchphrases/example exchanges/mood lines; pure service >=80% coverage. |
 
+## AI-11 (Nova portraits & moods, §41.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Nova moods: happy, excited, thinking, sleepy, proud, surprised, sad, playful, cool. Each reply can carry a mood chosen by the model via structured JSON response. |
+| Response schema | `NOVA_RESPONSE_SCHEMA` Zod schema: `{ reply: string (max 1500), mood: Mood, suggestions: string[] (max 3, each max 40), memoryCandidate: string | null }`. Matches §41.7 response format. |
+| Pure service | `apps/bot/src/modules/nova/service.ts`: `Mood` type, `ALL_MOODS`, `NOVA_RESPONSE_SCHEMA`, `NovaResponse` type, `parseNovaResponse(json): NovaResponse | null`, `DEFAULT_MOOD`, `portraitFor(mood, outfit): string`, `serverMoodFromActivity(messagesLastHour): Mood`. No discord.js imports. |
+| Portrait assets | Placeholder manifest `packages/cards/assets/nova/portraits.json` mapping each mood + outfit to an SVG asset path. Actual image assets to be commissioned/created later (spec §41.3 allows placeholders). |
+| Wiring | `jsonSchema: NOVA_RESPONSE_SCHEMA` added to Nova `generate()` calls in `index.ts` (MessageCreate handler) and `talk.ts` (slash command). Mood extracted from `result.json` via `parseNovaResponse`; falls back to plain text on parse failure. |
+| i18n | No new keys needed for AI-11 (mood names are technical, not user-facing yet). |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. 1125 bot tests + 38 ai tests pass. |
+| Done when | §41.3: mood type defined; model returns JSON with mood; portrait asset manifest exists; server mood activity mapping defined; pure service unit-tested >=80% coverage. |
+
