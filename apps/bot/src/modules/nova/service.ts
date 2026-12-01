@@ -352,3 +352,87 @@ export function buildNovaHubData(
     greeting: NOVA_GREETINGS[mood],
   };
 }
+
+// ───────────────────────────── Rich replies (§41.5, §41.7) ─────────────────────────────
+
+// Components V2 raw type constants (not all in discord.js v14 ComponentType enum)
+const V2_CONTAINER = 17;
+const V2_SECTION = 9;
+const V2_TEXT_DISPLAY = 10;
+const V2_THUMBNAIL = 11;
+const V2_SEPARATOR = 14;
+const V2_ACTION_ROW = 1;
+const V2_BUTTON = 2;
+
+const BUTTON_STYLE_PRIMARY = 1;
+const BUTTON_STYLE_SECONDARY = 2;
+const BUTTON_STYLE_SUCCESS = 3;
+const BUTTON_STYLE_DANGER = 4;
+
+export interface RichReply {
+  type: typeof V2_CONTAINER;
+  accent_color: number;
+  components: any[];
+}
+
+export interface FeedbackRecord {
+  messageId: string;
+  up: number;
+  down: number;
+}
+
+export function buildRichReply(
+  reply: string,
+  portraitUrl: string,
+  suggestions: string[],
+  sourceMessageId: string,
+): RichReply {
+  const actionButtons = [
+    { customId: `nova:rich:regenerate:${sourceMessageId}`, label: "🔁 Regenerate", style: BUTTON_STYLE_SECONDARY },
+    { customId: `nova:rich:continue:${sourceMessageId}`, label: "➕ Continue", style: BUTTON_STYLE_SECONDARY },
+    { customId: `nova:rich:speak:${sourceMessageId}`, label: "🔊 Speak", style: BUTTON_STYLE_SECONDARY },
+    { customId: `nova:rich:feedback:up:${sourceMessageId}`, label: "👍", style: BUTTON_STYLE_SUCCESS },
+    { customId: `nova:rich:feedback:down:${sourceMessageId}`, label: "👎", style: BUTTON_STYLE_DANGER },
+  ];
+
+  const chipButtons = suggestions.slice(0, 3).map((s, i) => ({
+    customId: `nova:rich:chip:${sourceMessageId}:${i}`,
+    label: s.slice(0, 80),
+    style: BUTTON_STYLE_PRIMARY,
+  }));
+
+  return {
+    type: V2_CONTAINER,
+    accent_color: 0x7c5cff,
+    components: [
+      {
+        type: V2_SECTION,
+        components: [{ type: V2_TEXT_DISPLAY, content: reply }],
+        accessory: { type: V2_THUMBNAIL, url: portraitUrl },
+      },
+      { type: V2_SEPARATOR, divider: true, spacing: 1 },
+      {
+        type: V2_ACTION_ROW,
+        components: actionButtons.map((b) => ({
+          type: V2_BUTTON,
+          custom_id: b.customId,
+          label: b.label,
+          style: b.style,
+        })),
+      },
+      {
+        type: V2_ACTION_ROW,
+        components: chipButtons.map((b) => ({
+          type: V2_BUTTON,
+          custom_id: b.customId,
+          label: b.label,
+          style: b.style,
+        })),
+      },
+    ],
+  };
+}
+
+export function feedbackKey(messageId: string): string {
+  return `nova:feedback:${messageId}`;
+}

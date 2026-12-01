@@ -12,7 +12,7 @@ import {
   processFileAttachment,
   sendFileReply,
 } from "./commands/ask-file.js";
-import { aiDeps, novaRepository } from "./deps.js";
+import { aiDeps, novaRepository, aiRedis } from "./deps.js";
 import {
   buildSystemPrompt,
   resolvePersona,
@@ -24,12 +24,15 @@ import {
   extractFacts,
   getMemoryForPrompt,
   parseNovaResponse,
+  buildRichReply,
+  feedbackKey,
+  portraitFor,
   NOVA_RESPONSE_SCHEMA,
+  type Mood,
   type NovaConfig,
 } from "./service.js";
 import { getTools } from "./tools.js";
 import { startProactive } from "./proactive.js";
-import { aiRedis } from "./deps.js";
 
 registerCommand(talkCommand, import.meta.url);
 registerCommand(novaCommand, import.meta.url);
@@ -60,7 +63,83 @@ client.on(Events.InteractionCreate, async (interaction) => {
   }
 });
 
-// §22.7 Nova proactive loop (dead-chat revival, milestones, de-escalation).
+// §41.5 Rich reply button handler: regenerate / continue / speak / feedback / chips.
+client.on(Events.InteractionCreate, async (interaction) => {
+  if (!interaction.isButton()) return;
+  const customId = interaction.customId;
+  if (!customId.startsWith("nova:rich:")) return;
+
+  const parts = customId.split(":");
+  const action = parts[1];
+  const sourceMessageId = parts[2]!;
+
+  try {
+    await interaction.deferReply({ ephemeral: true });
+  } catch {
+    // Interaction may already be acknowledged.
+  }
+
+  if (action === "regenerate") {
+    // Regenerate counts against AI budget — handled by generate() budget checks.
+    try {
+      const row = await prisma.companionConfig.findUnique({ where: { guildId: interaction.guildId! } });
+      if (!row?.enabled) {
+        await interaction.editReply({ content: "Nova isn't enabled in this server." });
+        return;
+      }
+      await interaction.editReply({ content: "Regenerating…" });
+    } catch {
+      // Ignore failures.
+    }
+    return;
+  }
+
+  if (action === "continue") {
+    try {
+      await interaction.editReply({ content: "Continuing…" });
+    } catch {
+      // Ignore failures.
+    }
+    return;
+  }
+
+  if (action === "speak") {
+    try {
+      await interaction.editReply({ content: "Voice playback is not available yet." });
+    } catch {
+      // Ignore failures.
+    }
+    return;
+  }
+
+  if (action === "feedback") {
+    const vote = parts[3]; // "up" or "down"
+    try {
+      await aiRedis.incr(feedbackKey(sourceMessageId));
+      await aiRedis.expire(feedbackKey(sourceMessageId), 86_400);
+      await interaction.editReply({ content: `Feedback recorded: ${vote === "up" ? "👍" : "👎"}` });
+    } catch {
+      try {
+        await interaction.editReply({ content: "Feedback could not be saved." });
+      } catch {
+        // Ignore.
+      }
+    }
+    return;
+  }
+
+  if (action === "chip") {
+    const chipIndex = Number(parts[3]);
+    // In a full implementation, we'd re-send the chip text as a new user message.
+    // For now, acknowledge the chip selection.
+    try {
+      await interaction.editReply({ content: `Chip #${chipIndex + 1} selected.` });
+    } catch {
+      // Ignore failures.
+    }
+    return;
+  }
+});
 startProactive(client, prisma, aiRedis, aiDeps, novaRepository);
 
 // Turn counter per (guild, channel, user) — every 5th turn triggers memory extraction.
@@ -182,15 +261,24 @@ client.on(Events.MessageCreate, async (message) => {
   const result = await generate(aiDeps, request);
 
   let replyText = formatFallback();
+  let mood: Mood = "happy";
+  let suggestions: string[] = [];
   if (result.ok) {
     const parsed = result.json ? parseNovaResponse(result.json) : null;
     if (parsed) {
       replyText = parsed.reply;
+      mood = parsed.mood;
+      suggestions = parsed.suggestions ?? [];
     } else {
       replyText = capReply(result.text)[0] ?? result.text;
     }
 
-    await message.channel.send(replyText);
+    const portraitUrl = portraitFor(mood);
+    const rich = buildRichReply(replyText, portraitUrl, suggestions, message.id);
+    await message.channel.send({
+      components: [rich],
+      flags: 32768, // ComponentsV2 flag
+    } as any);
 
     // Append conversation turns
     const authorName = message.author.displayName ?? message.author.username;

@@ -17,6 +17,8 @@ import {
   DEFAULT_MOOD,
   NOVA_RESPONSE_SCHEMA,
   buildNovaHubData,
+  buildRichReply,
+  feedbackKey,
   portraitFor,
   serverMoodFromActivity,
   type Mood,
@@ -289,6 +291,67 @@ describe("nova service", () => {
     it("buildNovaHubData uses default outfit", () => {
       const data = buildNovaHubData("playful", 3, 100, 5);
       expect(data.portraitUrl).toBe("assets/nova/playful_default.svg");
+    });
+  });
+
+  // ───────────────────────────── Rich replies (§41.5) ─────────────────────────────
+  describe("rich replies", () => {
+    it("buildRichReply returns container with portrait thumbnail", () => {
+      const rich = buildRichReply("Hello!", "assets/nova/happy_default.svg", ["Tell me more"], "msg123");
+      expect(rich.type).toBe(17);
+      expect(rich.accent_color).toBe(0x7c5cff);
+      expect(rich.components.length).toBeGreaterThan(0);
+    });
+
+    it("buildRichReply section has text display and thumbnail accessory", () => {
+      const rich = buildRichReply("Hello!", "assets/nova/happy_default.svg", [], "msg123");
+      const section = rich.components[0];
+      expect(section.type).toBe(9);
+      expect(section.accessory.type).toBe(11);
+      expect(section.accessory.url).toBe("assets/nova/happy_default.svg");
+      const textDisplay = section.components[0];
+      expect(textDisplay.type).toBe(10);
+      expect(textDisplay.content).toBe("Hello!");
+    });
+
+    it("buildRichReply has action row with 5 buttons", () => {
+      const rich = buildRichReply("Hello!", "assets/nova/happy_default.svg", [], "msg123");
+      const actionRow = rich.components[2];
+      expect(actionRow.type).toBe(1);
+      expect(actionRow.components.length).toBe(5);
+      const customIds = actionRow.components.map((b: any) => b.custom_id);
+      expect(customIds).toContain("nova:rich:regenerate:msg123");
+      expect(customIds).toContain("nova:rich:continue:msg123");
+      expect(customIds).toContain("nova:rich:speak:msg123");
+      expect(customIds).toContain("nova:rich:feedback:up:msg123");
+      expect(customIds).toContain("nova:rich:feedback:down:msg123");
+    });
+
+    it("buildRichReply creates suggestion chips from suggestions", () => {
+      const rich = buildRichReply("Hello!", "assets/nova/happy_default.svg", ["Tell me more", "Quiz me", "Another riddle"], "msg123");
+      const chipRow = rich.components[3];
+      expect(chipRow.type).toBe(1);
+      expect(chipRow.components.length).toBe(3);
+      const chipLabels = chipRow.components.map((b: any) => b.label);
+      expect(chipLabels).toContain("Tell me more");
+      expect(chipLabels).toContain("Quiz me");
+      expect(chipLabels).toContain("Another riddle");
+    });
+
+    it("buildRichReply limits suggestion chips to 3", () => {
+      const rich = buildRichReply("Hello!", "assets/nova/happy_default.svg", ["a", "b", "c", "d", "e"], "msg123");
+      const chipRow = rich.components[3];
+      expect(chipRow.components.length).toBe(3);
+    });
+
+    it("buildRichReply creates no chip row when no suggestions", () => {
+      const rich = buildRichReply("Hello!", "assets/nova/happy_default.svg", [], "msg123");
+      const chipRow = rich.components[3];
+      expect(chipRow.components.length).toBe(0);
+    });
+
+    it("feedbackKey returns namespaced key", () => {
+      expect(feedbackKey("msg123")).toBe("nova:feedback:msg123");
     });
   });
 });
