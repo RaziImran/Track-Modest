@@ -18,24 +18,22 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, AI-09 committed)
+## Verified workspace snapshot (2026-12-01, AI-10 committed)
 
-- Latest commit: `1320b1b feat(ai): AI-09 mod copilot (§24.2)`
-- AI-07 complete: file-understanding.ts, ask-file command, i18n. Coverage: 99.61% stmts / 91.89% branch.
-- AI-08 complete: config-assistant.ts, /assistant command with Apply/Cancel, i18n. Coverage: 96.77% stmts / 81.96% branch.
-- AI-09 complete: copilot.ts (channel summary, user history, warning draft, case explanation), /copilot slash command (summarize/user/draft-warning/explain), deps.ts, index.ts with button handler, i18n in copilot.json. Added "copilot" to AIFeature and ModuleName types. Coverage: copilot.ts 100% stmts / 95.83% branch.
-- Checks: typecheck clean (bot + ai), lint 0 errors on copilot, full suite 1113 tests pass.
-- PROGRESS.md: AI-07, AI-08, AI-09 ticked.
-- DECISIONS.md: AI-06, AI-07, AI-08, AI-09 entries added.
+- Latest commit: `6df96be feat(ai): AI-10 Nova character bible & persona files (§41.2)`
+- AI-10 complete: five persona JSON files (friendly_guide default, sarcastic_gamer, wise_mentor, anime_mascot, pirate), pure service packages/ai/src/personas.ts (loadPersona/formatPersonaSystemPrompt/getRandomCatchphrase), Nova service.ts resolvePersona returns Persona | null, buildSystemPrompt accepts Persona | null, i18n nova:persona.names.*. Coverage: personas.ts 100% stmts / 100% branch.
+- Checks: typecheck clean (bot + ai), lint 0 errors on affected paths, full suite 1113 bot tests + 38 ai tests pass.
+- PROGRESS.md: AI-10 ticked with hash 6df96be.
+- DECISIONS.md: AI-10 entry added.
 - Uncommitted: none.
-- Fix-owned paths: apps/bot/src/modules/copilot/ (all files), apps/bot/src/index.ts, packages/ai/src/service.ts, packages/shared/src/types.ts, packages/i18n/locales/en/copilot.json, packages/i18n/locales/en/index.json.
+- Fix-owned paths: apps/bot/src/modules/nova/service.ts, apps/bot/src/modules/nova/service.test.ts, packages/ai/src/index.ts, packages/ai/src/personas.ts, packages/ai/src/personas.test.ts, packages/ai/src/personas/*.json, packages/i18n/locales/en/nova.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- AI-10 (Nova character bible & persona files, §41.2) — independent of dashboard.
+- AI-11 (Nova portraits & moods, §41.3) — independent of dashboard.
 - MOD-17 (dashboard appeals) remains BLOCKED: @modest/dashboard exports {}.
-- All other AI cards (AI-11+), VOX, GAME, HD, PLAT not started.
+- All other AI cards (AI-12+), VOX, GAME, HD, PLAT not started.
 
 ## New-chat resume checklist
 

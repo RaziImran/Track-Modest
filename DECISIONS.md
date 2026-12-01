@@ -616,3 +616,15 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. |
 | Done when | §24.2: /copilot summarize/user/draft-warning/explain all wired; channel summaries gated by copilot.channelSummaries; output ephemeral; pure service unit-tested at ?80% coverage. |
 
+## AI-10 (Nova character bible & persona files, §41.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Nova personas: friendly_guide (default), sarcastic_gamer, wise_mentor, anime_mascot, pirate. Each persona JSON defines bible (who/voice/likes/quirks/boundaries), speakingStyle, exampleExchanges, catchphrases, emojiPalette, moodLines. Default persona resolves to friendly_guide when not set. |
+| Pure service | `packages/ai/src/personas.ts`: `loadPersona(key): Persona | null`, `formatPersonaSystemPrompt(persona): string`, `getRandomCatchphrase(persona): string | null`. No discord.js imports. 17 tests, personas.ts coverage: 100% stmts / 100% branch. |
+| JSON import attributes | JSON files imported with `with { type: "json" }` per NodeNext ESM requirement (TS1543). |
+| Nova service.ts | `resolvePersona(config): Persona | null` — returns custom persona for `config.persona === "custom"`, otherwise `loadPersona(config.persona)`. `buildSystemPrompt(persona: Persona | null, ...)` — when null, uses a minimal fallback prompt. |
+| i18n | `nova:persona.names.*` keys in `packages/i18n/locales/en/nova.json` for all 6 persona options. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. 1113 bot tests + 38 ai tests pass. |
+| Done when | §41.2: five persona JSON files loaded by Nova; persona switcher in `/nova persona` persists choice; buildSystemPrompt incorporates bible/speaking style/catchphrases/example exchanges/mood lines; pure service >=80% coverage. |
+
