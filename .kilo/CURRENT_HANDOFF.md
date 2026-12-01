@@ -18,22 +18,23 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, PLAT-01 committed)
+## Verified workspace snapshot (2026-12-01, MOD-17 committed)
 
-- Latest commit: `52d573b feat(dashboard): PLAT-01 dashboard auth & permission checks (§32.1)`
+- Latest commit: `8d2c98a feat(dashboard): MOD-17 dashboard appeals (§14.3)`
+- MOD-17 complete: Public appeal page (`/appeal/:guildId`) for banned users to submit appeals via Discord OAuth; staff appeals API routes (GET/POST /api/appeals, POST /api/appeals/:id/decision with unban); appeals review section on moderation page. Pure appeal logic with 22 unit tests (100% coverage on appeals.ts). i18n strings added.
 - PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider, sign-in page, guild listing with permission filtering, server-side permission re-checks on API routes, Redis-cached guild permissions (60s TTL). Pure guild logic in apps/dashboard/src/lib/guilds.ts with 8 unit tests (100% coverage).
-- Checks: typecheck clean (all 13 packages), lint 0 errors on affected paths, dashboard tests 8/8 pass.
-- PROGRESS.md: PLAT-01 ticked with commit hash `52d573b`. AI-10–AI-16 ALL ticked — ALL AI cards complete.
-- DECISIONS.md: PLAT-01 entry added; MOD-17 updated from BLOCKED to UNBLOCKED by PLAT-01.
-- Uncommitted: none (DECISIONS.md and PROGRESS.md updates pending docs commit).
-- Fix-owned paths: apps/dashboard/package.json, apps/dashboard/tsconfig.json, apps/dashboard/next.config.ts, apps/dashboard/src/app/**/*, apps/dashboard/src/middleware.ts, apps/dashboard/src/lib/auth.ts, apps/dashboard/src/lib/guilds.ts, apps/dashboard/src/lib/guilds.test.ts.
+- Checks: typecheck clean (all 13 packages), lint 0 errors on affected paths, dashboard tests 8/8 pass, i18n tests 9/9 pass.
+- PROGRESS.md: MOD-17 ticked with commit hash `8d2c98a`. AI-10–AI-16 ALL ticked — ALL AI cards complete. PLAT-01 ticked with commit hash `52d573b`.
+- DECISIONS.md: PLAT-01 entry added; MOD-17 updated from UNBLOCKED to DONE.
+- Uncommitted: none.
+- Fix-owned paths: apps/dashboard/src/lib/appeals.ts, apps/dashboard/src/lib/appeals.test.ts, apps/dashboard/src/app/api/appeals/*, apps/dashboard/src/app/api/cases/*, apps/dashboard/src/app/appeal/*, apps/dashboard/src/app/moderation/page.tsx, apps/dashboard/vitest.config.ts, packages/i18n/locales/en/appeals.json, packages/i18n/locales/en/index.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
 - ALL AI cards (AI-10–AI-16) complete.
-- PLAT-01 complete — unblocks MOD-17 (dashboard appeals) and PLAT-02 (all dashboard pages).
-- PLAT-02 (all dashboard pages), MOD-17 (dashboard appeals) ready to start.
+- PLAT-01 complete — MOD-17 complete (dashboard appeals).
+- PLAT-02 (all dashboard pages) ready to start.
 - VOX, GAME, HD not started.
 
 ## New-chat resume checklist

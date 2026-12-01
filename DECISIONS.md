@@ -53,13 +53,13 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Self/bot protection | Filters out the bot itself and the command invoker from the target list before processing. |
 | Hierarchy checks | Performed for all targets that are current guild members. Users not in the server are still banned (via bulkBan which accepts user IDs). |
 
-## MOD-17 (Appeals via dashboard, §14.3) — UNBLOCKED by PLAT-01
+## MOD-17 (Appeals via dashboard, §14.3) — DONE
 
 | Topic | Decision |
-|---|---|
-| Blocker resolved | PLAT-01 builds the Next.js + Auth.js dashboard foundation (§32.1). The `@modest/dashboard` package previously only contained `export {}`. PLAT-01 adds Next.js config, Auth.js Discord provider (scopes: identify, guilds), sign-in page, guild listing with permission filtering, server-side permission re-checks on API routes, and Redis-cached guild permission lists (60s TTL per §32.1). This unblocks MOD-17 (appeal form + review pages) and PLAT-02 (all dashboard pages). |
-| Appeal link | Already wired in MOD-11 (`/ban` DM includes an **Appeal** link button pointing to `https://<dashboard>/appeal/<guildId>`). The `Appeal` Prisma model already exists in the schema. |
-| Alternative | Until the full dashboard is built, MOD-17 remains pending. The appeal link URL is functional but the dashboard target does not yet exist. |
+|-------|----------|
+| Blocker resolved | PLAT-01 builds the Next.js + Auth.js dashboard foundation (§32.1). The `@modest/dashboard` package previously only contained `export {}`. PLAT-01 adds Next.js config, Auth.js Discord provider (scopes: identify, guilds), sign-in page, guild listing with permission filtering, server-side permission re-checks on API routes, and Redis-cached guild permission lists (60s TTL per §32.1). This unblocked MOD-17 (appeal form + review pages) and PLAT-02 (all dashboard pages). |
+| Appeal link | Already wired in MOD-11 (`/ban` DM includes an **Appeal** link button ? `https://<dashboard>/appeal/<guildId>`). The `Appeal` Prisma model already exists in the schema. |
+| Implementation | Public appeal page at `/appeal/:guildId` (Discord OAuth, ban case listing, form submission). Staff API routes: `GET/POST /api/appeals` (list/create), `POST /api/appeals/:id/decision` (approve/deny/discuss with unban via Discord REST). Appeals review section on moderation page. Pure logic in `apps/dashboard/src/lib/appeals.ts` with 22 unit tests. i18n strings in `packages/i18n/locales/en/appeals.json`. Committed `8d2c98a`. |
 
 ## PLAT-01 (Dashboard auth & permission checks, §32.1) — DONE
 
