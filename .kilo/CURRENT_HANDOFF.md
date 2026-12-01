@@ -18,26 +18,22 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, AI-11 committed)
+## Verified workspace snapshot (2026-12-01, AI-12 committed)
 
-- Latest commit: `6ce7d99 feat(ai): AI-11 Nova portrait & moods (§41.3)`
-- AI-11 complete: Mood type (9 moods), NOVA_RESPONSE_SCHEMA Zod schema {reply, mood, suggestions, memoryCandidate}, parseNovaResponse, portraitFor, serverMoodFromActivity. jsonSchema wired into Nova generate() calls in index.ts and talk.ts. Portrait manifest packages/cards/assets/nova/portraits.json.
-- Checks: typecheck clean (bot + ai), lint 0 errors on affected paths, full suite 1125 bot tests + 38 ai tests pass.
-- PROGRESS.md: AI-10, AI-11 ticked with commit hashes.
-- DECISIONS.md: AI-10, AI-11 entries added.
-- Uncommitted: none.
-- Fix-owned paths: apps/bot/src/modules/nova/service.ts, apps/bot/src/modules/nova/index.ts, apps/bot/src/modules/nova/commands/talk.ts, apps/bot/src/modules/nova/service.test.ts, packages/cards/assets/nova/portraits.json.
+- Latest commit: `a944e80 feat(ai): AI-12 Nova Hub (§41.4)`
+- AI-12 complete: /nova hub subcommand renders panel with Nova portrait thumbnail, bond level progress bar, streak, greeting, and action buttons (Chat, Play, Quests, Gift, Memories, Outfits, Diary). Pure service buildNovaHubData() returns hub data. buildPanel splits action buttons into rows of 5. i18n nova:hub.* keys added.
+- Checks: typecheck clean (bot + shared), lint 0 errors on affected paths, full suite 1128 bot tests + 194 shared tests pass.
+- PROGRESS.md: AI-10, AI-11, AI-12 ticked with commit hashes.
+- DECISIONS.md: AI-10, AI-11, AI-12 entries added.
+- Uncommitted: PROGRESS.md (AI-12 tick) and DECISIONS.md/CURRENT_HANDOFF.md (AI-12 entries).
+- Fix-owned paths: apps/bot/src/modules/nova/service.ts, apps/bot/src/modules/nova/service.test.ts, apps/bot/src/modules/nova/commands/nova.ts, packages/shared/src/ui/panels.ts, packages/i18n/locales/en/nova.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- AI-12 (Nova Hub, §41.4) — /nova command panel with portrait, bond level, streak, buttons. Depends on AI-11 (mood/portrait).
-- AI-13 (Rich replies, §41.5) — Components V2 container with portrait thumbnail, regenerate/continue/speak/feedback buttons, suggestion chips. Depends on AI-11 (response schema).
-- AI-14 (Nova interaction features, §41.6) — daily check-in, gifts, /nova riddle/fortune/etc, diary, milestones, outfits.
-- AI-15 (Wellbeing & safety guardrails, §41.8) — AI identification, no romantic roleplay, heavy reliance detection, crisis response.
-- AI-16 (Prompt-injection test suite, §22.11) — adversarial tests for hidden instructions in messages, files, usernames, memory.
+- AI-12 committed — now ready: AI-13 (Rich replies, §41.5), AI-14 (§41.6), AI-15 (§41.8), AI-16 (§22.11).
 - MOD-17 (dashboard appeals) remains BLOCKED: @modest/dashboard exports {}.
-- All other AI cards (AI-12+), VOX, GAME, HD, PLAT not started.
+- All other AI cards (AI-13+), VOX, GAME, HD, PLAT not started.
 
 ## New-chat resume checklist
 

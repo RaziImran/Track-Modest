@@ -641,3 +641,15 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/ai typecheck && lint && test` green. 1125 bot tests + 38 ai tests pass. |
 | Done when | §41.3: mood type defined; model returns JSON with mood; portrait asset manifest exists; server mood activity mapping defined; pure service unit-tested >=80% coverage. |
 
+## AI-12 (Nova Hub, §41.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/nova hub` subcommand renders a panel with Nova portrait thumbnail, bond level progress bar, streak, greeting, and action buttons (Chat, Play, Quests, Gift, Memories, Outfits, Diary). |
+| Pure service | `apps/bot/src/modules/nova/service.ts`: `buildNovaHubData(mood, bondLevel, bondXp, streakDays): NovaHubData` returning portrait URL, mood, bond level/XP, streak, and greeting. Includes `NOVA_GREETINGS` per-mood lookup. No discord.js imports. |
+| UI | `packages/shared/src/ui/panels.ts`: `buildPanel` now splits action buttons into rows of 5 (Discord limit: 5 buttons per action row). Uses existing panel builder with embed + action rows (classic embeds per architecture rule). |
+| i18n | `nova:hub.title`, `nova:hub.greeting`, `nova:hub.buttons.*` keys in `packages/i18n/locales/en/nova.json`. |
+| Wiring | `/nova hub` subcommand in `apps/bot/src/modules/nova/commands/nova.ts` fetches bond data via `gamificationRepository.getBond()`, builds hub data, renders panel via `buildPanel`. Buttons registered with `nova:hub:*` customIds for future interaction handling. |
+| Gate | `pnpm --filter @modest/bot typecheck && lint && test` green; `pnpm --filter @modest/shared typecheck && lint && test` green. 1128 bot tests + 194 shared tests pass. |
+| Done when | §41.4: /nova hub panel shows portrait, bond level, streak, and action buttons; panel built with shared UI helpers; pure service unit-tested. |
+
