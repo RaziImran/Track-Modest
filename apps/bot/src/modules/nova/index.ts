@@ -13,6 +13,7 @@ import {
   sendFileReply,
 } from "./commands/ask-file.js";
 import { aiDeps, novaRepository, aiRedis } from "./deps.js";
+import { gamificationRepository } from "./gamificationRepository.js";
 import {
   buildSystemPrompt,
   resolvePersona,
@@ -27,6 +28,7 @@ import {
   buildRichReply,
   feedbackKey,
   portraitFor,
+  buildDailyCheckIn,
   NOVA_RESPONSE_SCHEMA,
   type Mood,
   type NovaConfig,
@@ -197,6 +199,24 @@ client.on(Events.MessageCreate, async (message) => {
   };
 
   if (!shouldRespond(input)) return;
+
+  // §41.6 Daily check-in: first message of the day → memory-aware greeting + quests.
+  const today = new Date().toISOString().slice(0, 10);
+  const dailyKey = `nova:daily:${guildId}:${userId}:${today}`;
+  const alreadyGreeted = await aiRedis.get(dailyKey);
+  if (!alreadyGreeted) {
+    const memories = await novaRepository.getMemories(guildId, userId);
+    const todayQuests = await gamificationRepository.getQuests(guildId, userId, today);
+    const memoryFacts = memories.map((m) => m.fact);
+    const questTexts = todayQuests.map((q) => q.key);
+    const greeting = buildDailyCheckIn(message.author.displayName ?? message.author.username, memoryFacts, questTexts);
+    await aiRedis.set(dailyKey, "1", "EX", 24 * 60 * 60);
+    try {
+      await message.channel.send(greeting);
+    } catch {
+      // Ignore send failures.
+    }
+  }
 
   // §23.1 Mention Nova with an attachment → file/attachment understanding.
   const firstAttachment = message.attachments.first();

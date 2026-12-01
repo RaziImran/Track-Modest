@@ -19,6 +19,21 @@ import {
   buildNovaHubData,
   buildRichReply,
   feedbackKey,
+  isFirstMessageOfDay,
+  buildDailyCheckIn,
+  canGiveGift,
+  processGift,
+  isMilestoneLevel,
+  getMilestoneReward,
+  getOutfitOptions,
+  getOutfitById,
+  buildRiddlePrompt,
+  buildFortunePrompt,
+  buildRatePrompt,
+  buildStoryPrompt,
+  buildWouldYouRatherPrompt,
+  buildTwentyQuestionsPrompt,
+  buildRoastPrompt,
   portraitFor,
   serverMoodFromActivity,
   type Mood,
@@ -352,6 +367,141 @@ describe("nova service", () => {
 
     it("feedbackKey returns namespaced key", () => {
       expect(feedbackKey("msg123")).toBe("nova:feedback:msg123");
+    });
+  });
+
+  // ───────────────────────────── Interaction features (§41.6) ─────────────────────────────
+  describe("interaction features", () => {
+    it("isFirstMessageOfDay returns true when no last message", () => {
+      expect(isFirstMessageOfDay(null)).toBe(true);
+    });
+
+    it("isFirstMessageOfDay returns true on a different day", () => {
+      const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      expect(isFirstMessageOfDay(yesterday)).toBe(true);
+    });
+
+    it("isFirstMessageOfDay returns false on same day", () => {
+      expect(isFirstMessageOfDay(new Date())).toBe(false);
+    });
+
+    it("buildDailyCheckIn greets by user name", () => {
+      const text = buildDailyCheckIn("Ada", [], []);
+      expect(text).toContain("Ada");
+      expect(text.length).toBeGreaterThan(0);
+    });
+
+    it("buildDailyCheckIn includes memories when present", () => {
+      const text = buildDailyCheckIn("Ada", ["likes cats"], []);
+      expect(text).toContain("likes cats");
+    });
+
+    it("buildDailyCheckIn includes quests when present", () => {
+      const text = buildDailyCheckIn("Ada", [], ["Say hello", "Send a gift"]);
+      expect(text).toContain("Say hello");
+      expect(text).toContain("Send a gift");
+    });
+
+    it("canGiveGift returns true under daily limit", () => {
+      expect(canGiveGift(0)).toBe(true);
+      expect(canGiveGift(2)).toBe(true);
+    });
+
+    it("canGiveGift returns false at daily limit", () => {
+      expect(canGiveGift(3)).toBe(false);
+    });
+
+    it("processGift returns bond xp and reaction", () => {
+      const result = processGift("fish");
+      expect(result.bondXp).toBe(5);
+      expect(result.reaction).toContain("fish");
+      expect(result.reaction).toContain("+5 bond XP.");
+    });
+
+    it("processGift defaults for unknown item", () => {
+      const result = processGift("mystery stone");
+      expect(result.bondXp).toBe(5);
+      expect(result.reaction).toContain("mystery stone");
+    });
+
+    it("isMilestoneLevel returns true for milestone levels", () => {
+      expect(isMilestoneLevel(3)).toBe(true);
+      expect(isMilestoneLevel(5)).toBe(true);
+      expect(isMilestoneLevel(7)).toBe(true);
+      expect(isMilestoneLevel(9)).toBe(true);
+    });
+
+    it("isMilestoneLevel returns false for non-milestone levels", () => {
+      expect(isMilestoneLevel(1)).toBe(false);
+      expect(isMilestoneLevel(4)).toBe(false);
+      expect(isMilestoneLevel(10)).toBe(false);
+    });
+
+    it("getMilestoneReward returns reward for milestone level", () => {
+      const reward = getMilestoneReward(5);
+      expect(reward?.level).toBe(5);
+      expect(reward?.message).toContain("companion");
+      expect(reward?.badge).toBe("🐾");
+    });
+
+    it("getMilestoneReward returns null for non-milestone level", () => {
+      expect(getMilestoneReward(6)).toBeNull();
+      expect(getMilestoneReward(1)).toBeNull();
+    });
+
+    it("getOutfitOptions returns all outfits", () => {
+      const outfits = getOutfitOptions();
+      expect(outfits.length).toBeGreaterThan(0);
+      expect(outfits[0]!.id).toBe("default");
+      expect(outfits[0]!.name).toBe("Default");
+    });
+
+    it("getOutfitById returns outfit or null", () => {
+      expect(getOutfitById("default")?.id).toBe("default");
+      expect(getOutfitById("nonexistent")).toBeNull();
+    });
+
+    // Fun command prompts
+    it("buildRiddlePrompt is under length and mentions answer", () => {
+      const p = buildRiddlePrompt();
+      expect(p).toContain("Answer:");
+      expect(p.length).toBeLessThan(1000);
+    });
+
+    it("buildFortunePrompt is short", () => {
+      const p = buildFortunePrompt();
+      expect(p.length).toBeLessThan(500);
+      expect(p).toContain("fortune");
+    });
+
+    it("buildRatePrompt includes the thing being rated", () => {
+      const p = buildRatePrompt("pineapple pizza");
+      expect(p).toContain("pineapple pizza");
+      expect(p).toContain("1-10");
+    });
+
+    it("buildStoryPrompt includes the user prompt", () => {
+      const p = buildStoryPrompt("a dragon who loves tea");
+      expect(p).toContain("a dragon who loves tea");
+    });
+
+    it("buildWouldYouRatherPrompt includes both options", () => {
+      const p = buildWouldYouRatherPrompt("cats", "dogs");
+      expect(p).toContain("cats");
+      expect(p).toContain("dogs");
+    });
+
+    it("buildTwentyQuestionsPrompt mentions yes/no", () => {
+      const p = buildTwentyQuestionsPrompt();
+      expect(p).toContain("yes/no");
+    });
+
+    it("buildRoastPrompt is gentle and instructs Nova to avoid sensitive traits", () => {
+      const p = buildRoastPrompt("Ada");
+      expect(p).toContain("Ada");
+      expect(p).toContain("gentle");
+      expect(p).toContain("affectionate");
+      expect(p).toContain("Never mention");
     });
   });
 });

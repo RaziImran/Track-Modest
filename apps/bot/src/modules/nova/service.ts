@@ -436,3 +436,140 @@ export function buildRichReply(
 export function feedbackKey(messageId: string): string {
   return `nova:feedback:${messageId}`;
 }
+
+// ───────────────────────────── Interaction features (§41.6) ─────────────────────────────
+
+export const DAILY_CHECKIN_LIMIT = 1;
+export const GIFT_MAX_PER_DAY = 3;
+export const GIFT_BOND_XP = 5;
+
+export const MILESTONE_LEVELS = [3, 5, 7, 9] as const;
+export type MilestoneLevel = (typeof MILESTONE_LEVELS)[number];
+
+export interface MilestoneReward {
+  level: MilestoneLevel;
+  message: string;
+  badge: string;
+}
+
+const MILESTONE_REWARDS: Record<MilestoneLevel, MilestoneReward> = {
+  3: { level: 3, message: "You and Nova are getting close! Here's a friendship badge.", badge: "🤝" },
+  5: { level: 5, message: "Nova considers you a trusted companion. Companion badge unlocked!", badge: "🐾" },
+  7: { level: 7, message: "Best friend status! Nova saves you a special seat. Bestie badge unlocked!", badge: "⭐" },
+  9: { level: 9, message: "Soulbound! Nova's most trusted friend. Legend badge unlocked!", badge: "👑" },
+};
+
+export function isMilestoneLevel(level: number): level is MilestoneLevel {
+  return MILESTONE_LEVELS.includes(level as MilestoneLevel);
+}
+
+export function getMilestoneReward(level: number): MilestoneReward | null {
+  if (!isMilestoneLevel(level)) return null;
+  return MILESTONE_REWARDS[level];
+}
+
+export interface Outfit {
+  id: string;
+  name: string;
+  description: string;
+  portraitUrl: string;
+  unlockCondition: string;
+}
+
+export const NOVA_OUTFITS: Outfit[] = [
+  {
+    id: "default",
+    name: "Default",
+    description: "Nova's classic look.",
+    portraitUrl: "assets/nova/happy_default.svg",
+    unlockCondition: "Always available",
+  },
+  {
+    id: "seasonal_winter",
+    name: "Winter Wrap",
+    description: "Cozy winter outfit for the holiday season.",
+    portraitUrl: "assets/nova/happy_winter.svg",
+    unlockCondition: "Seasonal event",
+  },
+  {
+    id: "achievement_gold",
+    name: "Gold Star",
+    description: "Earned for reaching bond level 9.",
+    portraitUrl: "assets/nova/happy_gold.svg",
+    unlockCondition: "Bond level 9",
+  },
+];
+
+export function getOutfitOptions(): Outfit[] {
+  return NOVA_OUTFITS;
+}
+
+export function getOutfitById(id: string): Outfit | null {
+  return NOVA_OUTFITS.find((o) => o.id === id) ?? null;
+}
+
+export function isFirstMessageOfDay(lastMessageAt: Date | null): boolean {
+  if (!lastMessageAt) return true;
+  const today = new Date().toISOString().slice(0, 10);
+  const lastDay = lastMessageAt.toISOString().slice(0, 10);
+  return lastDay !== today;
+}
+
+export function buildDailyCheckIn(userName: string, memories: string[], quests: string[]): string {
+  const memoryLine = memories.length > 0 ? ` I remember: ${memories.slice(0, 2).join("; ")}.` : "";
+  const questLine = quests.length > 0 ? `\n\nToday's quests:\n${quests.map((q, i) => `${i + 1}. ${q}`).join("\n")}` : "";
+  return `Good ${getTimeOfDayGreeting()}, ${userName}!${memoryLine}${questLine}`;
+}
+
+function getTimeOfDayGreeting(): string {
+  const hour = new Date().getUTCHours();
+  if (hour < 12) return "morning";
+  if (hour < 18) return "afternoon";
+  return "evening";
+}
+
+export function canGiveGift(giftsToday: number): boolean {
+  return giftsToday < GIFT_MAX_PER_DAY;
+}
+
+export function processGift(item: string): { bondXp: number; reaction: string } {
+  const reactions: Record<string, string> = {
+    fish: "Nova loves fresh fish! 🐟 +5 bond XP.",
+    cake: "Yum, cake! Nova's favorite. 🍰 +5 bond XP.",
+    gems: "Sparkly! Nova adds these to her collection. 💎 +5 bond XP.",
+    flowers: "How thoughtful! 🌸 +5 bond XP.",
+    book: "Nova loves a good story. 📖 +5 bond XP.",
+  };
+  const reaction = reactions[item.toLowerCase()] ?? `Nova appreciates the ${item}. +5 bond XP.`;
+  return { bondXp: GIFT_BOND_XP, reaction };
+}
+
+// ───────────────────────────── Fun command prompts (§41.6) ─────────────────────────────
+
+export function buildRiddlePrompt(): string {
+  return "You are Nova. Create an original riddle suitable for all ages. The answer should be something common (an object, animal, or concept). Keep it under 200 characters. End with 'Answer: <the answer>' on the last line.";
+}
+
+export function buildFortunePrompt(): string {
+  return "You are Nova. Tell a short, uplifting fortune for the user. Keep it under 150 characters. Be warm and playful.";
+}
+
+export function buildRatePrompt(thing: string): string {
+  return `You are Nova. Rate "${thing}" on a scale of 1-10 with a short, funny justification. Keep it under 100 characters.`;
+}
+
+export function buildStoryPrompt(prompt: string): string {
+  return `You are Nova. Tell a short, original story (under 300 characters) about: ${prompt}. Be creative and family-friendly.`;
+}
+
+export function buildWouldYouRatherPrompt(optionA: string, optionB: string): string {
+  return `You are Nova. Create a "Would you rather" question: "${optionA}" or "${optionB}". Keep it under 100 characters and family-friendly.`;
+}
+
+export function buildTwentyQuestionsPrompt(): string {
+  return "You are Nova. Think of an object (animal, food, or household item) and tell the user to ask yes/no questions to guess it. Give a hint to start. Keep it under 150 characters.";
+}
+
+export function buildRoastPrompt(userName: string): string {
+  return `You are Nova. Give a friendly, gentle tease of ${userName}. Never mention appearance, identity, religion, politics, health, or sensitive traits. Focus on silly things like loving pineapple on pizza or being bad at video games. Keep it under 120 characters and clearly affectionate.`;
+}

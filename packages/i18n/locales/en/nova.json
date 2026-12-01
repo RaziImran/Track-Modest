@@ -87,5 +87,29 @@
       "diary": "Nova's Diary",
       "persona": "Persona"
     }
+  },
+  "fun": {
+    "riddle": "Here's a riddle for you:\n{riddle}",
+    "fortune": "✨ Nova's fortune for you: {fortune}",
+    "rate": "I rate {thing}: {rating}",
+    "story": "Once upon a time… {story}",
+    "wouldYouRather": "Would you rather… {question}",
+    "twentyQuestions": "I'm thinking of something. {hint} Ask me yes/no questions to guess it!",
+    "roast": "{roast}"
+  },
+  "gift": {
+    "given": "You gave Nova a {item}. {reaction} Bond +{xp} XP!",
+    "limitReached": "Nova's had enough gifts today. Come back tomorrow!",
+    "favourite": "Nova's favourite gift this season is {item}."
+  },
+  "daily": {
+    "greeting": "Good {timeOfDay}, {userName}!{memories}{quests}"
+  },
+  "milestone": {
+    "unlocked": "🎉 Milestone reached! Bond level {level}: {message} {badge}"
+  },
+  "outfit": {
+    "list": "Nova's outfits:\n{outfits}",
+    "changed": "Nova is now wearing: {outfit}."
   }
 }

@@ -3,7 +3,8 @@ import { localizationsFor } from "@modest/i18n";
 import type { BotCommand, CommandContext } from "@modest/shared";
 import { buildPanel } from "@modest/shared";
 import { prisma } from "@modest/db";
-import { novaRepository } from "../deps.js";
+import { generate, type AIRequest } from "@modest/ai";
+import { novaRepository, aiDeps } from "../deps.js";
 import { gamificationRepository } from "../gamificationRepository.js";
 import {
   formatQuestProgress,
@@ -11,7 +12,21 @@ import {
   QUEST_TEMPLATES,
 } from "../gamification.js";
 import { type MemoryFact } from "../service.js";
-import { buildNovaHubData, type Mood } from "../service.js";
+import {
+  buildNovaHubData,
+  type Mood,
+  canGiveGift,
+  processGift,
+  getOutfitOptions,
+  buildRiddlePrompt,
+  buildFortunePrompt,
+  buildRatePrompt,
+  buildStoryPrompt,
+  buildWouldYouRatherPrompt,
+  buildTwentyQuestionsPrompt,
+  buildRoastPrompt,
+  capReply,
+} from "../service.js";
 
 export const novaCommand: BotCommand = {
   data: (() => {
@@ -32,7 +47,22 @@ export const novaCommand: BotCommand = {
       .addSubcommand((s: any) => s.setName("forget").setDescription("Clear all your Nova memories"))
       .addSubcommand((s: any) => s.setName("bond").setDescription("View your Nova bond level, XP, and streak"))
       .addSubcommand((s: any) => s.setName("quests").setDescription("View your daily Nova quests and progress"))
-      .addSubcommand((s: any) => s.setName("hub").setDescription("View your Nova hub panel"));
+      .addSubcommand((s: any) => s.setName("hub").setDescription("View your Nova hub panel"))
+      .addSubcommand((s: any) => s.setName("riddle").setDescription("Ask Nova for a riddle"))
+      .addSubcommand((s: any) => s.setName("fortune").setDescription("Ask Nova for a fortune"))
+      .addSubcommand((s: any) => s.setName("rate").setDescription("Have Nova rate something").addStringOption((o: any) => o.setName("thing").setDescription("Thing to rate").setRequired(true)))
+      .addSubcommand((s: any) => s.setName("story").setDescription("Ask Nova for a story").addStringOption((o: any) => o.setName("prompt").setDescription("Story prompt").setRequired(true)))
+      .addSubcommand((s: any) => s.setName("would-you-rather").setDescription("Nova's would-you-rather question").addStringOption((o: any) => o.setName("a").setDescription("Option A").setRequired(true)).addStringOption((o: any) => o.setName("b").setDescription("Option B").setRequired(true)))
+      .addSubcommand((s: any) => s.setName("20q").setDescription("Play 20 questions with Nova"))
+      .addSubcommand((s: any) => s.setName("roast").setDescription("Ask Nova for a gentle roast of yourself"))
+      .addSubcommand((s: any) => s.setName("gift").setDescription("Give Nova a gift").addStringOption((o: any) => o.setName("item").setDescription("Gift item").setRequired(true).addChoices(
+        { name: "Fish", value: "fish" },
+        { name: "Cake", value: "cake" },
+        { name: "Gems", value: "gems" },
+        { name: "Flowers", value: "flowers" },
+        { name: "Book", value: "book" },
+      )))
+      .addSubcommand((s: any) => s.setName("outfits").setDescription("View Nova's outfits"));
     return b;
   })(),
   module: "nova",
@@ -221,6 +251,96 @@ export const novaCommand: BotCommand = {
         ctx.t,
       );
       await interaction.editReply({ embeds: [embed], components: rows });
+      return;
+    }
+
+    // ───────────────────────────── Fun commands (§41.6) ─────────────────────────────
+    async function runFun(systemPrompt: string, userContent: string): Promise<string> {
+      const request: AIRequest = {
+        feature: "chat",
+        guildId: guild.id,
+        userId: interaction.user.id,
+        model: "chat",
+        system: systemPrompt,
+        contents: [{ type: "text", text: userContent }],
+      };
+      const result = await generate(aiDeps, request);
+      if (result.ok) {
+        return capReply(result.text ?? "")[0] ?? result.text ?? t("nova:error.unknownSubcommand");
+      }
+      return t("nova:error.unknownSubcommand");
+    }
+
+    if (subcommand === "riddle") {
+      const reply = await runFun("You are Nova.", buildRiddlePrompt());
+      await interaction.editReply({ content: t("nova:fun.riddle", { riddle: reply }) });
+      return;
+    }
+
+    if (subcommand === "fortune") {
+      const reply = await runFun("You are Nova.", buildFortunePrompt());
+      await interaction.editReply({ content: t("nova:fun.fortune", { fortune: reply }) });
+      return;
+    }
+
+    if (subcommand === "rate") {
+      const thing = interaction.options.getString("thing", true);
+      const reply = await runFun("You are Nova.", buildRatePrompt(thing));
+      await interaction.editReply({ content: t("nova:fun.rate", { thing, rating: reply }) });
+      return;
+    }
+
+    if (subcommand === "story") {
+      const prompt = interaction.options.getString("prompt", true);
+      const reply = await runFun("You are Nova.", buildStoryPrompt(prompt));
+      await interaction.editReply({ content: t("nova:fun.story", { story: reply }) });
+      return;
+    }
+
+    if (subcommand === "would-you-rather") {
+      const a = interaction.options.getString("a", true);
+      const b = interaction.options.getString("b", true);
+      const reply = await runFun("You are Nova.", buildWouldYouRatherPrompt(a, b));
+      await interaction.editReply({ content: t("nova:fun.wouldYouRather", { question: reply }) });
+      return;
+    }
+
+    if (subcommand === "20q") {
+      const reply = await runFun("You are Nova.", buildTwentyQuestionsPrompt());
+      await interaction.editReply({ content: t("nova:fun.twentyQuestions", { hint: reply }) });
+      return;
+    }
+
+    if (subcommand === "roast") {
+      const userName = interaction.user.displayName ?? interaction.user.username;
+      const reply = await runFun("You are Nova.", buildRoastPrompt(userName));
+      await interaction.editReply({ content: t("nova:fun.roast", { roast: reply }) });
+      return;
+    }
+
+    // ───────────────────────────── Gift (§41.6) ─────────────────────────────
+    if (subcommand === "gift") {
+      const item = interaction.options.getString("item", true);
+      const userId = interaction.user.id;
+      const today = new Date().toISOString().slice(0, 10);
+      const giftKey = `nova:gifts:${guild.id}:${userId}:${today}`;
+      const giftsToday = Number(await aiDeps.redisGet(giftKey)) || 0;
+      if (!canGiveGift(giftsToday)) {
+        await interaction.editReply({ content: t("nova:gift.limitReached") });
+        return;
+      }
+      const { bondXp, reaction } = processGift(item);
+      await gamificationRepository.addBondXp(guild.id, userId, bondXp);
+      await aiDeps.redisIncr(giftKey, 86_400);
+      await interaction.editReply({ content: t("nova:gift.given", { item, reaction, xp: bondXp }) });
+      return;
+    }
+
+    // ───────────────────────────── Outfits (§41.6) ─────────────────────────────
+    if (subcommand === "outfits") {
+      const outfits = getOutfitOptions();
+      const lines = outfits.map((o) => `- ${o.name}: ${o.description}`).join("\n");
+      await interaction.editReply({ content: t("nova:outfit.list", { outfits: lines }) });
       return;
     }
 
