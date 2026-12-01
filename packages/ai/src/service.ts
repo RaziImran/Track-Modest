@@ -14,7 +14,8 @@ export type AIFeature =
   | "quest"
   | "memory"
   | "trivia"
-  | "summary";
+  | "summary"
+  | "copilot";
 
 export type AIModel = "chat" | "fast" | "vision";
 

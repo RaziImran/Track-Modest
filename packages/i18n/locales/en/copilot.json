@@ -1,0 +1,23 @@
+{
+  "copilot": {
+    "error": {
+      "notInServer": "This command can only be used in a server.",
+      "channelSummariesDisabled": "Channel summaries are not enabled in this server. A server owner can enable them with `/settings`.",
+      "notTextChannel": "That channel is not a text channel.",
+      "fetchFailed": "Could not fetch messages from that channel.",
+      "aiFailed": "The AI assistant is temporarily unavailable. Please try again later."
+    },
+    "summarize": {
+      "noMessages": "No messages found in that channel within the requested period.",
+      "title": "Channel summary"
+    },
+    "draft-warning": {
+      "copyButton": "Copy draft",
+      "title": "Draft warning DM"
+    },
+    "explain": {
+      "caseNotFound": "Case #{case} not found in this server.",
+      "title": "Case explanation"
+    }
+  }
+}

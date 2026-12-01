@@ -36,6 +36,7 @@ export type ModuleName =
   | "guardrails"
   | "profile"
   | "nova"
+  | "copilot"
   | "core" | "seasonpass";
 
 export interface CommandContext {
