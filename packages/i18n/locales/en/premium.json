@@ -1,0 +1,11 @@
+{
+  "noGuild": "Premium status is only available inside a server.",
+  "status": {
+    "free": "This server is on the **Free** tier.\n• Social feeds: {{feeds}}\n• Backups kept: {{backups}}\n• Nova text/day: {{novaText}}\nUse `/premium subscribe` to unlock more.",
+    "premium": "This server has **Premium** ✨\n• Unlocked features: {{features}}\n• Social feeds: {{feeds}}\n• Backups kept: {{backups}}\n• Nova text/day: {{novaText}}",
+    "error": "Couldn't check premium status right now. Try again later."
+  },
+  "subscribe": {
+    "info": "Premium is an optional upgrade that adds AI capacity, more feeds and backups, and cosmetic convenience — never moderation or safety.\nSubscribe through Discord's app subscription for this server. Safety features are always free."
+  }
+}

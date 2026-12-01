@@ -37,7 +37,7 @@ export type ModuleName =
   | "profile"
   | "nova"
   | "copilot"
-  | "core" | "seasonpass" | "privacy";
+  | "core" | "seasonpass" | "privacy" | "premium";
 
 export interface CommandContext {
   interaction: unknown;

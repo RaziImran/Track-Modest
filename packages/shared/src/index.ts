@@ -9,3 +9,19 @@ export type { ModuleName, CommandContext, BotCommand } from "./types.js";
 export { z } from "zod";
 export { validateUrl, isPrivateIp, SSRF_TIMEOUT_MS, SSRF_MAX_RESPONSE_BYTES } from "./lib/ssrf.js";
 export { isDiscordCdnUrl } from "./lib/cdn.js";
+export {
+  isPremium,
+  premiumFeatures,
+  canUseFeature,
+  getPremiumLimits,
+  featuresFor,
+  allowsFeature,
+  limitsFor,
+  isPremiumFeature,
+  setPremiumGuilds,
+  PREMIUM_FEATURES,
+  NEVER_PAYWALLED,
+  FREE_LIMITS,
+  PREMIUM_LIMITS,
+} from "./lib/premium.js";
+export type { PremiumFeature, PremiumLimits } from "./lib/premium.js";

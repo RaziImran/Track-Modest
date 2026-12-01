@@ -1,9 +1,15 @@
 import http from "node:http";
+import { initSentry } from "@modest/shared";
 import { registerCommand } from "./core/commandRegistry.js";
 import { pingCommand } from "./commands/ping.js";
-import { buildHealthReport } from "./core/health.js";
+import { checkHealth, setHealthClients } from "./core/health.js";
 import { metricsText } from "./core/metrics.js";
 import { runGracefulShutdown } from "./core/gracefulShutdown.js";
+import { client } from "./client.js";
+import { loadEnv } from "@modest/shared";
+import { prisma } from "@modest/db";
+import { createRedis } from "@modest/shared";
+
 import "./modules/moderation/index.js";
 import "./modules/config/index.js";
 import "./modules/logging/index.js";
@@ -39,6 +45,7 @@ import "./modules/streaks/index.js";
 import "./modules/reminders/index.js";
 import "./modules/guardrails/index.js";
 import "./modules/privacy/index.js";
+import "./modules/premium/index.js";
 import "./modules/tempvoice/index.js";
 import "./modules/tickets/index.js";
 import "./modules/starboard/index.js";
@@ -63,9 +70,25 @@ import "./events/guildCreate.js";
 
 registerCommand(pingCommand, import.meta.url);
 
+const env = loadEnv("bot");
+initSentry(env.SENTRY_DSN, {
+  environment: env.NODE_ENV,
+  release: process.env["npm_package_version"],
+});
+
+const redisClient = createRedis(env.REDIS_URL);
+setHealthClients(redisClient);
+
+await redisClient.connect();
+
+let gatewayReady = false;
+client.once("ready", () => {
+  gatewayReady = true;
+});
+
 const server = http.createServer(async (req, res) => {
   if (req.url === "/healthz") {
-    const report = buildHealthReport(true, true, true);
+    const report = await checkHealth(gatewayReady);
     res.setHeader("content-type", "application/json");
     res.end(JSON.stringify(report));
     return;
@@ -83,14 +106,22 @@ server.listen(Number(process.env["PORT"] ?? 3000));
 
 const shutdown = async () => {
   await runGracefulShutdown({
-    stopAcceptingInteractions: () => {},
-    finishInFlight: async () => {},
+    stopAcceptingInteractions: () => {
+      client.destroy();
+    },
+    finishInFlight: async () => {
+      // Wait for any in-flight interactions to complete
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    },
     closeConnections: async () => {
       server.close();
+      await redisClient.quit();
+      await prisma.$disconnect();
     },
   });
   process.exit(0);
 };
+
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);
 
