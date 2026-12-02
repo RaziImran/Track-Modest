@@ -854,3 +854,13 @@ Decision: Idle-tycoon "goods" use JS number (Float) per spec §26.4 ("Use Float f
 | Deviations | goods=Float + formatGoods suffix (§26.4); orders/clicks/orderDay persisted in ShopkeeperSave.buildings Json (no schema columns); onlineFactor uses task-card variant; premium 12h cap parameterized but resolver unwired; theme UI + view pagination deferred; server-goal weekly aggregation job not wired; Serializable tx re-reads balances to prevent double-spend |
 | Gates | typecheck exit 0 (shopkeeper); eslint 0 errors/0 warnings; vitest 34/34; service.ts 97.57% stmts / 85.29% branch / 100% funcs |
 | Commit | 2f0b3fb |
+
+## GAME-21 (Counting, §43 G13) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Counting channel: ascending numbers, no same user twice in a row; wrong/out-of-order resets to 0; 1 save token per correct contribution, spend a token to save from reset; high score = best count reached (never lowered); per-channel state + per-user tokens persisted in GuildConfig.overrides |
+| Implementation | apps/bot/src/modules/counting/ (service.ts pure, repository.ts, schemas.ts, index.ts MessageCreate+save-button, commands/counting.ts /counting set-channel\|highscore\|tokens, service.test.ts); packages/i18n/locales/en/counting.json; ModuleName += "counting"; bot index.ts + i18n index import |
+| Deviations | module cast `as any` (lead added ModuleName); settings category not added (reads own overrides directly); save tokens accrue per correct contribution; savePending snapshot cleared on correct contribution |
+| Gates | typecheck exit 0; eslint 0 errors; vitest 1643/1643; service.ts 100% stmts / 96.96% branch / 100% funcs |
+| Commit | <PENDING_COMMIT> |

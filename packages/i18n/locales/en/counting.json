@@ -1,0 +1,33 @@
+{
+  "counting": {
+    "title": "Counting",
+    "setChannel": {
+      "success": "Counting channel set to <#{{channelId}}>. Counting starts at 1 — same user may not count twice in a row.",
+      "error": {
+        "noPermission": "You need the **Manage Server** permission to set the counting channel.",
+        "notText": "That is not a text channel."
+      }
+    },
+    "highscore": "Counting channel — current count: {{count}}, high score: {{highScore}}.",
+    "tokens": "{{user}} has {{tokens}} save token(s).",
+    "error": {
+      "notInServer": "This command must be run in a server.",
+      "noChannel": "No counting channel is set on this server. Ask an admin to set one with `/counting set-channel`.",
+      "unknownSubcommand": "Unknown counting subcommand.",
+      "wrongChannel": "This save button belongs to a different counting channel."
+    },
+    "mistake": {
+      "wrongNumber": "❌ <@{{userId}}> said {{guess}}, expected {{expected}}. Count reset to 0.",
+      "sameUser": "❌ <@{{userId}}> counted twice in a row (said {{guess}}). Count reset to 0."
+    },
+    "save": {
+      "button": "💾 Save count (spend 1 token)",
+      "error": {
+        "nothingToSave": "There is no broken count to save right now.",
+        "noTokens": "You have no save tokens to spend."
+      },
+      "success": "✅ <@{{userId}}> spent a save token — count kept at {{count}}. Tokens remaining: {{tokens}}.",
+      "confirmed": "Count saved."
+    }
+  }
+}

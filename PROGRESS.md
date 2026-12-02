@@ -187,7 +187,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [ ] GAME-18 Last Standing (43 G10)
 - [ ] GAME-19 Heist Crew (43 G11)
 - [ ] GAME-20 Server Pet (43 G12)
-- [ ] GAME-21 Counting (43 G13)
+- [x] GAME-21 Counting (43 G13) — <PENDING_COMMIT>
 - [ ] GAME-22 Typing Race (43 G14)
 - [ ] GAME-23 Melody Guess (43 G15)
 - [ ] GAME-24 Nova's Arcade (43 G16)

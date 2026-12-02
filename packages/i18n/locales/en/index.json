@@ -21,6 +21,7 @@ import wordgames from "./wordgames.json" with { type: "json" };
 import trading from "./trading.json" with { type: "json" };
 import gathering from "./gathering.json" with { type: "json" };
 import storyadventure from "./storyadventure.json" with { type: "json" };
+import counting from "./counting.json" with { type: "json" };
 
 export default {
   logging,
@@ -46,4 +47,5 @@ export default {
   trading,
   gathering,
   storyadventure,
+  counting,
 };
