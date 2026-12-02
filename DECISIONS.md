@@ -782,3 +782,13 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gates | typecheck exit 0; eslint 0 errors; full bot suite 1239 passed; service.ts 100% coverage. |
 | Lead | PROGRESS.md GAME-05 tick + commit hash is the lead's job; shared-file edits above are outside this worker's boundary. |
 
+
+## GAME-02 (Trivia, §27.1) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | /trivia [category] [difficulty] [rounds 1-20]; bundled question bank (6 categories, 120 questions); 20s timer with 5s countdown; first correct=3pts, others=1pt; winner coins (100×rounds/5, cap 500), event rep +1; AI question cache (LRU) |
+| Implementation | apps/bot/src/modules/trivia/ (service.ts, repository.ts, schemas.ts, index.ts, commands/trivia.ts, service.test.ts); packages/game-data/src/trivia/*.json (6 files, 20 questions each); packages/i18n/locales/en/trivia.json |
+| JSON import fix | game-data uses `with { type: "json" }` (required by NodeNext); vitest can't parse it, so service.test.ts uses vi.mock("@modest/game-data") with mock question data |
+| Deviations | AI-generated questions optional (cached LRU); question bank works without AI; mini-games not persisted (§27.8) — only GameStat stats |
+| Commit | `8087c7e` |

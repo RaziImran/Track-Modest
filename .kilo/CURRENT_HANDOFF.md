@@ -18,30 +18,36 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, PLAT-06 & PLAT-08 committed)
+## Verified workspace snapshot (2026-12-01, GAME-05 & GAME-02 committed)
 
-- Latest commit: `da1fac3 feat(ui): PLAT-08 accessibility & reduced motion (§39.9)`
-- PLAT-06 complete: ShardingManager entry point (apps/bot/src/sharding.ts) with resolveShardCount + SHARD_COUNT env; audit confirms no module-level cross-guild in-memory state, cross-guild data via Redis/DB, worker REST-only. Commit `57cfba9`.
-- PLAT-08 complete: Per-user ui.reducedMotion setting + resolver; tone icons on panel titles (colour never alone); image alt-text; emoji-only button fallback labels; i18n in packages/i18n/locales/en/ui.json. Commit `da1fac3`.
+- Latest commit: `8087c7e feat(games): GAME-05 Rock-paper-scissors & GAME-02 Trivia (§27.4, §27.1)`
+- GAME-05 (RPS) complete: /rps @opponent or vs bot; secret ephemeral picks + joint reveal; 60s expiry; 30 tests, 100% coverage. Commit `8087c7e`.
+- GAME-02 (Trivia) complete: /trivia [category] [difficulty] [rounds]; 6-category question bank (120 questions); 20s timer; first correct=3pts, others=1pt; winner coins + event rep; 51 tests. Commit `8087c7e`.
+- PLAT-06 complete: ShardingManager entry point. Commit `57cfba9`.
+- PLAT-08 complete: Accessibility & reduced motion. Commit `da1fac3`.
 - PLAT-05 complete: Docker, CI, health endpoints, metrics. Commit `7fc96d7`.
 - PLAT-07 complete: premium tier foundation. Commit `791f3cc` + `1ddee73`.
 - PLAT-04 complete: /forget-me, /my-data, retention jobs, privacy/terms pages. Commit `eb020a8`.
-- PLAT-03 complete: SSRF protection, Discord CDN-only validation, rate limiting, Zod validation, security headers. Commit `65a6954`.
-- PLAT-02 complete: 13 guild settings pages + layout + permissions util. Commit `18bb372`.
-- PLAT-01 complete: Next.js 16 App Router + Auth.js v4 Discord provider. Commit `52d573b`.
+- PLAT-03 complete: SSRF protection, CDN validation, rate limiting, security headers. Commit `65a6954`.
+- PLAT-02 complete: 13 guild settings pages. Commit `18bb372`.
+- PLAT-01 complete: Next.js 16 + Auth.js v4. Commit `52d573b`.
 - MOD-17 complete: Dashboard appeals. Commit `8d2c98a`.
-- Checks: typecheck clean (bot, dashboard, worker, shared), lint clean (warnings only), all tests pass (bot 1209/1209, shared 248/248, dashboard 37/37, worker 18/18).
-- PROGRESS.md: PLAT-01 through PLAT-08 ALL ticked.
-- DECISIONS.md: PLAT-01 through PLAT-08 entries added.
+- Checks: typecheck clean, lint 0 errors, all tests pass (bot 1290/1290, shared 248/248, dashboard 37/37, worker 18/18).
+- PROGRESS.md: PLAT-01–08, GAME-02, GAME-05 ticked.
+- DECISIONS.md: PLAT-01–08, GAME-02, GAME-05 entries added.
 - Uncommitted: PROGRESS.md, DECISIONS.md, CURRENT_HANDOFF.md tracking updates pending commit.
-- Fix-owned paths: apps/bot/src/sharding.ts, apps/bot/src/sharding.test.ts, apps/bot/package.json, packages/shared/src/types.ts, packages/shared/src/ui/{panels.ts,index.ts,accessibility.ts,accessibility.test.ts,panels.test.ts}, packages/i18n/locales/en/ui.json.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- All PLAT cards (PLAT-01 through PLAT-08) are now complete/ticked.
-- Remaining unticked: VOX-01–11, GAME-01–24, HD-01–22, plus PLAT-06/PLAT-08 now ticked.
-- VOX, GAME, HD need Phase 5/4/6 prerequisites (not yet started).
+- GAME-01 (Shopkeeper, §26) — needs Architect step (big-number type decision)
+- GAME-03 (Hangman, word chain, anagram, §27.2) — ready
+- GAME-04 (Tic-tac-toe & connect four, §27.3) — ready
+- GAME-06 (Fishing, mining, foraging, crafting, §27.5) — ready
+- GAME-07 (AI story adventure, §27.6) — ready (AI done)
+- GAME-08 (Trading, §27.7) — ready
+- VOX-01–11 — blocked (needs voice spike T1.11)
+- HD-01–22 — large feature, needs own project
 
 ## New-chat resume checklist
 
