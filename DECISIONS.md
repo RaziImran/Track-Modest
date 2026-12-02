@@ -792,3 +792,21 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | JSON import fix | game-data uses `with { type: "json" }` (required by NodeNext); vitest can't parse it, so service.test.ts uses vi.mock("@modest/game-data") with mock question data |
 | Deviations | AI-generated questions optional (cached LRU); question bank works without AI; mini-games not persisted (§27.8) — only GameStat stats |
 | Commit | `8087c7e` |
+
+## GAME-03 (Hangman, word chain, anagram, §27.2) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | /hangman (letter menus A-M/N-Z or typed, 6 lives, ASCII gallows); /wordchain (last-letter chaining, bundled dictionary, no repeats, 30s turns); /anagram (first to unscramble wins) |
+| Implementation | apps/bot/src/modules/wordgames/ (service.ts, repository.ts, schemas.ts, index.ts, commands/wordgames.ts, service.test.ts); packages/game-data/src/words/english.json (~360 words); packages/i18n/locales/en/wordgames.json |
+| Deviations | Per-channel in-memory state (no persistence per §27.8); dictionary is bundled English word list; typed guesses via MessageCreate listener |
+| Commit | `419e60c` |
+
+## GAME-04 (Tic-tac-toe & connect four, §27.3) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | /tictactoe @opponent, /connect4 @opponent; Accept/Decline challenge (60s); button-rendered boards; 60s turn timeout ? forfeit; vs Nova AI (minimax/depth-limited minimax); win/loss/draw stats + coin reward |
+| Implementation | apps/bot/src/modules/boardgames/ (service.ts, repository.ts, schemas.ts, index.ts, commands/boardgames.ts, service.test.ts); packages/i18n/locales/en/boardgames.json |
+| Deviations | Connect-four board is emoji-grid embed + 7 column buttons (not PNG) because @napi-rs/canvas not installed; daily coin cap tracked in-memory (resets on restart) per §27.8 no-persistence |
+| Commit | `419e60c` |
