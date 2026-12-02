@@ -1,0 +1,156 @@
+{
+  "questions": [
+    {
+      "question": "How many players are on a soccer field for one team?",
+      "options": ["10", "11", "12", "9"],
+      "correctIndex": 1,
+      "explanation": "Each soccer team has 11 players on the field (10 outfield + 1 goalkeeper).",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which sport uses a shuttlecock?",
+      "options": ["Tennis", "Badminton", "Squash", "Table Tennis"],
+      "correctIndex": 1,
+      "explanation": "Badminton is played with a feathered or synthetic shuttlecock.",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "How often are the Summer Olympic Games held?",
+      "options": ["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"],
+      "correctIndex": 2,
+      "explanation": "The Summer Olympics occur every four years (an Olympiad).",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the maximum score in a single frame of ten-pin bowling?",
+      "options": ["10", "20", "30", "40"],
+      "correctIndex": 2,
+      "explanation": "A strike (10) plus the next two rolls (10+10) = 30 points per frame.",
+      "category": "sports",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which country has won the most FIFA World Cups?",
+      "options": ["Germany", "Italy", "Brazil", "Argentina"],
+      "correctIndex": 2,
+      "explanation": "Brazil has won 5 World Cups (1958, 1962, 1970, 1994, 2002).",
+      "category": "sports",
+      "difficulty": "medium"
+    },
+    {
+      "question": "In basketball, how many points is a free throw worth?",
+      "options": ["1", "2", "3", "4"],
+      "correctIndex": 0,
+      "explanation": "A free throw is worth 1 point in basketball.",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the distance of a marathon?",
+      "options": ["42.195 km", "40 km", "35 km", "50 km"],
+      "correctIndex": 0,
+      "explanation": "A marathon is 42.195 kilometers (26.2 miles).",
+      "category": "sports",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which sport is played at Wimbledon?",
+      "options": ["Golf", "Tennis", "Cricket", "Rugby"],
+      "correctIndex": 1,
+      "explanation": "Wimbledon is the oldest and most prestigious tennis tournament.",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "How many innings are in a standard baseball game?",
+      "options": ["7", "8", "9", "10"],
+      "correctIndex": 2,
+      "explanation": "A regulation baseball game consists of 9 innings.",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the diameter of a basketball hoop?",
+      "options": ["16 inches", "18 inches", "20 inches", "22 inches"],
+      "correctIndex": 1,
+      "explanation": "A standard basketball rim has an 18-inch (45.7 cm) diameter.",
+      "category": "sports",
+      "difficulty": "hard"
+    },
+    {
+      "question": "Which country invented golf?",
+      "options": ["England", "Scotland", "United States", "Ireland"],
+      "correctIndex": 1,
+      "explanation": "Modern golf originated in Scotland in the 15th century.",
+      "category": "sports",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What color is the flag shown to indicate the last lap in racing?",
+      "options": ["Red", "Yellow", "White", "Checkered"],
+      "correctIndex": 2,
+      "explanation": "A white flag signals the final lap in many motorsports.",
+      "category": "sports",
+      "difficulty": "medium"
+    },
+    {
+      "question": "How many players are on a volleyball court per team?",
+      "options": ["5", "6", "7", "8"],
+      "correctIndex": 1,
+      "explanation": "Indoor volleyball teams have 6 players on the court.",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which sport uses the term 'love' for zero points?",
+      "options": ["Tennis", "Badminton", "Table Tennis", "All of the above"],
+      "correctIndex": 3,
+      "explanation": "Love means zero in tennis, badminton, and table tennis scoring.",
+      "category": "sports",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What is the name of the trophy awarded to the NHL champion?",
+      "options": ["Stanley Cup", "Lombardi Trophy", "Commissioner's Trophy", "Larry O'Brien Trophy"],
+      "correctIndex": 0,
+      "explanation": "The Stanley Cup is awarded to the NHL playoff champion.",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "In which sport would you perform a slam dunk?",
+      "options": ["Volleyball", "Basketball", "Tennis", "Soccer"],
+      "correctIndex": 1,
+      "explanation": "A slam dunk is a basketball shot where a player jumps and forces the ball through the hoop.",
+      "category": "sports",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the highest break possible in snooker?",
+      "options": ["147", "155", "167", "175"],
+      "correctIndex": 0,
+      "explanation": "A maximum break of 147 is achieved by potting all 15 reds with 15 blacks, then all colors.",
+      "category": "sports",
+      "difficulty": "hard"
+    },
+    {
+      "question": "Which race is known as 'The Greatest Spectacle in Racing'?",
+      "options": ["Daytona 500", "Monaco Grand Prix", "Indianapolis 500", "24 Hours of Le Mans"],
+      "correctIndex": 2,
+      "explanation": "The Indianapolis 500 has been called The Greatest Spectacle in Racing since 1955.",
+      "category": "sports",
+      "difficulty": "medium"
+    },
+    {
+      "question": "How many holes are played in a standard round of golf?",
+      "options": ["9", "18", "27", "36"],
+      "correctIndex": 1,
+      "explanation": "A standard round of golf consists of 18 holes.",
+      "category": "sports",
+      "difficulty": "easy"
+    }
+  ]
+}

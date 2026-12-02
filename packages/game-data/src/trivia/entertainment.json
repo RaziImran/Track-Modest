@@ -1,0 +1,156 @@
+{
+  "questions": [
+    {
+      "question": "Which movie won the first Academy Award for Best Picture?",
+      "options": ["The Jazz Singer", "Wings", "Sunrise", "The Broadway Melody"],
+      "correctIndex": 1,
+      "explanation": "Wings won the first Best Picture Oscar at the 1929 ceremony.",
+      "category": "entertainment",
+      "difficulty": "hard"
+    },
+    {
+      "question": "Who played Iron Man in the Marvel Cinematic Universe?",
+      "options": ["Chris Evans", "Chris Hemsworth", "Robert Downey Jr.", "Mark Ruffalo"],
+      "correctIndex": 2,
+      "explanation": "Robert Downey Jr. portrayed Tony Stark/Iron Man from 2008 to 2019.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the highest-grossing film of all time (unadjusted)?",
+      "options": ["Avatar", "Avengers: Endgame", "Titanic", "Star Wars: The Force Awakens"],
+      "correctIndex": 0,
+      "explanation": "Avatar (2009) holds the record at over $2.9 billion worldwide.",
+      "category": "entertainment",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which band performed 'Bohemian Rhapsody'?",
+      "options": ["The Beatles", "Queen", "Led Zeppelin", "Pink Floyd"],
+      "correctIndex": 1,
+      "explanation": "Queen released Bohemian Rhapsody in 1975, written by Freddie Mercury.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Who directed 'Pulp Fiction'?",
+      "options": ["Martin Scorsese", "Steven Spielberg", "Quentin Tarantino", "Christopher Nolan"],
+      "correctIndex": 2,
+      "explanation": "Quentin Tarantino wrote and directed Pulp Fiction (1994).",
+      "category": "entertainment",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What is the name of Harry Potter's owl?",
+      "options": ["Hedwig", "Errol", "Pigwidgeon", "Hermes"],
+      "correctIndex": 0,
+      "explanation": "Hedwig is Harry's snowy owl, a gift from Hagrid.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which TV series is set in the fictional town of Springfield?",
+      "options": ["Family Guy", "The Simpsons", "South Park", "Futurama"],
+      "correctIndex": 1,
+      "explanation": "The Simpsons has been set in Springfield since 1989.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Who wrote the 'Harry Potter' book series?",
+      "options": ["J.R.R. Tolkien", "C.S. Lewis", "J.K. Rowling", "George R.R. Martin"],
+      "correctIndex": 2,
+      "explanation": "J.K. Rowling published the first Harry Potter book in 1997.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What was the first feature-length animated film?",
+      "options": ["Snow White and the Seven Dwarfs", "Pinocchio", "Fantasia", "Bambi"],
+      "correctIndex": 0,
+      "explanation": "Disney's Snow White (1937) was the first cel-animated feature film.",
+      "category": "entertainment",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which actor played Jack Dawson in Titanic?",
+      "options": ["Brad Pitt", "Leonardo DiCaprio", "Tom Cruise", "Johnny Depp"],
+      "correctIndex": 1,
+      "explanation": "Leonardo DiCaprio starred as Jack in the 1997 film Titanic.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the name of the fictional metal in Black Panther's suit?",
+      "options": ["Adamantium", "Vibranium", "Mithril", "Uru"],
+      "correctIndex": 1,
+      "explanation": "Vibranium is the rare metal found in Wakanda in the Marvel Universe.",
+      "category": "entertainment",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which streaming service produced 'Stranger Things'?",
+      "options": ["Amazon Prime", "Hulu", "Netflix", "Disney+"],
+      "correctIndex": 2,
+      "explanation": "Stranger Things is a Netflix original series debuting in 2016.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Who composed the score for 'Star Wars'?",
+      "options": ["Hans Zimmer", "John Williams", "Howard Shore", "Danny Elfman"],
+      "correctIndex": 1,
+      "explanation": "John Williams composed the iconic Star Wars scores.",
+      "category": "entertainment",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What year was the first iPhone released?",
+      "options": ["2005", "2007", "2009", "2010"],
+      "correctIndex": 1,
+      "explanation": "The original iPhone was announced January 9, 2007 and released June 29, 2007.",
+      "category": "entertainment",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which video game series features a character named Link?",
+      "options": ["Mario", "Sonic", "The Legend of Zelda", "Metroid"],
+      "correctIndex": 2,
+      "explanation": "Link is the protagonist of The Legend of Zelda series.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the longest-running animated TV series?",
+      "options": ["South Park", "The Simpsons", "Family Guy", "SpongeBob SquarePants"],
+      "correctIndex": 1,
+      "explanation": "The Simpsons has aired since 1989 with over 700 episodes.",
+      "category": "entertainment",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which actress played Hermione Granger in Harry Potter?",
+      "options": ["Emma Watson", "Emma Stone", "Emma Roberts", "Emma Thompson"],
+      "correctIndex": 0,
+      "explanation": "Emma Watson portrayed Hermione in all eight Harry Potter films.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What was the first video game ever created?",
+      "options": ["Pong", "Spacewar!", "Tennis for Two", "Computer Space"],
+      "correctIndex": 2,
+      "explanation": "Tennis for Two (1958) is considered the first interactive electronic game.",
+      "category": "entertainment",
+      "difficulty": "hard"
+    },
+    {
+      "question": "Which Disney movie features the song 'Let It Go'?",
+      "options": ["Moana", "Tangled", "Frozen", "Brave"],
+      "correctIndex": 2,
+      "explanation": "Let It Go is from Frozen (2013), performed by Idina Menzel.",
+      "category": "entertainment",
+      "difficulty": "easy"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "question": "What is the chemical symbol for gold?",
+    "options": ["Au", "Ag", "Go", "Gd"],
+    "correctIndex": 0,
+    "explanation": "Gold's symbol Au comes from the Latin word 'aurum'.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many continents are there on Earth?",
+    "options": ["5", "6", "7", "8"],
+    "correctIndex": 2,
+    "explanation": "The seven continents are Africa, Antarctica, Asia, Europe, North America, Oceania, and South America.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the largest planet in our solar system?",
+    "options": ["Saturn", "Jupiter", "Neptune", "Uranus"],
+    "correctIndex": 1,
+    "explanation": "Jupiter is more than twice as massive as all other planets combined.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which element has the atomic number 1?",
+    "options": ["Helium", "Hydrogen", "Lithium", "Oxygen"],
+    "correctIndex": 1,
+    "explanation": "Hydrogen is the lightest and most abundant element in the universe.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the capital city of Australia?",
+    "options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+    "correctIndex": 2,
+    "explanation": "Canberra was chosen as the capital in 1908 as a compromise between Sydney and Melbourne.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many sides does a hexagon have?",
+    "options": ["5", "6", "7", "8"],
+    "correctIndex": 1,
+    "explanation": "A hexagon is a six-sided polygon.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the hardest natural substance on Earth?",
+    "options": ["Gold", "Iron", "Diamond", "Platinum"],
+    "correctIndex": 2,
+    "explanation": "Diamond scores 10 on the Mohs hardness scale.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which ocean is the largest by surface area?",
+    "options": ["Atlantic", "Indian", "Arctic", "Pacific"],
+    "correctIndex": 3,
+    "explanation": "The Pacific Ocean covers about 63 million square miles.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What gas makes up about 78% of Earth's atmosphere?",
+    "options": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Argon"],
+    "correctIndex": 1,
+    "explanation": "Nitrogen is the most abundant gas in Earth's atmosphere.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many legs does a spider have?",
+    "options": ["6", "8", "10", "12"],
+    "correctIndex": 1,
+    "explanation": "Spiders are arachnids, which have eight legs.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the smallest prime number?",
+    "options": ["0", "1", "2", "3"],
+    "correctIndex": 2,
+    "explanation": "2 is the smallest and only even prime number.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "options": ["Venus", "Mars", "Jupiter", "Mercury"],
+    "correctIndex": 1,
+    "explanation": "Mars appears red due to iron oxide (rust) on its surface.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the freezing point of water in Celsius?",
+    "options": ["0°C", "32°C", "100°C", "-10°C"],
+    "correctIndex": 0,
+    "explanation": "Water freezes at 0 degrees Celsius (32°F) at standard pressure.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many bones are in the adult human body?",
+    "options": ["206", "208", "210", "212"],
+    "correctIndex": 0,
+    "explanation": "Adults have 206 bones; babies are born with about 270 that fuse together.",
+    "category": "general",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the currency of Japan?",
+    "options": ["Yuan", "Won", "Yen", "Ringgit"],
+    "correctIndex": 2,
+    "explanation": "The Japanese Yen (JPY) has been the currency since 1871.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which organ pumps blood through the human body?",
+    "options": ["Liver", "Heart", "Lungs", "Brain"],
+    "correctIndex": 1,
+    "explanation": "The heart is a muscular organ that pumps blood through the circulatory system.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the tallest mountain in the world?",
+    "options": ["K2", "Mount Everest", "Kangchenjunga", "Lhotse"],
+    "correctIndex": 1,
+    "explanation": "Mount Everest reaches 8,848.86 meters (29,031.7 ft) above sea level.",
+    "category": "general",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many time zones are there in the world?",
+    "options": ["12", "24", "36", "48"],
+    "correctIndex": 1,
+    "explanation": "There are 24 standard time zones, each roughly 15 degrees of longitude wide.",
+    "category": "general",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the chemical formula for table salt?",
+    "options": ["NaCl", "KCl", "CaCl2", "MgCl2"],
+    "correctIndex": 0,
+    "explanation": "Sodium chloride (NaCl) is common table salt.",
+    "category": "general",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which country has the most islands?",
+    "options": ["Indonesia", "Philippines", "Sweden", "Canada"],
+    "correctIndex": 2,
+    "explanation": "Sweden has over 267,000 islands, the most of any country.",
+    "category": "general",
+    "difficulty": "hard"
+  }
+]

@@ -217,6 +217,9 @@ importers:
       '@modest/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@modest/game-data':
+        specifier: workspace:*
+        version: link:../../packages/game-data
       '@modest/shared':
         specifier: workspace:*
         version: link:../../packages/shared

@@ -1,0 +1,8 @@
+{
+  "error": {
+    "notInServer": "This command can only be used inside a server.",
+    "disabled": "Rock-paper-scissors is disabled on this server.",
+    "self": "You can't challenge yourself — pick another player or omit the opponent to play the bot.",
+    "botOpponent": "You can't challenge a bot as an opponent. Omit the opponent to play against the bot instead."
+  }
+}

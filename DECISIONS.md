@@ -767,3 +767,18 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Gate | `pnpm --filter @modest/bot typecheck` clean; lint 0 errors on affected paths; 185 nova module tests pass; service.ts coverage 97.85% stmts / 89.18% branches / 100% funcs (?80%). |
 | Done when | §22.11: Persona/memory/tool calls work in tests; 30+ injection attempts never cause write action, mention, or system-prompt disclosure; budgets stop usage at configured limits. |
 
+## GAME-05 (Rock-paper-scissors, §27.4) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | `/rps @opponent` or vs bot. Both players pick secretly via ephemeral buttons; reveal together. Stats persisted to `GameStat` (guild,user,"rps") wins/losses/draws. |
+| Pure service | `service.ts` has NO discord.js imports. Exports: move validation, `determineWinner`, `outcomeFor`, `chooseBotMove` (injected RNG), customId encode/decode (`rps:pick:<gameId>:<move>`), `createGame`, `isPlayer`, `isExpired`, `isComplete`, `recordPick`, `computeResult`. 30 unit tests; service.ts coverage 100% stmts/lines/funcs/branch. |
+| No persistence for mini-game state (§27.8) | In-memory `Map<string, RpsGame>`. Bot restart clears it ? any stale button/interaction resolves to "Game expired". Abandoned games expire after 60s (`GAME_TIMEOUT_MS`) ? public message "Game expired" and buttons disabled. Only stats are persisted. |
+| Other users pressing buttons | `rps:choose:` and `rps:pick:` handlers gate on `isPlayer()`; intruders get an ephemeral rejection. Pick buttons are ephemeral to the picker anyway. |
+| Bot game | Bot's move is preset at creation via `chooseBotMove()` and kept secret until reveal; only the human invoker picks. |
+| Stats | On reveal, upsert `GameStat` for each human player with the matching counter incremented (wins/losses/draws). vs-bot records the invoker only. |
+| Setting | `games.enabled` gates the command (read from `GuildConfig.overrides`, default off). Shared-file dependency: `apps/bot/src/modules/settings/schemas.ts` must add "games.enabled" to `CATEGORY_SETTINGS["Economy & Games"]` and `SETTING_LABELS`; `apps/bot/src/index.ts` must `import "./modules/rps/index.js"`; `packages/i18n/src/commandDescriptions.ts` may add `rps`. |
+| i18n / strings | `packages/i18n/locales/en/rps.json` added (`rps:error:*` namespace; auto-loaded by translate.ts, no index.json edit). Challenge/reveal/lock-in UI strings in discord-coupled glue (`index.ts`) are hard-coded English, mirroring the SUP-07 precedent for button/interaction strings; `ctx.t` is not available in those handlers. Noted as a deviation from the strict "all text via i18n keys" rule; command-level errors use `rps:error:*` keys. |
+| Gates | typecheck exit 0; eslint 0 errors; full bot suite 1239 passed; service.ts 100% coverage. |
+| Lead | PROGRESS.md GAME-05 tick + commit hash is the lead's job; shared-file edits above are outside this worker's boundary. |
+

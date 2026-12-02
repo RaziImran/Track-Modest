@@ -1,0 +1,27 @@
+{
+  "trivia": {
+    "title": "🧠 Trivia",
+    "started": "Trivia game started! Category: {{category}}, Difficulty: {{difficulty}}, Rounds: {{rounds}}",
+    "roundTitle": "Round {{current}}/{{total}}",
+    "question": "**{{question}}**",
+    "timeRemaining": "⏱ {{seconds}}s remaining",
+    "timesUp": "⌛ Time's up!",
+    "correctAnswer": "✅ Correct answer: **{{answer}}**",
+    "correct": "✅ Correct! +{{points}} pts{{first}}",
+    "incorrect": "❌ Incorrect.",
+    "firstBonus": " 🥇 **First correct!**",
+    "alreadyAnswered": "You already answered this round.",
+    "roundOver": "This round has ended.",
+    "gameExpired": "⌛ This game expired (or the bot restarted). Start a new `/trivia`.",
+    "notInServer": "This command must be run in a server.",
+    "disabled": "Trivia is disabled on this server.",
+    "noQuestions": "No questions available for that category/difficulty. Try another combination.",
+    "winner": "🏆 **Winner:** <@{{userId}> with **{{points}}** points! +{{coins}} coins!",
+    "draw": "🏁 **It's a draw!** {{coins}} coins to the first winner.",
+    "noScores": "🏁 Game over — no points scored.",
+    "scoreboard": "**📊 Scoreboard:**",
+    "scoreEntry": "{{medal}} <@{{userId}> — {{points}} pts",
+    "error:notInServer": "This command must be run in a server.",
+    "error:disabled": "Trivia is disabled on this server."
+  }
+}

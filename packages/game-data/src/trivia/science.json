@@ -1,0 +1,154 @@
+[
+  {
+    "question": "What is the speed of light in vacuum?",
+    "options": ["299,792,458 m/s", "150,000,000 m/s", "500,000,000 m/s", "1,000,000,000 m/s"],
+    "correctIndex": 0,
+    "explanation": "The speed of light in vacuum is exactly 299,792,458 meters per second.",
+    "category": "science",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the powerhouse of the cell?",
+    "options": ["Nucleus", "Mitochondria", "Ribosome", "Chloroplast"],
+    "correctIndex": 1,
+    "explanation": "Mitochondria generate most of the cell's supply of ATP, used as a source of chemical energy.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which planet has the most moons?",
+    "options": ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    "correctIndex": 1,
+    "explanation": "Saturn has 146 confirmed moons as of 2023, more than Jupiter's 95.",
+    "category": "science",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the most abundant element in the universe?",
+    "options": ["Helium", "Oxygen", "Hydrogen", "Carbon"],
+    "correctIndex": 2,
+    "explanation": "Hydrogen makes up about 75% of the elemental mass of the universe.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What force keeps planets in orbit around the Sun?",
+    "options": ["Electromagnetic", "Strong nuclear", "Gravity", "Weak nuclear"],
+    "correctIndex": 2,
+    "explanation": "Gravity is the attractive force between masses that governs orbital motion.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the chemical symbol for silver?",
+    "options": ["Si", "Ag", "Au", "Sv"],
+    "correctIndex": 1,
+    "explanation": "Ag comes from the Latin word 'argentum' meaning silver.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many chromosomes do humans typically have?",
+    "options": ["44", "46", "48", "50"],
+    "correctIndex": 1,
+    "explanation": "Humans have 23 pairs of chromosomes, totaling 46.",
+    "category": "science",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the boiling point of water at sea level?",
+    "options": ["90°C", "100°C", "110°C", "120°C"],
+    "correctIndex": 1,
+    "explanation": "Water boils at 100°C (212°F) at standard atmospheric pressure.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which gas do plants absorb during photosynthesis?",
+    "options": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+    "correctIndex": 2,
+    "explanation": "Plants absorb CO2 and release O2 during photosynthesis.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the nearest star to Earth (excluding the Sun)?",
+    "options": ["Alpha Centauri A", "Proxima Centauri", "Sirius", "Barnard's Star"],
+    "correctIndex": 1,
+    "explanation": "Proxima Centauri is about 4.24 light-years from Earth.",
+    "category": "science",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What particle has a positive charge?",
+    "options": ["Electron", "Neutron", "Proton", "Photon"],
+    "correctIndex": 2,
+    "explanation": "Protons have a positive charge, electrons negative, neutrons neutral.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the largest organ in the human body?",
+    "options": ["Liver", "Brain", "Skin", "Intestines"],
+    "correctIndex": 2,
+    "explanation": "The skin is the body's largest organ by surface area and weight.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the process by which plants make their own food?",
+    "options": ["Respiration", "Photosynthesis", "Transpiration", "Fermentation"],
+    "correctIndex": 1,
+    "explanation": "Photosynthesis converts light energy into chemical energy (glucose).",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which blood type is the universal donor?",
+    "options": ["A+", "B-", "O-", "AB+"],
+    "correctIndex": 2,
+    "explanation": "O-negative blood can be given to recipients of any blood type.",
+    "category": "science",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the half-life of Carbon-14?",
+    "options": ["5,730 years", "1,000 years", "50,000 years", "100,000 years"],
+    "correctIndex": 0,
+    "explanation": "Carbon-14 decays with a half-life of about 5,730 years, used in radiocarbon dating.",
+    "category": "science",
+    "difficulty": "hard"
+  },
+  {
+    "question": "What is the most abundant gas in Earth's atmosphere?",
+    "options": ["Oxygen", "Nitrogen", "Argon", "Carbon Dioxide"],
+    "correctIndex": 1,
+    "explanation": "Nitrogen makes up about 78% of Earth's atmosphere by volume.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which scientist developed the theory of general relativity?",
+    "options": ["Isaac Newton", "Albert Einstein", "Niels Bohr", "Galileo Galilei"],
+    "correctIndex": 1,
+    "explanation": "Einstein published the general theory of relativity in 1915.",
+    "category": "science",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What is the pH of pure water?",
+    "options": ["6", "7", "8", "5"],
+    "correctIndex": 1,
+    "explanation": "Pure water has a neutral pH of 7 at 25°C.",
+    "category": "science",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What type of bond involves sharing electrons?",
+    "options": ["Ionic", "Covalent", "Metallic", "Hydrogen"],
+    "correctIndex": 1,
+    "explanation": "Covalent bonds form when atoms share electron pairs.",
+    "category": "science",
+    "difficulty": "medium"
+  }
+]

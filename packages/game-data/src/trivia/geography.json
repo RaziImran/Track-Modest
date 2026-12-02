@@ -1,0 +1,156 @@
+{
+  "questions": [
+    {
+      "question": "What is the longest river in the world?",
+      "options": ["Amazon", "Nile", "Yangtze", "Mississippi"],
+      "correctIndex": 1,
+      "explanation": "The Nile River is approximately 6,650 km (4,130 miles) long.",
+      "category": "geography",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which country has the largest land area?",
+      "options": ["Canada", "China", "Russia", "United States"],
+      "correctIndex": 2,
+      "explanation": "Russia covers about 17.1 million square kilometers.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the capital of Brazil?",
+      "options": ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"],
+      "correctIndex": 2,
+      "explanation": "Brasília became the capital of Brazil in 1960, replacing Rio de Janeiro.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which desert is the largest hot desert in the world?",
+      "options": ["Gobi", "Arabian", "Sahara", "Kalahari"],
+      "correctIndex": 2,
+      "explanation": "The Sahara Desert covers about 9.2 million square kilometers.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "How many Great Lakes are there?",
+      "options": ["3", "4", "5", "6"],
+      "correctIndex": 2,
+      "explanation": "The five Great Lakes are Superior, Michigan, Huron, Erie, and Ontario.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which continent has no permanent human population?",
+      "options": ["Antarctica", "Australia", "Europe", "South America"],
+      "correctIndex": 0,
+      "explanation": "Antarctica has no permanent residents, only seasonal researchers.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the smallest country in the world by land area?",
+      "options": ["Monaco", "Nauru", "Vatican City", "San Marino"],
+      "correctIndex": 2,
+      "explanation": "Vatican City is about 0.44 square kilometers (0.17 sq mi).",
+      "category": "geography",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which mountain range separates Europe and Asia?",
+      "options": ["Andes", "Rockies", "Ural Mountains", "Himalayas"],
+      "correctIndex": 2,
+      "explanation": "The Ural Mountains form a natural boundary between Europe and Asia.",
+      "category": "geography",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What is the deepest point in the ocean?",
+      "options": ["Mariana Trench", "Tonga Trench", "Philippine Trench", "Kuril–Kamchatka Trench"],
+      "correctIndex": 0,
+      "explanation": "The Challenger Deep in the Mariana Trench reaches about 10,924 meters.",
+      "category": "geography",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Which country has the most volcanoes?",
+      "options": ["Japan", "Indonesia", "United States", "Italy"],
+      "correctIndex": 1,
+      "explanation": "Indonesia has about 130 active volcanoes, the most of any country.",
+      "category": "geography",
+      "difficulty": "hard"
+    },
+    {
+      "question": "What is the capital of Canada?",
+      "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+      "correctIndex": 2,
+      "explanation": "Ottawa has been the capital of Canada since 1857.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which sea is the saltiest?",
+      "options": ["Dead Sea", "Red Sea", "Mediterranean Sea", "Caribbean Sea"],
+      "correctIndex": 0,
+      "explanation": "The Dead Sea has a salinity of about 34%, nearly 10 times ocean water.",
+      "category": "geography",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What is the largest island in the world?",
+      "options": ["New Guinea", "Borneo", "Madagascar", "Greenland"],
+      "correctIndex": 3,
+      "explanation": "Greenland is the world's largest island at 2.16 million sq km.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which river flows through the Grand Canyon?",
+      "options": ["Colorado River", "Rio Grande", "Mississippi River", "Columbia River"],
+      "correctIndex": 0,
+      "explanation": "The Colorado River carved the Grand Canyon over millions of years.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What is the northernmost capital city in the world?",
+      "options": ["Oslo", "Stockholm", "Helsinki", "Reykjavik"],
+      "correctIndex": 3,
+      "explanation": "Reykjavik, Iceland is at 64°08'N latitude.",
+      "category": "geography",
+      "difficulty": "hard"
+    },
+    {
+      "question": "Which African country was formerly called Abyssinia?",
+      "options": ["Ethiopia", "Egypt", "Sudan", "Somalia"],
+      "correctIndex": 0,
+      "explanation": "Ethiopia was historically known as Abyssinia.",
+      "category": "geography",
+      "difficulty": "hard"
+    },
+    {
+      "question": "What is the name of the line at 0° latitude?",
+      "options": ["Prime Meridian", "Equator", "Tropic of Cancer", "International Date Line"],
+      "correctIndex": 1,
+      "explanation": "The Equator divides Earth into Northern and Southern Hemispheres.",
+      "category": "geography",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which country has the most time zones?",
+      "options": ["Russia", "United States", "France", "United Kingdom"],
+      "correctIndex": 2,
+      "explanation": "France has 12 time zones due to its overseas territories.",
+      "category": "geography",
+      "difficulty": "hard"
+    },
+    {
+      "question": "What is the capital of New Zealand?",
+      "options": ["Auckland", "Wellington", "Christchurch", "Hamilton"],
+      "correctIndex": 1,
+      "explanation": "Wellington has been the capital since 1865.",
+      "category": "geography",
+      "difficulty": "easy"
+    }
+  ]
+}

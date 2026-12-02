@@ -1,0 +1,154 @@
+[
+  {
+    "question": "In which year did World War II end?",
+    "options": ["1943", "1945", "1947", "1950"],
+    "correctIndex": 1,
+    "explanation": "World War II ended in 1945 with the surrender of Germany and Japan.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Who was the first President of the United States?",
+    "options": ["Thomas Jefferson", "John Adams", "George Washington", "Benjamin Franklin"],
+    "correctIndex": 2,
+    "explanation": "George Washington served as the first U.S. President from 1789 to 1797.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which ancient wonder was located in Alexandria, Egypt?",
+    "options": ["Hanging Gardens", "Lighthouse of Alexandria", "Colossus of Rhodes", "Temple of Artemis"],
+    "correctIndex": 1,
+    "explanation": "The Lighthouse of Alexandria was one of the Seven Wonders of the Ancient World.",
+    "category": "history",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What year did the Titanic sink?",
+    "options": ["1909", "1912", "1915", "1918"],
+    "correctIndex": 1,
+    "explanation": "The RMS Titanic sank on April 15, 1912, after hitting an iceberg.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Who painted the Mona Lisa?",
+    "options": ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Michelangelo"],
+    "correctIndex": 2,
+    "explanation": "Leonardo da Vinci painted the Mona Lisa in the early 16th century.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which empire built Machu Picchu?",
+    "options": ["Aztec", "Maya", "Inca", "Olmec"],
+    "correctIndex": 2,
+    "explanation": "The Inca Empire built Machu Picchu in the 15th century.",
+    "category": "history",
+    "difficulty": "medium"
+  },
+  {
+    "question": "In which year did the Berlin Wall fall?",
+    "options": ["1987", "1989", "1991", "1993"],
+    "correctIndex": 1,
+    "explanation": "The Berlin Wall fell on November 9, 1989.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Who wrote 'Romeo and Juliet'?",
+    "options": ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"],
+    "correctIndex": 1,
+    "explanation": "William Shakespeare wrote Romeo and Juliet in the late 16th century.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What was the first country to grant women the right to vote?",
+    "options": ["United States", "New Zealand", "United Kingdom", "Finland"],
+    "correctIndex": 1,
+    "explanation": "New Zealand granted women the right to vote in 1893.",
+    "category": "history",
+    "difficulty": "hard"
+  },
+  {
+    "question": "Which ancient civilization built the pyramids of Giza?",
+    "options": ["Mesopotamian", "Egyptian", "Greek", "Roman"],
+    "correctIndex": 1,
+    "explanation": "The ancient Egyptians built the pyramids of Giza around 2560 BCE.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Who was the first person to walk on the Moon?",
+    "options": ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "Michael Collins"],
+    "correctIndex": 1,
+    "explanation": "Neil Armstrong stepped onto the Moon on July 20, 1969.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which war was fought between 1914 and 1918?",
+    "options": ["World War II", "World War I", "Korean War", "Vietnam War"],
+    "correctIndex": 1,
+    "explanation": "World War I lasted from 1914 to 1918.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What was the name of the first artificial satellite?",
+    "options": ["Explorer 1", "Sputnik 1", "Vanguard 1", "Luna 1"],
+    "correctIndex": 1,
+    "explanation": "Sputnik 1 was launched by the Soviet Union on October 4, 1957.",
+    "category": "history",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Who discovered penicillin?",
+    "options": ["Marie Curie", "Alexander Fleming", "Louis Pasteur", "Robert Koch"],
+    "correctIndex": 1,
+    "explanation": "Alexander Fleming discovered penicillin in 1928.",
+    "category": "history",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which document begins with 'We the People'?",
+    "options": ["Declaration of Independence", "U.S. Constitution", "Bill of Rights", "Magna Carta"],
+    "correctIndex": 1,
+    "explanation": "The Preamble to the U.S. Constitution begins with 'We the People'.",
+    "category": "history",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What year did the French Revolution begin?",
+    "options": ["1776", "1789", "1804", "1815"],
+    "correctIndex": 1,
+    "explanation": "The French Revolution began in 1789 with the storming of the Bastille.",
+    "category": "history",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Who was the first Emperor of Rome?",
+    "options": ["Julius Caesar", "Augustus", "Nero", "Constantine"],
+    "correctIndex": 1,
+    "explanation": "Augustus (Octavian) became the first Roman Emperor in 27 BCE.",
+    "category": "history",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Which pandemic occurred in 1918-1919?",
+    "options": ["Black Death", "Spanish Flu", "Cholera", "HIV/AIDS"],
+    "correctIndex": 1,
+    "explanation": "The 1918 influenza pandemic (Spanish Flu) killed an estimated 50 million people.",
+    "category": "history",
+    "difficulty": "medium"
+  },
+  {
+    "question": "What was the Silk Road?",
+    "options": ["A fabric trade route", "A network of trade routes connecting East and West", "A road made of silk", "A Chinese imperial highway"],
+    "correctIndex": 1,
+    "explanation": "The Silk Road was a network of trade routes connecting China with the Mediterranean.",
+    "category": "history",
+    "difficulty": "medium"
+  }
+]

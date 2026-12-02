@@ -45,6 +45,7 @@ export const commandDescriptions: CommandDescriptionMap = {
   friend: { en: "Manage friends and send gifts." },
   seasonpass: { en: "View your season pass progress." },
   collections: { en: "View your badge and item collections." },
+  trivia: { en: "Start a trivia game with categories, difficulty, and rounds." },
 };
 
 /**
