@@ -1,0 +1,35 @@
+{
+  "clickPowerBase": 1,
+  "globalMult": 1,
+  "producers": [
+    { "key": "mixer", "name": "Hand Mixer", "emoji": "🥣", "baseCost": 15, "baseRate": 0.1, "unlock": { "type": "start" } },
+    { "key": "oven", "name": "Brick Oven", "emoji": "🔥", "baseCost": 100, "baseRate": 1, "unlock": { "type": "start" } },
+    { "key": "baker", "name": "Apprentice Baker", "emoji": "👨‍🍳", "baseCost": 1100, "baseRate": 8, "unlock": { "type": "buildings", "buildingKey": "oven", "count": 5 } },
+    { "key": "bakery_line", "name": "Production Line", "emoji": "🏭", "baseCost": 12000, "baseRate": 47, "unlock": { "type": "buildings", "buildingKey": "baker", "count": 5 } },
+    { "key": "factory", "name": "Pastry Factory", "emoji": "🏗️", "baseCost": 130000, "baseRate": 260, "unlock": { "type": "buildings", "buildingKey": "bakery_line", "count": 5 } },
+    { "key": "delivery", "name": "Delivery Fleet", "emoji": "🚚", "baseCost": 1400000, "baseRate": 1400, "unlock": { "type": "buildings", "buildingKey": "factory", "count": 5 } },
+    { "key": "franchise", "name": "Franchise", "emoji": "🏪", "baseCost": 20000000, "baseRate": 7800, "unlock": { "type": "buildings", "buildingKey": "delivery", "count": 5 } },
+    { "key": "galactic", "name": "Interstellar Kitchen", "emoji": "🛰️", "baseCost": 330000000, "baseRate": 44000, "unlock": { "type": "prestige", "prestige": 1 } }
+  ],
+  "upgrades": [
+    { "key": "better_flour", "name": "Better Flour", "description": "Ovens produce twice as fast.", "cost": 1000, "effect": { "type": "buildingMultiplier", "target": "oven", "multiplier": 2 }, "requirement": { "buildingKey": "oven", "count": 1 } },
+    { "key": "sharp_knives", "name": "Sharp Knives", "description": "Bake power is doubled.", "cost": 500, "effect": { "type": "clickMultiplier", "multiplier": 2 }, "requirement": { "clicks": 100 } },
+    { "key": "marketing_1", "name": "Marketing", "description": "Sell price increased by 10%.", "cost": 5000, "effect": { "type": "sellPriceBonus", "bonus": 0.1 }, "requirement": { "lifetime": 10000 } },
+    { "key": "night_shift", "name": "Night Shift", "description": "Offline production raised to 65%.", "cost": 50000, "effect": { "type": "offlineFactor", "bonus": 0.65 }, "requirement": { "buildingKey": "baker", "count": 1 } },
+    { "key": "synergy_bakers_ovens", "name": "Kitchen Synergy", "description": "Bakers gain +1% output per oven.", "cost": 100000, "effect": { "type": "synergy", "target": "baker", "perBuilding": "oven", "perPercent": 0.01 }, "requirement": { "buildingKey": "baker", "count": 15 } }
+  ],
+  "themes": {
+    "bakery": { "name": "Bakery", "goodsLabel": "goods", "goodsEmoji": "🥐" },
+    "cafe": { "name": "Café", "goodsLabel": "drinks", "goodsEmoji": "☕" },
+    "potion": { "name": "Potion Shop", "goodsLabel": "potions", "goodsEmoji": "🧪" },
+    "space": { "name": "Space Station", "goodsLabel": "cargo", "goodsEmoji": "🚀" },
+    "flower": { "name": "Flower Shop", "goodsLabel": "flowers", "goodsEmoji": "💐" }
+  },
+  "orderTemplates": [
+    { "name": "Wedding cake", "quantityBase": 50000, "timeLimitSeconds": 14400, "bonusMultiplier": 2 },
+    { "name": "Office catering", "quantityBase": 20000, "timeLimitSeconds": 7200, "bonusMultiplier": 1.8 },
+    { "name": "Festival stall", "quantityBase": 120000, "timeLimitSeconds": 21600, "bonusMultiplier": 2.5 },
+    { "name": "Birthday batch", "quantityBase": 8000, "timeLimitSeconds": 3600, "bonusMultiplier": 1.5 }
+  ],
+  "serverGoal": { "name": "Bake 1 billion goods together this week", "targetGoods": 1000000000, "rewardCoins": 5000 }
+}

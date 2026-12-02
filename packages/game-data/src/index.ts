@@ -9,3 +9,4 @@ export { default as fishingLoot } from "./gathering/fishing.json" with { type: "
 export { default as miningLoot } from "./gathering/mining.json" with { type: "json" };
 export { default as foragingLoot } from "./gathering/foraging.json" with { type: "json" };
 export { default as craftingRecipes } from "./crafting.json" with { type: "json" };
+export { default as shopkeeperData } from "./shopkeeper.json" with { type: "json" };

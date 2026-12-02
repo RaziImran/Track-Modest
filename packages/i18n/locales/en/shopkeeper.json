@@ -1,0 +1,69 @@
+{
+  "error": {
+    "notInServer": "This command can only be used inside a server.",
+    "disabled": "The shop game is disabled on this server.",
+    "notOwner": "This isn't your shop — only the owner can use these buttons.",
+    "noSave": "You don't have a shop yet. Run the command again to open one.",
+    "insufficientCoins": "You don't have enough coins for that purchase.",
+    "locked": "That building is still locked.",
+    "maxed": "You already own that upgrade.",
+    "requirement": "You don't meet the requirement for that upgrade yet.",
+    "noGoods": "You have no goods to sell.",
+    "prestige": "You need at least 1,000,000 lifetime coins to prestige.",
+    "noGain": "Prestiging now would not grant any stars.",
+    "orderNone": "That order doesn't exist.",
+    "orderState": "That order can't be completed right now.",
+    "expired": "That interaction expired. Reopen the shop."
+  },
+  "panel": {
+    "title": "{shop}",
+    "prestige": "⭐ Prestige {stars} (+{bonus}%)",
+    "goods": "Goods in stock",
+    "production": "Production",
+    "coins": "Coins",
+    "offline": "Offline earnings",
+    "market": "Today's market",
+    "perSecond": "{rate}/sec",
+    "bake": "Bake!",
+    "sellAll": "Sell all",
+    "buildings": "Buildings",
+    "upgrades": "Upgrades",
+    "orders": "Orders",
+    "prestigeButton": "Prestige",
+    "theme": "Theme"
+  },
+  "bake": {
+    "success": "You baked {amount} {goods}."
+  },
+  "sell": {
+    "success": "Sold {goods} {goodsLabel} for {coins} coins."
+  },
+  "buy": {
+    "success": "Bought {count}× {name} for {coins} coins.",
+    "owned": "{name}: {count} owned · next costs {cost} coins."
+  },
+  "upgrade": {
+    "success": "Purchased {name}."
+  },
+  "orders": {
+    "title": "Customer orders",
+    "available": "Available",
+    "active": "In progress",
+    "done": "Completed",
+    "expired": "Expired",
+    "deliver": "Deliver {goods} {goodsLabel} within {hours}h for {bonus}× price.",
+    "accept": "Accept",
+    "complete": "Complete",
+    "accepted": "Order accepted — {goods} {goodsLabel} reserved.",
+    "returned": "Order expired — {goods} {goodsLabel} returned to stock.",
+    "completed": "Order completed! Earned {coins} coins."
+  },
+  "prestige": {
+    "success": "You prestiged to {stars} stars (+{bonus}% production).",
+    "locked": "Prestige unlocks at 1,000,000 lifetime coins."
+  },
+  "theme": {
+    "success": "Shop theme set to {theme}.",
+    "locked": "That theme unlocks after your first prestige."
+  }
+}

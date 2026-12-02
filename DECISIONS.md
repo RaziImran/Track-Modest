@@ -844,3 +844,13 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 ## GAME-01 Architect step (Shopkeeper big-number type, §26.4) — RESOLVED
 
 Decision: Idle-tycoon "goods" use JS number (Float) per spec §26.4 ("Use Float for goods; display with suffixes K, M, B, T, Qa..."). Coins remain BigInt via the economy module. No custom BigInt/decimal type is introduced. Display formatting lives in a pure helper (formatGoods with suffix table). Offline/lazy eval uses the §26.4 formula with OFFLINE_CAP 8h (12h premium), onlineFactor 1.0 first 5 min then 0.5. This unblocks GAME-01 implementation.
+
+## GAME-01 (Shopkeeper idle tycoon, §26) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | /shop-game idle tycoon: buy producers (×1/×10/×max, cost = baseCost×1.15^n×(1.15^k?1)/0.15); lazy production + offline eval (§26.4, OFFLINE_CAP 8h/12h premium, onlineFactor 1.0 first 5min then 0.5); sell all with daily market (0.8–1.3, guild+date seeded); 3 orders/day (reserve+bonus); prestige stars (+2%/star); server goal; themes |
+| Implementation | apps/bot/src/modules/shopkeeper/ (service.ts pure, repository.ts Serializable-tx, schemas.ts, index.ts, commands/shopkeeper.ts, service.test.ts); packages/game-data/src/shopkeeper.json (8 producers/5 upgrades/5 themes/4 order templates/serverGoal); packages/i18n/locales/en/shopkeeper.json; ModuleName += "shopkeeper"; game-data index += shopkeeperData; bot index.ts import |
+| Deviations | goods=Float + formatGoods suffix (§26.4); orders/clicks/orderDay persisted in ShopkeeperSave.buildings Json (no schema columns); onlineFactor uses task-card variant; premium 12h cap parameterized but resolver unwired; theme UI + view pagination deferred; server-goal weekly aggregation job not wired; Serializable tx re-reads balances to prevent double-spend |
+| Gates | typecheck exit 0 (shopkeeper); eslint 0 errors/0 warnings; vitest 34/34; service.ts 97.57% stmts / 85.29% branch / 100% funcs |
+| Commit | <PENDING_COMMIT> |

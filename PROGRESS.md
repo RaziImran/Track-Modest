@@ -167,7 +167,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] ECO-10 Profile card, badges (150+), achievements (30) — 74da021
 
 ### Games (GAME)
-- [ ] GAME-01 Shopkeeper idle tycoon incl. prestige, orders, server goal, themes (26)
+- [x] GAME-01 Shopkeeper idle tycoon incl. prestige, orders, server goal, themes (26) — <PENDING_COMMIT>
 - [x] GAME-02 Trivia (27.1) — 8087c7e
 - [x] GAME-03 Hangman, word chain, anagram (27.2) — 419e60c
 - [x] GAME-04 Tic-tac-toe & connect four incl. vs Nova (27.3) — 419e60c

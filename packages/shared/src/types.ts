@@ -37,7 +37,7 @@ export type ModuleName =
   | "profile"
   | "nova"
   | "copilot"
-  | "core" | "seasonpass" | "privacy" | "premium" | "trading" | "gathering" | "storyadventure";
+  | "core" | "seasonpass" | "privacy" | "premium" | "trading" | "gathering" | "storyadventure" | "shopkeeper";
 
 /**
  * Per-user (not per-guild) preference keys. These are resolved from the acting
