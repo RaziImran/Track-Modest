@@ -840,3 +840,7 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Deviations | isEnding at step index maxSteps-1 (final 0-indexed step); buildStoryPrompt includes previousChoices for continuity; abandonment boundary uses strict `>`; 6 themes; ties resolved to first option |
 | Gates | typecheck exit 0; eslint storyadventure 0 errors; vitest 1586/1586; service.ts 97.5% stmts / 81.03% branch / 100% funcs |
 | Commit | 1fd6a21 |
+
+## GAME-01 Architect step (Shopkeeper big-number type, §26.4) — RESOLVED
+
+Decision: Idle-tycoon "goods" use JS number (Float) per spec §26.4 ("Use Float for goods; display with suffixes K, M, B, T, Qa..."). Coins remain BigInt via the economy module. No custom BigInt/decimal type is introduced. Display formatting lives in a pure helper (formatGoods with suffix table). Offline/lazy eval uses the §26.4 formula with OFFLINE_CAP 8h (12h premium), onlineFactor 1.0 first 5 min then 0.5. This unblocks GAME-01 implementation.
