@@ -172,8 +172,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] GAME-03 Hangman, word chain, anagram (27.2) — 419e60c
 - [x] GAME-04 Tic-tac-toe & connect four incl. vs Nova (27.3) — 419e60c
 - [x] GAME-05 Rock-paper-scissors (27.4) — 8087c7e
-- [x] GAME-06 Fishing, mining, foraging, crafting (27.5) — <PENDING_COMMIT>
-- [x] GAME-07 AI story adventure (27.6) — <PENDING_COMMIT>
+- [x] GAME-06 Fishing, mining, foraging, crafting (27.5) — 1fd6a21
+- [x] GAME-07 AI story adventure (27.6) — 1fd6a21
 - [x] GAME-08 Trading (27.7) — 4f0fdbb
 - [ ] GAME-09 Pet Pals (43 G1)
 - [ ] GAME-10 Farmstead (43 G2)

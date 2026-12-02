@@ -829,7 +829,7 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Implementation | apps/bot/src/modules/gathering/ (service.ts pure, repository.ts, schemas.ts, index.ts, commands/gathering.ts, service.test.ts); packages/game-data/src/gathering/{fishing,mining,foraging}.json + crafting.json (exported via game-data index); packages/i18n/locales/en/gathering.json; GatherCooldown + EquippedTool models in schema.prisma; ModuleName += "gathering"; bot index.ts + i18n index import |
 | Deviations | Loot/tools/recipes loaded via static game-data named imports (not deep JSON subpaths); built-in tools seeded in repository (shop/craft tool acquisition later); negative tool cooldown-reduction clamped to 0; ingredient validation precedes tool check in craftItem |
 | Gates | typecheck exit 0; eslint gathering 0 errors; vitest 1586/1586; service.ts 97.76% stmts / 95.29% branch / 100% funcs |
-| Commit | <PENDING_COMMIT> |
+| Commit | 1fd6a21 |
 
 ## GAME-07 (AI story adventure, §27.6) — DONE
 
@@ -839,4 +839,4 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Implementation | apps/bot/src/modules/storyadventure/ (service.ts pure with injected AI/Redis deps, repository.ts Redis+badge, schemas.ts, index.ts, commands/adventure.ts, service.test.ts); packages/i18n/locales/en/storyadventure.json; ModuleName += "storyadventure"; bot index.ts + i18n index import |
 | Deviations | isEnding at step index maxSteps-1 (final 0-indexed step); buildStoryPrompt includes previousChoices for continuity; abandonment boundary uses strict `>`; 6 themes; ties resolved to first option |
 | Gates | typecheck exit 0; eslint storyadventure 0 errors; vitest 1586/1586; service.ts 97.5% stmts / 81.03% branch / 100% funcs |
-| Commit | <PENDING_COMMIT> |
+| Commit | 1fd6a21 |
