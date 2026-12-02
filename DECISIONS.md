@@ -820,3 +820,23 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Deviations | In-memory trade store (§27.8 no persistence for mini-games except stats/log); 5-min inactivity timeout -> "Trade Expired"; bot restart clears store -> stale button "trade expired (or the bot restarted)"; reuses games.enabled override |
 | Gates | typecheck exit 0; eslint trading 0 errors; vitest 1474/1474; service.ts 97.93% stmts / 78.26% branch / 100% funcs |
 | Commit | 4f0fdbb |
+
+## GAME-06 (Gathering games, §27.5) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | /gather fish\|mine\|forage (60s cooldown, tool-reduced); weighted loot (Common 60/Uncommon 25/Rare 10/Epic 4/Legendary 1); better tools raise rare odds + cut cooldown; /sell item qty (50% base value); /craft from game-data/crafting.json with ingredient + tool checks |
+| Implementation | apps/bot/src/modules/gathering/ (service.ts pure, repository.ts, schemas.ts, index.ts, commands/gathering.ts, service.test.ts); packages/game-data/src/gathering/{fishing,mining,foraging}.json + crafting.json (exported via game-data index); packages/i18n/locales/en/gathering.json; GatherCooldown + EquippedTool models in schema.prisma; ModuleName += "gathering"; bot index.ts + i18n index import |
+| Deviations | Loot/tools/recipes loaded via static game-data named imports (not deep JSON subpaths); built-in tools seeded in repository (shop/craft tool acquisition later); negative tool cooldown-reduction clamped to 0; ingredient validation precedes tool check in craftItem |
+| Gates | typecheck exit 0; eslint gathering 0 errors; vitest 1586/1586; service.ts 97.76% stmts / 95.29% branch / 100% funcs |
+| Commit | <PENDING_COMMIT> |
+
+## GAME-07 (AI story adventure, §27.6) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | /adventure start [theme] (AI required); Nova narrates, 3 choice buttons/step, 30s vote, deterministic majority (first option on tie); 8–12 steps; ending grants theme badge; story state in Redis (24h TTL); each step = 1 AI call vs guild budget; 13+ content rules |
+| Implementation | apps/bot/src/modules/storyadventure/ (service.ts pure with injected AI/Redis deps, repository.ts Redis+badge, schemas.ts, index.ts, commands/adventure.ts, service.test.ts); packages/i18n/locales/en/storyadventure.json; ModuleName += "storyadventure"; bot index.ts + i18n index import |
+| Deviations | isEnding at step index maxSteps-1 (final 0-indexed step); buildStoryPrompt includes previousChoices for continuity; abandonment boundary uses strict `>`; 6 themes; ties resolved to first option |
+| Gates | typecheck exit 0; eslint storyadventure 0 errors; vitest 1586/1586; service.ts 97.5% stmts / 81.03% branch / 100% funcs |
+| Commit | <PENDING_COMMIT> |

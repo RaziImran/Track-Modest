@@ -1,0 +1,21 @@
+{
+  "adventure": {
+    "error:notInServer": "This command must be run in a server.",
+    "error:alreadyActive": "An adventure is already running in this channel. Wait for it to finish or let it expire.",
+    "error:aiBudgetExhausted": "The AI budget for this server is exhausted. Try again tomorrow.",
+    "error:aiFailed": "The storyteller AI had trouble. Please try again in a moment.",
+    "error:unknown": "Something went wrong starting the adventure.",
+    "error:unknownSubcommand": "Unknown adventure subcommand.",
+    "started": "📖 **{theme} Adventure** begun! Step 1 of {maxSteps}.",
+    "votePrompt": "Vote for the next choice! Voting ends in 30 seconds.",
+    "stepProgress": "Step {current}/{max}",
+    "choice": "{index}. {text}",
+    "votingEnded": "Voting ended. The group chose: **{choice}**",
+    "tieBroken": " (tie — first option chosen)",
+    "adventureComplete": "🎉 **Adventure Complete!**\n{endingSummary}\n\n🏅 **Badge earned:** `{badgeKey}`",
+    "adventureExpired": "⌛ **Adventure expired** due to inactivity. The story fades away...",
+    "adventureFailed": "❌ **Adventure ended** due to an error.",
+    "badgeGranted": "You earned the **{badgeName}** badge!",
+    "alreadyHaveBadge": "You already have the **{badgeName}** badge."
+  }
+}

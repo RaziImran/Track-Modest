@@ -1,0 +1,118 @@
+{
+  "recipes": [
+    {
+      "outputItemKey": "copper_ingot",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "copper_ore", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemKey": "iron_ingot",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "iron_ore", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemKey": "gold_ingot",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "gold_ore", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemKey": "mithral_ingot",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "mithral_ore", "quantity": 3 }
+      ]
+    },
+    {
+      "outputItemKey": "iron_pickaxe",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "iron_ingot", "quantity": 3 },
+        { "itemKey": "ancient_wood", "quantity": 1 }
+      ],
+      "requiredToolKey": "basic_pickaxe"
+    },
+    {
+      "outputItemKey": "diamond_pickaxe",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "mithral_ingot", "quantity": 2 },
+        { "itemKey": "star_metal", "quantity": 1 },
+        { "itemKey": "ancient_wood", "quantity": 2 }
+      ],
+      "requiredToolKey": "iron_pickaxe"
+    },
+    {
+      "outputItemKey": "good_fishing_rod",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "copper_ingot", "quantity": 2 },
+        { "itemKey": "ancient_wood", "quantity": 2 },
+        { "itemKey": "pine_resin", "quantity": 1 }
+      ],
+      "requiredToolKey": "basic_fishing_rod"
+    },
+    {
+      "outputItemKey": "master_fishing_rod",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "mithral_ingot", "quantity": 2 },
+        { "itemKey": "moonpetal", "quantity": 1 },
+        { "itemKey": "ancient_wood", "quantity": 3 }
+      ],
+      "requiredToolKey": "good_fishing_rod"
+    },
+    {
+      "outputItemKey": "reinforced_basket",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "copper_ingot", "quantity": 1 },
+        { "itemKey": "ancient_wood", "quantity": 2 },
+        { "itemKey": "herbs", "quantity": 5 }
+      ],
+      "requiredToolKey": "basic_basket"
+    },
+    {
+      "outputItemKey": "enchanted_basket",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "mithral_ingot", "quantity": 1 },
+        { "itemKey": "crystal_herb", "quantity": 2 },
+        { "itemKey": "ancient_wood", "quantity": 3 }
+      ],
+      "requiredToolKey": "reinforced_basket"
+    },
+    {
+      "outputItemKey": "smoked_fish",
+      "outputQuantity": 2,
+      "ingredients": [
+        { "itemKey": "medium_fish", "quantity": 2 },
+        { "itemKey": "coal", "quantity": 1 },
+        { "itemKey": "herbs", "quantity": 1 }
+      ]
+    },
+    {
+      "outputItemKey": "healing_salve",
+      "outputQuantity": 3,
+      "ingredients": [
+        { "itemKey": "herbs", "quantity": 3 },
+        { "itemKey": "pine_resin", "quantity": 1 },
+        { "itemKey": "mushrooms", "quantity": 2 }
+      ]
+    },
+    {
+      "outputItemKey": "mana_potion",
+      "outputQuantity": 1,
+      "ingredients": [
+        { "itemKey": "crystal_herb", "quantity": 1 },
+        { "itemKey": "moonpetal", "quantity": 1 },
+        { "itemKey": "waterlogged_chest", "quantity": 1 }
+      ]
+    }
+  ]
+}

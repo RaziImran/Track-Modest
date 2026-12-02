@@ -1,0 +1,85 @@
+{
+  "type": "fishing",
+  "entries": [
+    {
+      "itemKey": "small_fish",
+      "name": "Small Fish",
+      "weight": 50,
+      "rarity": "common",
+      "baseValue": 5,
+      "description": "A tiny fish, barely a snack."
+    },
+    {
+      "itemKey": "medium_fish",
+      "name": "Medium Fish",
+      "weight": 30,
+      "rarity": "common",
+      "baseValue": 15,
+      "description": "A decent catch for dinner."
+    },
+    {
+      "itemKey": "old_boot",
+      "name": "Old Boot",
+      "weight": 20,
+      "rarity": "common",
+      "baseValue": 1,
+      "description": "Someone's lost footwear. Smells like the river."
+    },
+    {
+      "itemKey": "trout",
+      "name": "Trout",
+      "weight": 15,
+      "rarity": "uncommon",
+      "baseValue": 50,
+      "description": "A fine freshwater trout."
+    },
+    {
+      "itemKey": "salmon",
+      "name": "Salmon",
+      "weight": 10,
+      "rarity": "uncommon",
+      "baseValue": 75,
+      "description": "Rich, pink salmon. Excellent eating."
+    },
+    {
+      "itemKey": "waterlogged_chest",
+      "name": "Waterlogged Chest",
+      "weight": 8,
+      "rarity": "uncommon",
+      "baseValue": 100,
+      "description": "A rusted chest. Might contain something interesting."
+    },
+    {
+      "itemKey": "giant_catfish",
+      "name": "Giant Catfish",
+      "weight": 5,
+      "rarity": "rare",
+      "baseValue": 250,
+      "description": "A massive bottom-dweller. Rare catch!"
+    },
+    {
+      "itemKey": "golden_trout",
+      "name": "Golden Trout",
+      "weight": 3,
+      "rarity": "rare",
+      "baseValue": 400,
+      "description": "A shimmering golden trout. Very rare."
+    },
+    {
+      "itemKey": "ancient_coelacanth",
+      "name": "Ancient Coelacanth",
+      "weight": 2,
+      "rarity": "epic",
+      "baseValue": 1000,
+      "description": "A living fossil! Extremely rare find."
+    },
+    {
+      "itemKey": "pearl_of_the_deep",
+      "name": "Pearl of the Deep",
+      "weight": 1,
+      "rarity": "legendary",
+      "baseValue": 5000,
+      "description": "A flawless pearl glowing with inner light. Legendary!"
+    }
+  ]
+}

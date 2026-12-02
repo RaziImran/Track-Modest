@@ -1,0 +1,40 @@
+{
+  "gather": {
+    "successTitle": "Gathering Complete",
+    "youFound": "You found: **{item}**!",
+    "rarity": "Rarity",
+    "rarity.common": "Common",
+    "rarity.uncommon": "Uncommon",
+    "rarity.rare": "Rare",
+    "rarity.epic": "Epic",
+    "rarity.legendary": "Legendary",
+    "baseValue": "Base Value",
+    "toolUsed": "Tool Used",
+    "toolBroke": "Tool Broke!",
+    "toolBrokeDesc": "Your tool broke from use.",
+    "onCooldown": "You're tired from {type}. Try again in {seconds}s.",
+    "disabled": "Gathering is disabled on this server.",
+    "noLootTable": "No loot table configured for {type}.",
+    "error": "Something went wrong while gathering.",
+    "invalidType": "Invalid gathering type."
+  },
+  "sell": {
+    "success": "Sold **{quantity}x {item}** for **{coins}** coins!",
+    "itemNotFound": "Item not found or cannot be sold.",
+    "insufficientQuantity": "You don't have that many of this item.",
+    "invalidQuantity": "Invalid quantity.",
+    "error": "Failed to sell item."
+  },
+  "craft": {
+    "successTitle": "Crafting Complete",
+    "youCrafted": "You crafted **{quantity}x {item}**!",
+    "recipe": "Recipe",
+    "quantity": "Quantity",
+    "ingredientsUsed": "Ingredients Used",
+    "recipeNotFound": "Recipe not found.",
+    "insufficientIngredients": "You don't have enough ingredients.",
+    "missingTool": "You need the required tool to craft this.",
+    "invalidQuantity": "Invalid quantity.",
+    "error": "Failed to craft item."
+  }
+}

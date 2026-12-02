@@ -1,0 +1,85 @@
+{
+  "type": "foraging",
+  "entries": [
+    {
+      "itemKey": "wild_berries",
+      "name": "Wild Berries",
+      "weight": 40,
+      "rarity": "common",
+      "baseValue": 4,
+      "description": "Sweet forest berries. Good for snacking."
+    },
+    {
+      "itemKey": "herbs",
+      "name": "Herbs",
+      "weight": 30,
+      "rarity": "common",
+      "baseValue": 8,
+      "description": "Medicinal and culinary herbs."
+    },
+    {
+      "itemKey": "mushrooms",
+      "name": "Mushrooms",
+      "weight": 20,
+      "rarity": "common",
+      "baseValue": 12,
+      "description": "Edible fungi. Don't eat the colorful ones."
+    },
+    {
+      "itemKey": "pine_resin",
+      "name": "Pine Resin",
+      "weight": 15,
+      "rarity": "uncommon",
+      "baseValue": 35,
+      "description": "Sticky resin from pine trees. Useful for adhesives."
+    },
+    {
+      "itemKey": "rare_flower",
+      "name": "Rare Flower",
+      "weight": 10,
+      "rarity": "uncommon",
+      "baseValue": 55,
+      "description": "A beautiful uncommon bloom."
+    },
+    {
+      "itemKey": "ancient_wood",
+      "name": "Ancient Wood",
+      "weight": 8,
+      "rarity": "uncommon",
+      "baseValue": 90,
+      "description": "Wood from a centuries-old tree. Dense and strong."
+    },
+    {
+      "itemKey": "moonpetal",
+      "name": "Moonpetal",
+      "weight": 5,
+      "rarity": "rare",
+      "baseValue": 220,
+      "description": "A flower that only blooms at night. Rare."
+    },
+    {
+      "itemKey": "crystal_herb",
+      "name": "Crystal Herb",
+      "weight": 3,
+      "rarity": "rare",
+      "baseValue": 380,
+      "description": "An herb with crystalline leaves. Very rare."
+    },
+    {
+      "itemKey": "world_root",
+      "name": "World Root",
+      "weight": 2,
+      "rarity": "epic",
+      "baseValue": 1100,
+      "description": "A fragment of the world's root system. Epic find."
+    },
+    {
+      "itemKey": "seed_of_yggdrasil",
+      "name": "Seed of Yggdrasil",
+      "weight": 1,
+      "rarity": "legendary",
+      "baseValue": 5500,
+      "description": "A mythical seed said to grow a world tree. Legendary!"
+    }
+  ]
+}

@@ -614,6 +614,25 @@ model TradeLog {                   // §27.7 Trading — trade log entry per sid
   @@index([guildId, userId, createdAt])
 }
 
+model GatherCooldown {             // §27.5 Gathering — per-user per-type cooldown
+  guildId       String
+  userId        String
+  gatheringType String             // "fishing" | "mining" | "foraging"
+  lastGatherAt  BigInt             // epoch ms
+  @@id([guildId, userId, gatheringType])
+  @@index([guildId, userId])
+}
+
+model EquippedTool {               // §27.5 Gathering — user's equipped tool per gathering type
+  guildId       String
+  userId        String
+  gatheringType String             // "fishing" | "mining" | "foraging"
+  toolKey       String
+  durabilityRemaining Int?         // null = infinite
+  @@id([guildId, userId, gatheringType])
+  @@index([guildId, userId])
+}
+
 model ShopkeeperSave {           // idle tycoon (Section 26)
   guildId      String
   userId       String

@@ -19,6 +19,8 @@ import appeals from "./appeals.json" with { type: "json" };
 import trivia from "./trivia.json" with { type: "json" };
 import wordgames from "./wordgames.json" with { type: "json" };
 import trading from "./trading.json" with { type: "json" };
+import gathering from "./gathering.json" with { type: "json" };
+import storyadventure from "./storyadventure.json" with { type: "json" };
 
 export default {
   logging,
@@ -42,4 +44,6 @@ export default {
   trivia,
   wordgames,
   trading,
+  gathering,
+  storyadventure,
 };

@@ -1,0 +1,85 @@
+{
+  "type": "mining",
+  "entries": [
+    {
+      "itemKey": "stone",
+      "name": "Stone",
+      "weight": 50,
+      "rarity": "common",
+      "baseValue": 3,
+      "description": "Ordinary stone. Useful for building."
+    },
+    {
+      "itemKey": "coal",
+      "name": "Coal",
+      "weight": 30,
+      "rarity": "common",
+      "baseValue": 10,
+      "description": "Black fuel for furnaces and forges."
+    },
+    {
+      "itemKey": "gravel",
+      "name": "Gravel",
+      "weight": 20,
+      "rarity": "common",
+      "baseValue": 2,
+      "description": "Loose rock fragments."
+    },
+    {
+      "itemKey": "copper_ore",
+      "name": "Copper Ore",
+      "weight": 15,
+      "rarity": "uncommon",
+      "baseValue": 40,
+      "description": "Reddish ore. Smelts into copper ingots."
+    },
+    {
+      "itemKey": "iron_ore",
+      "name": "Iron Ore",
+      "weight": 10,
+      "rarity": "uncommon",
+      "baseValue": 60,
+      "description": "Heavy, dark ore. Essential for tools and armor."
+    },
+    {
+      "itemKey": "geode",
+      "name": "Geode",
+      "weight": 8,
+      "rarity": "uncommon",
+      "baseValue": 120,
+      "description": "A hollow rock with crystals inside."
+    },
+    {
+      "itemKey": "gold_ore",
+      "name": "Gold Ore",
+      "weight": 5,
+      "rarity": "rare",
+      "baseValue": 300,
+      "description": "Gleaming gold ore. Very valuable."
+    },
+    {
+      "itemKey": "mithral_ore",
+      "name": "Mithral Ore",
+      "weight": 3,
+      "rarity": "rare",
+      "baseValue": 500,
+      "description": "Light, silvery ore. Prized for fine craftsmanship."
+    },
+    {
+      "itemKey": "moonstone",
+      "name": "Moonstone",
+      "weight": 2,
+      "rarity": "epic",
+      "baseValue": 1200,
+      "description": "A gem that glows with lunar light. Epic rarity."
+    },
+    {
+      "itemKey": "star_metal",
+      "name": "Star Metal",
+      "weight": 1,
+      "rarity": "legendary",
+      "baseValue": 6000,
+      "description": "Metal from a fallen star. Legendary material!"
+    }
+  ]
+}
