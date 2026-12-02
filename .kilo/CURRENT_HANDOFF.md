@@ -18,35 +18,21 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-01, GAME-03 & GAME-04 committed)
+## Verified workspace snapshot (2026-12-02, GAME-08 committed)
 
-- Latest commit: `fd16df3 docs: tick GAME-03 & GAME-04 complete`
-- GAME-03 (word games) complete: /hangman, /wordchain, /anagram; 63 tests, 97.17% coverage. Commit `419e60c`.
-- GAME-04 (board games) complete: /tictactoe, /connect4; vs Nova AI; 54 tests, 100% coverage. Commit `419e60c`.
-- GAME-05 (RPS) complete: 30 tests, 100% coverage. Commit `8087c7e`.
-- GAME-02 (Trivia) complete: 51 tests, question bank. Commit `8087c7e`.
-- PLAT-06 complete: ShardingManager. Commit `57cfba9`.
-- PLAT-08 complete: Accessibility & reduced motion. Commit `da1fac3`.
-- PLAT-05 complete: Docker, CI, health, metrics. Commit `7fc96d7`.
-- PLAT-07 complete: premium tier. Commit `791f3cc`.
-- PLAT-04 complete: privacy. Commit `eb020a8`.
-- PLAT-03 complete: security. Commit `65a6954`.
-- PLAT-02 complete: dashboard pages. Commit `18bb372`.
-- PLAT-01 complete: auth. Commit `52d573b`.
-- MOD-17 complete: appeals. Commit `8d2c98a`.
-- Checks: typecheck clean, lint 0 errors, all tests pass (bot 1407/1407, shared 248/248, dashboard 37/37, worker 18/18).
-- PROGRESS.md: PLAT-01–08, GAME-02–05 ticked.
-- DECISIONS.md: entries for all completed cards.
-- Uncommitted: DECISIONS.md, CURRENT_HANDOFF.md tracking updates pending commit.
+- Latest commit: `35ff9fb docs: tick GAME-08 complete`
+- GAME-08 (Trading §27.7) complete: /trade synced ephemeral window, lock+confirm, atomic execution, per-side TradeLog; 67 tests, service.ts 97.93% stmts. Commits `4f0fdbb` (feat) + `35ff9fb` (docs).
+- In flight (background implementers, disjoint files): GAME-06 gathering (ses_dc82b1536ffeJs4qywzmURoJ8D), GAME-07 story adventure (ses_dc82b0b28ffeYLMtxOIMUXinEz). Lead must wire their shared files (index.ts imports, ModuleName, i18n index, game-data index) on return.
+- Prior commits: GAME-02/03/04/05 (`8087c7e`,`419e60c`), PLAT-01–08, MOD-17 all complete.
+- Checks (GAME-08 baseline): typecheck clean, lint 0 errors, bot tests 1474/1474.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- GAME-01 (Shopkeeper, §26) — needs Architect step (big-number type)
-- GAME-06 (Fishing, mining, foraging, crafting, §27.5) — ready
-- GAME-07 (AI story adventure, §27.6) — ready (AI done)
-- GAME-08 (Trading, §27.7) — ready
-- GAME-09–24 (catalogue games, §43) — various prerequisites
+- GAME-06 (Gathering §27.5) — IN FLIGHT
+- GAME-07 (AI story adventure §27.6) — IN FLIGHT
+- GAME-01 (Shopkeeper §26) — needs Architect step (big-number type)
+- GAME-09–24 (catalogue games §43) — various prerequisites
 - VOX-01–11 — blocked (needs voice spike T1.11)
 - HD-01–22 — large feature, needs own project
 
