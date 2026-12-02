@@ -819,4 +819,4 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Implementation | apps/bot/src/modules/trading/ (service.ts pure, repository.ts, schemas.ts, index.ts, commands/trading.ts, service.test.ts); packages/i18n/locales/en/trading.json; TradeLog model in schema.prisma + migration 20261130120000_add_trade_log; ModuleName += "trading"; bot index.ts import |
 | Deviations | In-memory trade store (§27.8 no persistence for mini-games except stats/log); 5-min inactivity timeout -> "Trade Expired"; bot restart clears store -> stale button "trade expired (or the bot restarted)"; reuses games.enabled override |
 | Gates | typecheck exit 0; eslint trading 0 errors; vitest 1474/1474; service.ts 97.93% stmts / 78.26% branch / 100% funcs |
-| Commit | <PENDING_COMMIT> |
+| Commit | 4f0fdbb |
