@@ -169,8 +169,8 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 ### Games (GAME)
 - [ ] GAME-01 Shopkeeper idle tycoon incl. prestige, orders, server goal, themes (26)
 - [x] GAME-02 Trivia (27.1) — 8087c7e
-- [ ] GAME-03 Hangman, word chain, anagram (27.2)
-- [ ] GAME-04 Tic-tac-toe & connect four incl. vs Nova (27.3)
+- [x] GAME-03 Hangman, word chain, anagram (27.2) — 419e60c
+- [x] GAME-04 Tic-tac-toe & connect four incl. vs Nova (27.3) — 419e60c
 - [x] GAME-05 Rock-paper-scissors (27.4) — 8087c7e
 - [ ] GAME-06 Fishing, mining, foraging, crafting (27.5)
 - [ ] GAME-07 AI story adventure (27.6)
