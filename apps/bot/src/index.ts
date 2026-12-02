@@ -55,6 +55,7 @@ import "./modules/trivia/index.js";
 import "./modules/wordgames/index.js";
 import "./modules/boardgames/index.js";
 import "./modules/rps/index.js";
+import "./modules/trading/index.js";
 import "./modules/setup/index.js";
 import "./events/messageUpdate.js";
 import "./events/messageDelete.js";

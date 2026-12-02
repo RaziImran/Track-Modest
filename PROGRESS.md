@@ -174,7 +174,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [x] GAME-05 Rock-paper-scissors (27.4) — 8087c7e
 - [ ] GAME-06 Fishing, mining, foraging, crafting (27.5)
 - [ ] GAME-07 AI story adventure (27.6)
-- [ ] GAME-08 Trading (27.7)
+- [x] GAME-08 Trading (27.7) — <PENDING_COMMIT>
 - [ ] GAME-09 Pet Pals (43 G1)
 - [ ] GAME-10 Farmstead (43 G2)
 - [ ] GAME-11 Dungeon Delve (43 G3)

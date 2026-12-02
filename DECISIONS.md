@@ -810,3 +810,13 @@ Every deviation, assumption or choice not specified in BOT_DESIGN_SPEC.md, with 
 | Implementation | apps/bot/src/modules/boardgames/ (service.ts, repository.ts, schemas.ts, index.ts, commands/boardgames.ts, service.test.ts); packages/i18n/locales/en/boardgames.json |
 | Deviations | Connect-four board is emoji-grid embed + 7 column buttons (not PNG) because @napi-rs/canvas not installed; daily coin cap tracked in-memory (resets on restart) per §27.8 no-persistence |
 | Commit | `419e60c` |
+
+## GAME-08 (Trading, §27.7) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | /trade @user opens synced ephemeral trade window; both add coins/items; both Lock then Confirm; any change unlocks both; atomic execution (inventory + wallets in a Prisma transaction); per-side TradeLog entry |
+| Implementation | apps/bot/src/modules/trading/ (service.ts pure, repository.ts, schemas.ts, index.ts, commands/trading.ts, service.test.ts); packages/i18n/locales/en/trading.json; TradeLog model in schema.prisma + migration 20261130120000_add_trade_log; ModuleName += "trading"; bot index.ts import |
+| Deviations | In-memory trade store (§27.8 no persistence for mini-games except stats/log); 5-min inactivity timeout -> "Trade Expired"; bot restart clears store -> stale button "trade expired (or the bot restarted)"; reuses games.enabled override |
+| Gates | typecheck exit 0; eslint trading 0 errors; vitest 1474/1474; service.ts 97.93% stmts / 78.26% branch / 100% funcs |
+| Commit | <PENDING_COMMIT> |

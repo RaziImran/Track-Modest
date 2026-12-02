@@ -601,6 +601,19 @@ model InventoryItem {
   @@id([guildId, userId, itemKey])
 }
 
+model TradeLog {                   // §27.7 Trading — trade log entry per side
+  id           BigInt   @id @default(autoincrement())
+  guildId      String
+  userId       String
+  partnerId    String           // the other user in the trade
+  givenCoins   BigInt   @default(0)
+  receivedCoins BigInt  @default(0)
+  givenItems   Json     @default("[]")  // [{ itemKey, quantity }]
+  receivedItems Json    @default("[]")  // [{ itemKey, quantity }]
+  createdAt    DateTime @default(now())
+  @@index([guildId, userId, createdAt])
+}
+
 model ShopkeeperSave {           // idle tycoon (Section 26)
   guildId      String
   userId       String
