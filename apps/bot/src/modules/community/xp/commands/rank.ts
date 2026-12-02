@@ -2,7 +2,7 @@
 import { AttachmentBuilder, SlashCommandBuilder } from "discord.js";
 import { localizationsFor } from "@modest/i18n";
 import type { BotCommand, CommandContext } from "@modest/shared";
-import { xpRepository } from "../index.js";
+import { xpRepository } from "../deps.js";
 import { xpForNextLevel } from "../service.js";
 import { renderRankCard } from "@modest/cards";
 

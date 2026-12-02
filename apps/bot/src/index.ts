@@ -7,6 +7,7 @@ import { checkHealth, setHealthClients } from "./core/health.js";
 import { metricsText } from "./core/metrics.js";
 import { runGracefulShutdown } from "./core/gracefulShutdown.js";
 import { client } from "./client.js";
+import { logger } from "./client.js";
 import { loadEnv } from "@modest/shared";
 import { prisma } from "@modest/db";
 import { createRedis } from "@modest/shared";
@@ -114,6 +115,8 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(Number(process.env["PORT"] ?? 3000));
 
+await client.login(env.DISCORD_TOKEN);
+
 const shutdown = async () => {
   await runGracefulShutdown({
     stopAcceptingInteractions: () => {
@@ -134,5 +137,15 @@ const shutdown = async () => {
 
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);
+
+// Keep the bot alive if a single event handler throws; log the failure instead
+// of crashing the whole process (standard production resilience for discord.js).
+process.on("unhandledRejection", (reason) => {
+  const err = reason instanceof Error ? reason : new Error(String(reason));
+  logger.error({ event: "unhandledRejection" }, "Unhandled promise rejection", err);
+});
+process.on("uncaughtException", (err) => {
+  logger.error({ event: "uncaughtException" }, "Uncaught exception", err);
+});
 
 export { client } from "./client.js";

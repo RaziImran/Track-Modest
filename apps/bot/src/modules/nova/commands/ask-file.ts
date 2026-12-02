@@ -304,7 +304,7 @@ export const askNovaContextCommand: BotCommand = {
   data: new ContextMenuCommandBuilder()
     .setName("Ask Nova about this")
     .setType(3)
-    .setDefaultMemberPermissions("0"),
+    .setDefaultMemberPermissions(0n),
   module: "nova",
   staffLevel: "none",
   defer: false,

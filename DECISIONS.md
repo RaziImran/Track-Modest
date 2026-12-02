@@ -863,4 +863,21 @@ Decision: Idle-tycoon "goods" use JS number (Float) per spec §26.4 ("Use Float f
 | Implementation | apps/bot/src/modules/counting/ (service.ts pure, repository.ts, schemas.ts, index.ts MessageCreate+save-button, commands/counting.ts /counting set-channel\|highscore\|tokens, service.test.ts); packages/i18n/locales/en/counting.json; ModuleName += "counting"; bot index.ts + i18n index import |
 | Deviations | module cast `as any` (lead added ModuleName); settings category not added (reads own overrides directly); save tokens accrue per correct contribution; savePending snapshot cleared on correct contribution |
 | Gates | typecheck exit 0; eslint 0 errors; vitest 1643/1643; service.ts 100% stmts / 96.96% branch / 100% funcs |
-| Commit | <PENDING_COMMIT> |
+| Commit | 4d2bc4b |
+
+## Live-readiness fixes (make bot live) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Missing runner | `tsx` was not installed/declared though `dev`/`register-commands`/`shard` scripts require it. Added `tsx` `4.23.15` (exact) to apps/bot devDependencies. |
+| Command registration | `/lock slowmode` had optional `channel` before required `seconds` (reordered); `/rep` had an illegal top-level `user` option alongside subcommands (moved `user` into `show`/`history` subcommands). 32 guild commands registered OK. |
+| Option description length | `community/commands/welcome.ts` message option description >100 chars (crashed builder at import) — shortened. |
+| Circular import (TDZ) | `community/xp` commands imported `xpRepository` from `index.ts` while `index.ts` imported the commands ? "Cannot access 'rankCommand' before initialization". Added `community/xp/deps.ts` holding `xpRepository`; index + rank/leaderboard/xpadmin import from deps. |
+| Permission bitfields | `copilot.ts` passed `"ModerateMembers"` and `nova/commands/ask-file.ts` passed `"0"` to `setDefaultMemberPermissions` (expects bigint) — changed to `PermissionFlagsBits.ModerateMembers` and `0n`. |
+| Gateway login | `index.ts` never called `client.login()` (health stayed gateway:false). Added `await client.login(env.DISCORD_TOKEN)` after the health server starts. |
+| Automod crash | `automod/index.ts` called `channel.isNSFW()` unguarded (crashed on channels lacking the method) — guarded with `typeof === "function"`. |
+| Process resilience | Added `unhandledRejection`/`uncaughtException` handlers that log via pino and keep the bot alive (standard discord.js production practice). |
+| Env | `.env` (gitignored) holds DISCORD_TOKEN/CLIENT_ID/DEV_GUILD_ID; added non-empty placeholders for DISCORD_CLIENT_SECRET and GEMINI_API_KEY and a generated NEXTAUTH_SECRET so `loadEnv("bot")` validation passes. AI features inert until a real GEMINI_API_KEY is set. |
+| Infra | Postgres(5432)+Redis(6379) already running (track-modest-dev-*); schema synced via `prisma db push` (already in sync). |
+| Verification | bot tsc exit 0; eslint 0 errors; vitest 1643/1643; /healthz ? status ok, gateway true, db true, redis true. |
+| Note | Bot token was shared in plaintext in chat — treat as compromised and regenerate in the Dev Portal; update .env with the new token. |

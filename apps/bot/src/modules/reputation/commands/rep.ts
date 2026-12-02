@@ -11,12 +11,14 @@ export const repCommand: BotCommand = {
       .setName("rep")
       .setDescription("View reputation info for yourself or another user.")
       .setDescriptionLocalizations(localizationsFor("rep:show"));
-    b.addUserOption((opt) =>
-      opt.setName("user").setDescription("Member to check (defaults to you)"),
-    );
     return b
       .addSubcommand((sub) =>
-        sub.setName("show").setDescription("Show reputation details"),
+        sub
+          .setName("show")
+          .setDescription("Show reputation details")
+          .addUserOption((opt) =>
+            opt.setName("user").setDescription("Member to check (defaults to you)"),
+          ),
       )
       .addSubcommand((sub) =>
         sub.setName("how").setDescription("Explain how reputation works on this server"),
@@ -25,6 +27,9 @@ export const repCommand: BotCommand = {
         sub
           .setName("history")
           .setDescription("Show your reputation history")
+          .addUserOption((opt) =>
+            opt.setName("user").setDescription("Member whose history to show (defaults to you)"),
+          )
           .addIntegerOption((opt) =>
             opt.setName("limit").setDescription("Number of entries (max 25)").setMinValue(1).setMaxValue(25),
           ),

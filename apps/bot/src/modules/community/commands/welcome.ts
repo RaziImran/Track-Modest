@@ -73,7 +73,7 @@ export const welcomeCommand: BotCommand = {
             opt
               .setName("message")
               .setDescription(
-                "Template with {user}, {username}, {server}, {memberCount}, {memberCountOrdinal}, {accountAge}, {rulesChannel}, {inviter}",
+                "Template with {user}, {username}, {server}, {memberCount}, {inviter}",
               )
               .setRequired(true)
               .setMaxLength(1024),

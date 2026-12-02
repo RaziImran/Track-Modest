@@ -80,12 +80,6 @@ export const channelCommand: BotCommand = {
       sub
         .setName("slowmode")
         .setDescription("Set channel slowmode (0–21600 seconds).")
-        .addChannelOption((opt) =>
-          opt
-            .setName("channel")
-            .setDescription("Channel to set slowmode on (defaults to current channel)")
-            .setRequired(false),
-        )
         .addIntegerOption((opt) =>
           opt
             .setName("seconds")
@@ -93,6 +87,12 @@ export const channelCommand: BotCommand = {
             .setMinValue(0)
             .setMaxValue(21600)
             .setRequired(true),
+        )
+        .addChannelOption((opt) =>
+          opt
+            .setName("channel")
+            .setDescription("Channel to set slowmode on (defaults to current channel)")
+            .setRequired(false),
         ),
     ),
   module: "moderation",

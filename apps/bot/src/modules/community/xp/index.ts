@@ -6,7 +6,7 @@ import { registerCommand } from "../../../core/commandRegistry.js";
 import { rankCommand } from "./commands/rank.js";
 import { leaderboardCommand } from "./commands/leaderboard.js";
 import { xpadminCommand } from "./commands/xpadmin.js";
-import { XpRepository } from "./repository.js";
+import { xpRepository } from "./deps.js";
 import {
   checkLevelUp,
   computeMultiplier,
@@ -20,10 +20,6 @@ import { defaultXpSettings, type XpSettings } from "./schemas.js";
 registerCommand(rankCommand, import.meta.url);
 registerCommand(leaderboardCommand, import.meta.url);
 registerCommand(xpadminCommand, import.meta.url);
-
-const xpRepository = new XpRepository({
-  redisUrl: process.env["REDIS_URL"] ?? "",
-});
 
 function asBool(value: unknown, fallback: boolean): boolean {
   if (value === true) return true;

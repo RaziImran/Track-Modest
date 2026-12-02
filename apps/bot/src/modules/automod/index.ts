@@ -68,7 +68,10 @@ client.on(Events.MessageCreate, async (message: Message) => {
   const isStaff = await isStaffMember(message.guild, message.author.id);
   const memberRoles = message.member ? (message.member.roles.cache.map((r) => r.id) as string[]) : [];
   const channel = message.channel;
-  const channelIsNsfw = channel.isTextBased() ? (channel as any).isNSFW() : false;
+  const channelIsNsfw =
+    channel.isTextBased() && typeof (channel as any).isNSFW === "function"
+      ? (channel as any).isNSFW()
+      : false;
 
   const input = {
     guildId: message.guild.id,

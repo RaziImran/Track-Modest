@@ -9,6 +9,7 @@ import {
   ButtonStyle,
   SlashCommandBuilder,
   ChannelType,
+  PermissionFlagsBits,
 } from "discord.js";
 import type { BotCommand, CommandContext } from "@modest/shared";
 import { generate, type AIContent } from "@modest/ai";
@@ -46,7 +47,7 @@ export const copilotCommand: BotCommand = {
   data: new SlashCommandBuilder()
     .setName("copilot")
     .setDescription("Moderator AI assistant: summarize channel activity, user history, draft warnings, explain cases.")
-    .setDefaultMemberPermissions("ModerateMembers")
+    .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
     .addSubcommand((sub) =>
       sub
         .setName("summarize")
