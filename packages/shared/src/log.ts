@@ -54,7 +54,7 @@ class Logger {
 }
 
 export function createLogger(service: string, level?: LogLevel): Logger {
-  return new Logger(service, level);
+  return new Logger(service, level ?? "info");
 }
 
 export { Logger };

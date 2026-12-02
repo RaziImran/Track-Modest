@@ -5,14 +5,12 @@ export type Locale = string;
  * remaining locales are planned and fall back to `en` until translated.
  */
 export const supportedLocales: readonly Locale[] = [
-  "en",
-  "es",
+  "en-US",
+  "es-ES",
   "pt-BR",
   "fr",
   "de",
   "hi",
-  "ur",
-  "ar",
   "tr",
   "id",
 ];
@@ -67,6 +65,6 @@ export function localizationsFor(commandName: string): Record<string, string> {
  */
 export function getCommandDescription(commandName: string, locale: Locale): string {
   const byLocale = commandDescriptions[commandName];
-  if (!byLocale) return "";
-  return byLocale[locale] ?? byLocale["en"] ?? "";
+  if (!byLocale) return "Run this command.";
+  return byLocale[locale] ?? byLocale["en-US"] ?? byLocale["en"] ?? "Run this command.";
 }

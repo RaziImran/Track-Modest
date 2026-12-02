@@ -2,6 +2,24 @@ import { REST } from "@discordjs/rest";
 import { Routes } from "discord.js";
 import { getAllCommands } from "../src/core/commandRegistry.js";
 
+// Import all module index files to trigger registerCommand calls
+import "../src/modules/moderation/index.js";
+import "../src/modules/config/index.js";
+import "../src/modules/logging/index.js";
+import "../src/modules/hub/index.js";
+import "../src/modules/antiraid/index.js";
+import "../src/modules/verification/index.js";
+import "../src/modules/antinuke/index.js";
+import "../src/modules/compromised/index.js";
+import "../src/modules/risk/index.js";
+import "../src/modules/reviewqueue/index.js";
+import "../src/modules/raidprediction/index.js";
+import "../src/modules/shadowmode/index.js";
+import "../src/modules/bannetwork/index.js";
+import "../src/modules/automod/index.js";
+import "../src/modules/reputation/index.js";
+import "../src/modules/setup/index.js";
+
 async function main() {
   const token = process.env.DISCORD_TOKEN;
   const clientId = process.env.DISCORD_CLIENT_ID;
