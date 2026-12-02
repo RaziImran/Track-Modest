@@ -853,4 +853,4 @@ Decision: Idle-tycoon "goods" use JS number (Float) per spec §26.4 ("Use Float f
 | Implementation | apps/bot/src/modules/shopkeeper/ (service.ts pure, repository.ts Serializable-tx, schemas.ts, index.ts, commands/shopkeeper.ts, service.test.ts); packages/game-data/src/shopkeeper.json (8 producers/5 upgrades/5 themes/4 order templates/serverGoal); packages/i18n/locales/en/shopkeeper.json; ModuleName += "shopkeeper"; game-data index += shopkeeperData; bot index.ts import |
 | Deviations | goods=Float + formatGoods suffix (§26.4); orders/clicks/orderDay persisted in ShopkeeperSave.buildings Json (no schema columns); onlineFactor uses task-card variant; premium 12h cap parameterized but resolver unwired; theme UI + view pagination deferred; server-goal weekly aggregation job not wired; Serializable tx re-reads balances to prevent double-spend |
 | Gates | typecheck exit 0 (shopkeeper); eslint 0 errors/0 warnings; vitest 34/34; service.ts 97.57% stmts / 85.29% branch / 100% funcs |
-| Commit | <PENDING_COMMIT> |
+| Commit | 2f0b3fb |
