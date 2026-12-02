@@ -46,6 +46,9 @@ export const commandDescriptions: CommandDescriptionMap = {
   seasonpass: { en: "View your season pass progress." },
   collections: { en: "View your badge and item collections." },
   trivia: { en: "Start a trivia game with categories, difficulty, and rounds." },
+  hangman: { en: "Start a game of Hangman with 6 lives." },
+  wordchain: { en: "Start a game of Word Chain (last letter starts the next word)." },
+  anagram: { en: "Start an anagram race — unscramble the word first to win." },
 };
 
 /**

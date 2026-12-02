@@ -52,6 +52,8 @@ import "./modules/tickets/index.js";
 import "./modules/starboard/index.js";
 import "./modules/birthdays/index.js";
 import "./modules/trivia/index.js";
+import "./modules/wordgames/index.js";
+import "./modules/boardgames/index.js";
 import "./modules/rps/index.js";
 import "./modules/setup/index.js";
 import "./events/messageUpdate.js";

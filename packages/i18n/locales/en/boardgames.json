@@ -1,0 +1,8 @@
+{
+  "error": {
+    "notInServer": "This command can only be used inside a server.",
+    "disabled": "Board games are disabled on this server.",
+    "self": "You can't challenge yourself — pick another player or omit the opponent to play Nova.",
+    "botOpponent": "You can't challenge a bot as an opponent. Omit the opponent to play against Nova instead."
+  }
+}

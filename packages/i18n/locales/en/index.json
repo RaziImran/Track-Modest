@@ -17,6 +17,7 @@ import nova from "./nova.json" with { type: "json" };
 import copilot from "./copilot.json" with { type: "json" };
 import appeals from "./appeals.json" with { type: "json" };
 import trivia from "./trivia.json" with { type: "json" };
+import wordgames from "./wordgames.json" with { type: "json" };
 
 export default {
   logging,
@@ -38,4 +39,5 @@ export default {
   copilot,
   appeals,
   trivia,
+  wordgames,
 };

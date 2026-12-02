@@ -1,0 +1,18 @@
+{
+  "wordgames": {
+    "error:notInServer": "This command must be run in a server.",
+    "error:disabled": "Word games are disabled on this server."
+  },
+  "hangman": {
+    "error:notInServer": "This command must be run in a server.",
+    "error:disabled": "Word games are disabled on this server."
+  },
+  "wordchain": {
+    "error:notInServer": "This command must be run in a server.",
+    "error:disabled": "Word games are disabled on this server."
+  },
+  "anagram": {
+    "error:notInServer": "This command must be run in a server.",
+    "error:disabled": "Word games are disabled on this server."
+  }
+}
