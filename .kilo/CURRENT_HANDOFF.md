@@ -18,21 +18,23 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-02, GAME-08 committed)
+## Verified workspace snapshot (2026-12-02, GAME-06 & GAME-07 committed)
 
-- Latest commit: `35ff9fb docs: tick GAME-08 complete`
-- GAME-08 (Trading §27.7) complete: /trade synced ephemeral window, lock+confirm, atomic execution, per-side TradeLog; 67 tests, service.ts 97.93% stmts. Commits `4f0fdbb` (feat) + `35ff9fb` (docs).
-- In flight (background implementers, disjoint files): GAME-06 gathering (ses_dc82b1536ffeJs4qywzmURoJ8D), GAME-07 story adventure (ses_dc82b0b28ffeYLMtxOIMUXinEz). Lead must wire their shared files (index.ts imports, ModuleName, i18n index, game-data index) on return.
-- Prior commits: GAME-02/03/04/05 (`8087c7e`,`419e60c`), PLAT-01–08, MOD-17 all complete.
-- Checks (GAME-08 baseline): typecheck clean, lint 0 errors, bot tests 1474/1474.
+- Latest commit: `3b1fae7 docs: GAME-01 architect step` (tree clean before new dispatch)
+- GAME-06 (Gathering §27.5) + GAME-07 (story adventure §27.6) complete: gathering 59 tests service.ts 97.76% stmts; storyadventure 53 tests service.ts 97.5% stmts. Commit `1fd6a21` (feat) + `b7e3801` (docs).
+- GAME-08 (Trading §27.7) complete: commits `4f0fdbb`+`35ff9fb`.
+- GAME-01 architect step RESOLVED: goods=Float+suffix (§26.4), coins=BigInt. Commit `3b1fae7`.
+- In flight (background implementers, disjoint files): GAME-21 counting (ses_dc7f89bb3ffemDqafL61n52jNz), GAME-01 shopkeeper (ses_dc7f89063ffe6jvKN5mdN72zTX). Lead wires their shared files on return.
+- Checks (latest): typecheck clean, lint 0 errors, bot tests 1586/1586; game-data/shared/i18n typecheck clean.
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- GAME-06 (Gathering §27.5) — IN FLIGHT
-- GAME-07 (AI story adventure §27.6) — IN FLIGHT
-- GAME-01 (Shopkeeper §26) — needs Architect step (big-number type)
-- GAME-09–24 (catalogue games §43) — various prerequisites
+- GAME-21 (Counting §43 G13) — IN FLIGHT
+- GAME-01 (Shopkeeper §26) — IN FLIGHT (architect step done)
+- GAME-24 (Nova's Arcade §43 G16, Phase 3) — likely ready (AI done)
+- GAME-09–20, 22 (catalogue §43) — later phases (4/6/7); check prereqs per master plan
+- GAME-23 (Melody Guess) — blocked (needs voice)
 - VOX-01–11 — blocked (needs voice spike T1.11)
 - HD-01–22 — large feature, needs own project
 
