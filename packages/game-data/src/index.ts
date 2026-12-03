@@ -5,6 +5,7 @@ export { default as geographyQuestions } from "./trivia/geography.json" with { t
 export { default as entertainmentQuestions } from "./trivia/entertainment.json" with { type: "json" };
 export { default as sportsQuestions } from "./trivia/sports.json" with { type: "json" };
 export { default as englishWords } from "./words/english.json" with { type: "json" };
+export { default as fiveWords } from "./words/five.json" with { type: "json" };
 export { default as fishingLoot } from "./gathering/fishing.json" with { type: "json" };
 export { default as miningLoot } from "./gathering/mining.json" with { type: "json" };
 export { default as foragingLoot } from "./gathering/foraging.json" with { type: "json" };

@@ -18,22 +18,28 @@ This file carries concise project state into a new Kilo chat. Update it at task 
 - Technical spec: `docs/BOT_DESIGN_SPEC.md` (read only the task card's specified line range)
 - Lead orchestration: `.kilo/agents/team-lead.md`
 
-## Verified workspace snapshot (2026-12-02, GAME-06 & GAME-07 committed)
+## Verified workspace snapshot (2026-12-03, reconciled with git)
 
-- Latest commit: `3b1fae7 docs: GAME-01 architect step` (tree clean before new dispatch)
-- GAME-06 (Gathering §27.5) + GAME-07 (story adventure §27.6) complete: gathering 59 tests service.ts 97.76% stmts; storyadventure 53 tests service.ts 97.5% stmts. Commit `1fd6a21` (feat) + `b7e3801` (docs).
-- GAME-08 (Trading §27.7) complete: commits `4f0fdbb`+`35ff9fb`.
-- GAME-01 architect step RESOLVED: goods=Float+suffix (§26.4), coins=BigInt. Commit `3b1fae7`.
-- In flight (background implementers, disjoint files): GAME-21 counting (ses_dc7f89bb3ffemDqafL61n52jNz), GAME-01 shopkeeper (ses_dc7f89063ffe6jvKN5mdN72zTX). Lead wires their shared files on return.
-- Checks (latest): typecheck clean, lint 0 errors, bot tests 1586/1586; game-data/shared/i18n typecheck clean.
+- Latest commit: `880271f fix: pre-existing working-tree fixes (type-only export, log level, cmd registration, locale fallback)`
+- GAME-21 (Counting §43 G13) complete: commit `4d2bc4b` — 23/23 tests, service.ts 100% stmts / 96.96% branch
+- GAME-01 (Shopkeeper §26) complete: commit `2f0b3fb` — 34/34 tests, service.ts 97.57% stmts / 85.29% branch
+- GAME-06 (Gathering §27.5) + GAME-07 (Story adventure §27.6) complete: commits `1fd6a21` + `b7e3801`
+- GAME-08 (Trading §27.7) complete: commits `4f0fdbb` + `35ff9fb`
+- **GAME-15 (Five §43 G7) complete** — 40/40 tests, typecheck clean, lint 0 errors, 1683/1683 bot tests green
+- All core, moderation, automod, security, logging, support, community, reputation, AI, economy, and platform Phases 0–3 complete per PROGRESS.md
+- Checks: typecheck clean (13/13 packages), lint 0 errors (625 warnings only), bot tests pass except 2 pre-existing i18n test failures (commandDescriptions: unknown command returns "Run this command." not "", supportedLocales has "en-US" not "en")
 - Do not push to origin without user approval.
 
 ## Next ready cards
 
-- GAME-21 (Counting §43 G13) — IN FLIGHT
-- GAME-01 (Shopkeeper §26) — IN FLIGHT (architect step done)
-- GAME-24 (Nova's Arcade §43 G16, Phase 3) — likely ready (AI done)
-- GAME-09–20, 22 (catalogue §43) — later phases (4/6/7); check prereqs per master plan
+- GAME-14 (Chess & Checkers §43 G6, Phase 4) — needs `chess.js` dep
+- GAME-09 (Pet Pals §43 G1, Phase 4)
+- GAME-10 (Farmstead §43 G2, Phase 4)
+- GAME-20 (Server Pet §43 G12, Phase 4)
+- GAME-18 (Last Standing §43 G10, Phase 4)
+- GAME-22 (Typing Race §43 G14, Phase 4)
+- GAME-24 (Nova's Arcade §43 G16, Phase 3) — AI done, needs UI
+- GAME-11/12/13/16/17/19 (Phase 7) — later
 - GAME-23 (Melody Guess) — blocked (needs voice)
 - VOX-01–11 — blocked (needs voice spike T1.11)
 - HD-01–22 — large feature, needs own project

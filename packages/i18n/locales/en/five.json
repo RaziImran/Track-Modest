@@ -1,0 +1,43 @@
+{
+  "five": {
+    "title": "Five",
+    "play": {
+      "error": {
+        "wrongChannel": "Five can only be played in <#{{channelId}}>.",
+        "alreadyEnded": "You've already finished today's Five game. Come back tomorrow!",
+        "notFiveLetters": "Your guess must be exactly 5 letters.",
+        "notInDictionary": "That word is not in the dictionary."
+      }
+    },
+    "share": {
+      "button": "📋 Share Result",
+      "error": {
+        "wrongGuild": "This share button belongs to a different server.",
+        "noGame": "No game found to share."
+      }
+    },
+    "stats": "{{user}}'s Five Stats\nGames Played: {{played}}\nGames Won: {{won}}\nWin Rate: {{winRate}}%\nCurrent Streak: {{streak}} 🔥\nMax Streak: {{maxStreak}} 🏆\n\nGuess Distribution:{{distribution}}",
+    "leaderboard": {
+      "title": "Five Leaderboard — {{type}}",
+      "empty": "No one has played Five yet. Be the first!"
+    },
+    "setChannel": {
+      "success": "Five channel set to <#{{channelId}}>.",
+      "error": {
+        "noPermission": "You need the **Manage Server** permission to set the Five channel.",
+        "notText": "That is not a text channel."
+      }
+    },
+    "setTimezone": {
+      "success": "Five daily reset timezone set to `{{timezone}}`.",
+      "error": {
+        "noPermission": "You need the **Manage Server** permission to set the timezone.",
+        "invalid": "`{{timezone}}` is not a valid IANA timezone."
+      }
+    },
+    "error": {
+      "notInServer": "This command must be run in a server.",
+      "unknownSubcommand": "Unknown Five subcommand."
+    }
+  }
+}
