@@ -877,6 +877,16 @@ Decision: Idle-tycoon "goods" use JS number (Float) per spec §26.4 ("Use Float f
 | Gateway login | `index.ts` never called `client.login()` (health stayed gateway:false). Added `await client.login(env.DISCORD_TOKEN)` after the health server starts. |
 | Automod crash | `automod/index.ts` called `channel.isNSFW()` unguarded (crashed on channels lacking the method) — guarded with `typeof === "function"`. |
 | Process resilience | Added `unhandledRejection`/`uncaughtException` handlers that log via pino and keep the bot alive (standard discord.js production practice). |
+
+## GAME-15 (Five, §43 G7) — DONE
+
+| Topic | Decision |
+|-------|----------|
+| Scope | Daily 5-letter word guess (6 tries), same word per guild per day via deterministic seeded PRNG; Wordle-style evaluation (correct/present/absent with duplicate handling); spoiler-free emoji share grid; streaks with consecutive-day logic and gap handling; on-screen QWERTY keyboard with per-key color state; /five play, stats, leaderboard, set-channel, set-timezone |
+| Implementation | apps/bot/src/modules/five/ (service.ts pure, repository.ts Prisma overrides, schemas.ts, index.ts keyboard+share handlers, commands/five.ts, service.test.ts); packages/game-data/src/words/five.json; packages/i18n/locales/en/five.json; ModuleName += "five"; game-data index + i18n index exports |
+| Deviations | Word list from bundled JSON (not external API); daily word uses mulberry32 seeded by guildId+date (not server time); streak resets on gap >1 day; guessDistribution only records won games; share text hides target word on loss |
+| Gates | typecheck exit 0; eslint 0 errors; vitest 40/40 (service) + 1683/1683 (full bot); service.ts coverage target ?80% |
+| Commit | ce8973b |
 | Env | `.env` (gitignored) holds DISCORD_TOKEN/CLIENT_ID/DEV_GUILD_ID; added non-empty placeholders for DISCORD_CLIENT_SECRET and GEMINI_API_KEY and a generated NEXTAUTH_SECRET so `loadEnv("bot")` validation passes. AI features inert until a real GEMINI_API_KEY is set. |
 | Infra | Postgres(5432)+Redis(6379) already running (track-modest-dev-*); schema synced via `prisma db push` (already in sync). |
 | Verification | bot tsc exit 0; eslint 0 errors; vitest 1643/1643; /healthz ? status ok, gateway true, db true, redis true. |

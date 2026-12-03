@@ -181,7 +181,7 @@ Copy of spec §45. Tick each ID when done, with date & commit hash.
 - [ ] GAME-12 Card Clash (43 G4)
 - [ ] GAME-13 Moonlit Village (43 G5)
 - [ ] GAME-14 Chess & checkers (43 G6)
-- [ ] GAME-15 Five daily word game (43 G7)
+- [x] GAME-15 Five daily word game (43 G7) — ce8973b
 - [ ] GAME-16 Doodle Dash Activity (43 G8)
 - [ ] GAME-17 Sky Racers Activity (43 G9)
 - [ ] GAME-18 Last Standing (43 G10)
